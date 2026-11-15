@@ -1,66 +1,141 @@
 
 (() => {
   /* ---------- DỮ LIỆU MẪU (sửa ở đây) ---------- */
-  const KEY = 'ngocsang-notes-v1';
+  const KEY = 'ngocsang-notes-v2';
   const DAY = 864e5;
   const HOUR = 36e5;
   const T0 = Date.now();
   const ago = (d, h = 0) => T0 - d * DAY - h * HOUR;
+  const at = (m, d, h, min = 0) => new Date(2026, m - 1, d, h, min).getTime();   // ngày cố định: tháng, ngày, giờ, phút
 
   // [id, tên thư mục]
   // quick: true = hiện trong Quick Notes | pinned: true = ghim lên đầu danh sách
   const SEED = {
-    folders: [['notes', 'Notes'], ['projects', 'Projects'], ['ideas', 'Ideas']],
+    folders: [['about', 'About Me'], ['perspective', 'Design Perspective'], ['journey', 'My Design Journey']],
     notes: [
+      /* ===== 01. ABOUT ME ===== */
       {
-        id: 'n1', folder: 'notes', pinned: true, date: ago(0, 0.3),
-        html: `<div>About Me</div>
-          <div>Hi, I'm Ngoc Sang, a designer who turns messy ideas into clean, usable interfaces.</div>
+        id: 'n1', folder: 'about', date: at(11, 14, 9, 30),
+        html: `<div>What kind of designer am I?</div>
+          <div>I am a product designer and UX/UI designer with a software engineering background. I enjoy combining logical thinking with aesthetics to build digital products with simple, intuitive and easy-to-use experiences.</div>
           <div><br></div>
-          <ul><li>UI / UX design for web and mobile</li><li>Design systems and prototyping in Figma</li><li>Brand identity, logo and packaging</li><li>Front-end with HTML, CSS and JavaScript</li></ul>
+          <div>I care not only about how an interface looks, but also about how users interact with it, take in information and reach their goals through the product.</div>
+          <div><br></div><div>#about-me #product-design</div>`
+      },
+      {
+        id: 'n2', folder: 'about', date: at(11, 13, 10, 15),
+        html: `<div>What problems can I solve?</div>
+          <div>I can take in and analyse requirements, and turn unclear ideas into concrete structures and design solutions.</div>
           <div><br></div>
-          <div>#about #design</div>`
+          <div>The problems I usually focus on:</div>
+          <ul><li>Unclear content structure that makes it hard for users to find information.</li><li>Complex, inconsistent interfaces that are hard to use.</li><li>Experiences that are not optimised for different screen sizes.</li><li>Business ideas that have not been turned into concrete product experiences.</li><li>A lack of alignment between design and real-world implementation.</li></ul>
+          <div><br></div><div>#about-me #problem-solving</div>`
       },
       {
-        id: 'n2', folder: 'notes', pinned: true, date: ago(0, 2),
-        html: `<div>To do</div>
-          <ul class="nt-check"><li>Become a better designer</li><li>Get really good at Figma</li><li class="done">Travel more</li><li>Build something I'm proud of</li><li>Make a portfolio people remember</li><li class="done">Stop saying "I'll do it tomorrow"</li></ul>
-          <div><br></div><div>#todo</div>`
-      },
-      {
-        id: 'n3', folder: 'notes', quick: true, date: ago(1, 3),
-        html: `<div>Call the printer</div><div>Ask about paper weight for the business cards before Friday.</div>`
-      },
-      {
-        id: 'n4', folder: 'projects', date: ago(3, 1),
-        html: `<div>Portfolio plan</div>
-          <div>Website, mobile and branding projects, each with a short case study.</div>
+        id: 'n3', folder: 'about', date: at(11, 12, 16, 40),
+        html: `<div>What makes me different?</div>
+          <div>I combine a design mindset with a solid foundation in software development.</div>
           <div><br></div>
-          <ol><li>Research and audit</li><li>Wireframes</li><li>Visual design</li><li>Handoff</li></ol>
-          <div><br></div><div>#work #portfolio</div>`
+          <div>This lets me look at problems from the user experience side while also considering how feasible a solution is to build.</div>
+          <div><br></div>
+          <div>My experience building many kinds of websites across different industries also makes me flexible: I can adapt to each product and look for the right solution instead of applying a fixed template.</div>
+          <div><br></div><div>#about-me #what-sets-me-apart</div>`
       },
       {
-        id: 'n5', folder: 'projects', date: ago(9, 4),
-        html: `<div>Brand guideline ideas</div>
-          <div>Logo system, colour palette, typography, packaging mockups and a one-page usage guide.</div>
-          <div><br></div><div>#work #branding</div>`
+        id: 'n4', folder: 'about', date: at(11, 11, 8, 50),
+        html: `<div>What kind of work environment am I looking for?</div>
+          <div>I want to work in a professional, open environment that values collaboration.</div>
+          <div><br></div>
+          <div>I appreciate teams with a clear way of working, who are ready to exchange ideas, challenge each other and share knowledge between members.</div>
+          <div><br></div>
+          <div>Above all, I want to be involved more deeply in product development, from understanding the problem and building the solution to evaluating and improving the real experience.</div>
+          <div><br></div><div>#about-me #work-environment</div>`
+      },
+
+      /* ===== 02. DESIGN PERSPECTIVE ===== */
+      {
+        id: 'n5', folder: 'perspective', date: at(11, 10, 14, 20),
+        html: `<div>Limitations I often see in today's products</div>
+          <div>Having designed many products across different fields, I notice a few problems that appear again and again:</div>
+          <ul><li><b>Too focused on appearance:</b> Eye-catching effects and visuals are prioritised, while usability gets little real attention.</li><li><b>Weak content structure:</b> Information is spread out with no hierarchy, so users struggle to tell what matters.</li><li><b>Unclear navigation:</b> Categories and features are not organised sensibly, which makes information hard to find.</li><li><b>Lack of consistency:</b> Colours, typography, spacing and interface components are not aligned.</li><li><b>Not optimised for mobile:</b> The phone experience is sometimes just a shrunken version of the desktop interface.</li><li><b>Over-reliance on AI:</b> Artificial intelligence can help shorten the production process, but it cannot replace the role of a designer.</li></ul>
+          <div>In my view, an effective product needs more than a strong first impression or a beautiful look. It must help users quickly find information and reach their goals.</div>
+          <div><br></div><div>#perspective #products</div>`
       },
       {
-        id: 'n6', folder: 'ideas', date: ago(16, 5),
-        html: `<div>Coffee spots to try</div>
-          <ul class="nt-check"><li>A quiet place near the river</li><li class="done">Rooftop café with good Wi-Fi</li><li>Small roastery in District 1</li></ul>
-          <div><br></div><div>#life</div>`
+        id: 'n6', folder: 'perspective', date: at(11, 9, 11, 5),
+        html: `<div>What I consider before I start designing</div>
+          <div>Before opening Figma and building the interface, I usually spend time understanding the core elements of the product:</div>
+          <ol><li><b>Business goals:</b> What need is the product built to meet, and what result is it aiming for?</li><li><b>Target users:</b> Who will use the product, and what are their needs and behaviours?</li><li><b>Content and features:</b> Which information and features are truly necessary?</li><li><b>Experience structure:</b> In what order will users move through and interact with the product?</li><li><b>Feasibility:</b> Does the design solution fit the available resources and what can realistically be built?</li></ol>
+          <div>I believe understanding the problem correctly from the start keeps the design process on track and avoids unnecessary changes later.</div>
+          <div><br></div><div>#perspective #process</div>`
       },
       {
-        id: 'n7', folder: 'ideas', date: ago(41, 2),
-        html: `<div>Learn Figma auto layout</div>
-          <div>Practice buttons, cards and responsive lists. Then build a small design system with variables.</div>
-          <div><br></div><div>#learning #design</div>`
+        id: 'n7', folder: 'perspective', date: at(11, 8, 17, 30),
+        html: `<div>5 things I think should be avoided in design</div>
+          <h3>01. Designing only to look good</h3>
+          <div>A beautiful interface that is hard to use cannot deliver a good experience. Form should serve function, not become the only goal.</div>
+          <h3>02. Cramming in too much information</h3>
+          <div>Too much content and too many components on one screen make users lose focus. Prioritise the information that truly matters.</div>
+          <h3>03. Ignoring consistency</h3>
+          <div>Unintentional differences between interface components make a product feel unprofessional and increase the time users need to get familiar with it.</div>
+          <h3>04. Overusing effects and trends</h3>
+          <div>Not every effect or design trend suits every product. Use them only when they genuinely improve interaction or help communicate information.</div>
+          <h3>05. Designing without thinking about implementation</h3>
+          <div>A solution that looks great in the design file but is not feasible makes life hard for the development team. Technical constraints should be considered while building the solution.</div>
+          <div><br></div><div>#perspective #avoid</div>`
       },
       {
-        id: 'n8', folder: 'notes', date: ago(95, 6),
-        html: `<div>Cover letter draft</div>
-          <div>Dear Hiring Team, I'm excited to apply for the Product Designer position. I enjoy working with people around the world and I keep improving my craft every day.</div>`
+        id: 'n8', folder: 'perspective', date: at(11, 7, 9, 45),
+        html: `<div>Principles I always value</div>
+          <ul><li><b>Clarity:</b> Users need to understand where they are and what they can do next.</li><li><b>Simplicity:</b> Remove unnecessary elements to focus on the core value.</li><li><b>Consistency:</b> Keep a unified design language across screens and features.</li><li><b>User-centred:</b> Every design decision should come from the user's needs and context of use.</li><li><b>Feasibility:</b> Design needs to balance experience, business goals and development capability.</li></ul>
+          <div><br></div><div>#perspective #principles</div>`
+      },
+
+      /* ===== 03. MY DESIGN JOURNEY ===== */
+      {
+        id: 'n9', folder: 'journey', date: at(11, 6, 15, 10),
+        html: `<div>What I learned from each work environment</div>
+          <h3>From website design</h3>
+          <div>I learned how to approach many different business fields, analyse client requirements and turn content into a suitable interface structure.</div>
+          <div><br></div>
+          <div>Working on many projects improved my ability to organise information, think about layout and adapt to diverse design requirements.</div>
+          <h3>From developing Zalo Mini Apps at Miniai</h3>
+          <div>I had the chance to help build the Zalo Mini App development team from the early stage, and to learn about the market and the behaviour of Vietnamese users.</div>
+          <div><br></div>
+          <div>In particular, joining digital transformation events to trial the product and collect customer feedback showed me how much real-world experience matters, compared with judging a product only through design files.</div>
+          <h3>From working with clients and development teams</h3>
+          <div>I learned to listen, clarify vague requirements, present my design thinking and work with developers so that ideas are implemented properly.</div>
+          <div><br></div><div>#journey #experience</div>`
+      },
+      {
+        id: 'n10', folder: 'journey', date: at(11, 5, 10, 20),
+        html: `<div>Challenges and how I grew</div>
+          <div>One of my biggest challenges is handling requirements that are unclear at the start, especially when the client cannot yet picture the final product.</div>
+          <div><br></div>
+          <div>Instead of waiting for complete requirements, I learned to take the initiative: discuss, analyse the goals, propose rough options and refine step by step through feedback.</div>
+          <div><br></div>
+          <div>Through this I realised that design is not only about creating interfaces. It is also about asking questions, making assumptions and looking for the right solution.</div>
+          <div><br></div><div>#journey #growth</div>`
+      },
+      {
+        id: 'n11', folder: 'journey', date: at(11, 4, 18, 0),
+        html: `<div>Experience working with different roles and teams</div>
+          <div>At work, I have had the chance to collaborate with many roles, such as clients, project managers, the sales team and developers.</div>
+          <div><br></div>
+          <div>I understand that every role has its own perspective and goals. That is why communicating ideas clearly, agreeing on requirements and receiving feedback are key to a good project outcome.</div>
+          <div><br></div>
+          <div>I always try to put myself in the shoes of everyone on the project, so we can find common ground between user experience, business goals and technical capability.</div>
+          <div><br></div><div>#journey #teamwork</div>`
+      },
+      {
+        id: 'n12', folder: 'journey', quick: true, date: at(11, 3, 9, 15),
+        html: `<div>Which direction do I want to grow in?</div>
+          <div>In the coming time, I want to go deeper into Product Design, step by step expanding from interface design to problem-solving and building products.</div>
+          <div><br></div>
+          <div>I want to improve my skills in user research, data analysis and experience evaluation, and take a deeper part in product development.</div>
+          <div><br></div>
+          <div>My goal is not only to create beautiful, easy-to-use interfaces, but also to help build digital products that are truly useful and bring lasting value to users and businesses.</div>
+          <div><br></div><div>#journey #direction</div>`
       }
     ]
   };

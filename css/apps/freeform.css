@@ -17,6 +17,7 @@
   --fr-hover: rgba(0, 0, 0, .05);
   --fr-on: rgba(0, 0, 0, .09);
   --fr-canvas: #fff;
+  --fr-side: #e8e8ea;            /* nền sidebar phẳng, giống Notes */
   --fr-dot: rgba(0, 0, 0, .13);
   --fr-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 2px 10px rgba(0, 0, 0, .12);
 
@@ -54,21 +55,16 @@
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
-  width: clamp(190px, 25%, 235px);
-  margin: 8px 0 8px 8px;
-  padding: 50px 10px 10px;
+  width: clamp(180px, 20%, 220px);
+  padding: 44px 10px 10px;
   overflow-y: auto;
   scrollbar-width: none;
-  border-radius: 18px;
-  background: rgba(255, 255, 255, .72);
-  -webkit-backdrop-filter: blur(24px);
-  backdrop-filter: blur(24px);
-  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .1), 0 4px 18px rgba(0, 0, 0, .08);
+  background: var(--fr-side);
   transition: margin-left .25s ease, opacity .25s ease;
 }
 
 .fr-side::-webkit-scrollbar { display: none; }
-.fr.no-side .fr-side,
+.fr.no-side .fr-side { margin-left: calc(-1 * clamp(180px, 20%, 220px)); opacity: 0; pointer-events: none; }
 .fr.in-board .fr-side { display: none; }
 
 .fr-side-drag {
@@ -99,10 +95,10 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 32px;
+  gap: 8px;
+  height: 28px;
   padding: 0 10px;
-  border-radius: 9px;
+  border-radius: 7px;
   font-size: 13px;
   cursor: default;
   user-select: none;
@@ -111,16 +107,16 @@
 }
 
 .fr-row:hover { background: var(--fr-hover); }
-.fr-row.on { background: var(--fr-selbg); color: var(--fr-blue); }
+.fr-row.on { background: var(--fr-on); }
 .fr-row:focus-visible { outline: 2px solid #0a84ff; outline-offset: -2px; }
 
 .fr-dot {
   flex: none;
   display: grid;
   place-items: center;
-  width: 22px;
-  height: 22px;
-  padding: 4px;
+  width: 20px;
+  height: 20px;
+  padding: 3.5px;
   box-sizing: border-box;
   border-radius: 50%;
   color: #fff;
@@ -184,9 +180,9 @@
   flex: none;
   display: flex;
   align-items: center;
-  gap: 10px;
-  height: 56px;
-  padding: 0 14px;
+  gap: 8px;
+  height: 48px;
+  padding: 0 12px;
 }
 
 .fr.no-side .fr-gbar { padding-left: 86px; }
@@ -372,6 +368,12 @@
   top: 0;
   overflow: visible;
   pointer-events: none;
+}
+
+/* ghi đè `.fr svg { width/height: 100% }`: world có kích thước 0 nên svg bị thu về 0 và không vẽ gì */
+.fr .fr-ink {
+  width: 1px;
+  height: 1px;
 }
 
 .fr-pg { pointer-events: none; }
@@ -750,12 +752,13 @@
     --fr-hover: rgba(255, 255, 255, .07);
     --fr-on: rgba(255, 255, 255, .14);
     --fr-canvas: #1c1c1e;
+    --fr-side: #2a2a2c;
     --fr-dot: rgba(255, 255, 255, .14);
     --fr-selbg: rgba(26, 180, 232, .22);
     --fr-shadow: 0 0 0 .5px rgba(255, 255, 255, .14), 0 2px 10px rgba(0, 0, 0, .4);
   }
 
-  .fr-side { background: rgba(44, 44, 46, .75); box-shadow: 0 0 0 .5px rgba(255, 255, 255, .1), 0 4px 18px rgba(0, 0, 0, .4); }
+
   .fr-btn { color: #e5e5ea; }
   .fr-thumb { background: #fff; }
   .fr-cinfo { background: rgba(255, 255, 255, .04); }
@@ -799,12 +802,7 @@
   box-shadow: 0 0 0 .5px var(--gl-ring), var(--gl-hi), var(--gl-drop);
 }
 
-.fr-side {
-  background: var(--gl-side);
-  -webkit-backdrop-filter: var(--gl-blur);
-  backdrop-filter: var(--gl-blur);
-  box-shadow: 0 0 0 .5px var(--gl-ring), var(--gl-hi), var(--gl-drop);
-}
+/* sidebar phẳng như Notes, không dùng kính */
 
 /* Nút: hover, nhấn, focus như .ph-btn */
 .fr-btn {
@@ -854,9 +852,30 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .fr-pill, .fr-search, .fr-ttl, .fm-circle, .fr-pop, .fr-side {
+  .fr-pill, .fr-search, .fr-ttl, .fm-circle, .fr-pop {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
     background: var(--fr-card);
   }
+}
+/* Placeholder [NOIMG] */
+.fr-noimg {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  overflow: hidden;
+  text-align: center;
+  border: 2px dashed var(--fr-sub);
+  border-radius: 10px;
+  background: rgba(142, 142, 147, .08);
+  color: var(--fr-sub);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.fr-noimg small {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
 }

@@ -12,7 +12,7 @@
 ========================================================= */
 (() => {
   /* ---------- DỮ LIỆU MẪU (sửa ở đây) ---------- */
-  const KEY = 'ngocsang-freeform-v1';
+  const KEY = 'ngocsang-freeform-v4';
   const DAY = 864e5;
   const HOUR = 36e5;
   const T0 = Date.now();
@@ -20,7 +20,7 @@
 
   const PAL = ['#1d1d1f', '#ff453a', '#ff9f0a', '#ffd60a', '#32d74b', '#0a84ff', '#bf5af2', '#ff7ad9'];
   const SHAPES = ['rect', 'ellipse', 'triangle', 'diamond', 'star'];
-  const HAND = '"Bradley Hand", "Segoe Print", "Marker Felt", "Comic Sans MS", cursive';
+  const HAND = '-apple-system, "SF Pro Text", "Segoe UI", Arial, sans-serif';
 
   let seq = 0;
   const uid = () => 'i' + Date.now().toString(36) + (++seq);
@@ -37,61 +37,239 @@
   };
   const wave = (x, y, n, c) => path(Array.from({ length: n * 6 + 1 }, (_, i) => [x + i * 7, y + Math.sin(i / 3) * 9]), c, 4);
 
+  /* ----- Helper cho nội dung các board ----- */
+  const GREY = '#8e8e93';
+  // sticky có cỡ chữ riêng (fs) cho nội dung nhiều thông tin
+  const card = (x, y, c, txt, w = 220, h = 130, fs = 15) => ({ ...sticky(x, y, c, txt, w, h), fs });
+  const label = (x, y, txt, c, fs = 24, w = 420) => text(x, y, txt, fs, c, w);
+  // tiêu đề nhóm + dòng phụ
+  const group = (x, y, title, sub, c) => [label(x, y, title, c, 24), label(x, y + 34, sub, GREY, 16)];
+  // khung trang web thu nhỏ (thay cho screenshot)
+  const frame = (x, y, w, h, c) => [
+    shape(x, y, w, h, 'rect', c),
+    shape(x + 10, y + 10, w - 20, 14, 'rect', GREY),
+    shape(x + 10, y + 34, w - 20, h * .3, 'rect', c),
+    shape(x + 10, y + h * .3 + 44, (w - 30) / 2, h * .28, 'rect', GREY),
+    shape(x + 20 + (w - 30) / 2, y + h * .3 + 44, (w - 30) / 2, h * .28, 'rect', GREY)
+  ];
+  // khung ảnh placeholder [NOIMG]: bấm đúp để thay bằng ảnh thật
+  const noimg = (x, y, w, h, txt = '') => ({ id: uid(), t: 'noimg', x, y, w, h, txt });
+  const tag = (x, y, txt, c) => shape(x, y, 90, 30, 'ellipse', c, txt);
+  const PRI = { 'Cao': '#ff453a', 'Trung bình': '#ff9f0a', 'Thấp': '#32d74b' };
+  const NOTE = 'Lưu ý: nội dung là nhận định tham khảo, chưa phải kết quả nghiên cứu thực tế.';
+
+  /* ===== BOARD 01: TỔNG QUAN NGÀNH NGHỀ (8 ngành) ===== */
+  // [tên, màu, mục tiêu & người dùng, hành vi, trọng tâm, vấn đề & giải pháp]
+  const IND = [
+    ['Thương mại điện tử', '#ff9f0a', 'Bán hàng trực tuyến\nNgười mua so sánh, săn giá tốt', 'Tìm kiếm, lọc, đọc đánh giá rồi mới mua', 'Tìm kiếm, bộ lọc, trang sản phẩm, thanh toán', 'Vấn đề: thanh toán nhiều bước\nGiải pháp: rút gọn bước, tạo niềm tin'],
+    ['Giáo dục', '#0a84ff', 'Giúp chọn đúng khóa học\nHọc viên, phụ huynh, người đi làm', 'So sánh khóa học, xem lộ trình, hỏi tư vấn', 'Lộ trình học, tiến độ, đăng ký khóa', 'Vấn đề: khó so sánh khóa\nGiải pháp: lộ trình trực quan'],
+    ['Tài chính', '#5e5ce6', 'Giao dịch an toàn, dễ hiểu\nCá nhân, doanh nghiệp nhỏ', 'Kiểm tra số dư, chuyển tiền, so sánh sản phẩm', 'Bảo mật, số liệu rõ, quy trình giao dịch', 'Vấn đề: thuật ngữ khó hiểu\nGiải pháp: ngôn ngữ đơn giản, xác nhận rõ'],
+    ['Y tế & Sức khỏe', '#30b0c7', 'Đặt lịch, theo dõi sức khỏe\nBệnh nhân, người thân', 'Tìm bác sĩ, đặt lịch, xem kết quả', 'Đặt lịch nhanh, hồ sơ, dễ tiếp cận', 'Vấn đề: thông tin rời rạc\nGiải pháp: hồ sơ tập trung, nhắc lịch'],
+    ['Bất động sản', '#32d74b', 'Giới thiệu dự án, thu khách\nNgười mua, nhà đầu tư, người thuê', 'Lọc theo nhu cầu, xem vị trí, để lại liên hệ', 'Bản đồ, bộ lọc, thư viện ảnh, form tư vấn', 'Vấn đề: vị trí khó hình dung\nGiải pháp: bản đồ + ảnh thực tế'],
+    ['Du lịch', '#ff7ad9', 'Gợi cảm hứng, thúc đẩy đặt chỗ\nDu khách, gia đình, nhóm bạn', 'Khám phá, so sánh giá, đặt phòng', 'Hình ảnh, lịch trình, giá minh bạch', 'Vấn đề: chi phí ẩn\nGiải pháp: giá rõ ràng, so sánh dễ'],
+    ['Doanh nghiệp', '#bf5af2', 'Tạo uy tín, truyền tải thông tin\nKhách hàng, đối tác, ứng viên', 'Đọc giới thiệu, xem năng lực, tìm liên hệ', 'Cấu trúc nội dung, bằng chứng năng lực, CTA', 'Vấn đề: nội dung chung chung\nGiải pháp: cấu trúc rõ, CTA nổi bật'],
+    ['Dịch vụ', '#ff453a', 'Giải thích dịch vụ, tạo niềm tin\nCá nhân, doanh nghiệp nhỏ', 'Xem gói, hỏi giá, đặt lịch tư vấn', 'Quy trình, báo giá, đặt lịch', 'Vấn đề: giá và quy trình mơ hồ\nGiải pháp: gói rõ ràng, đặt lịch dễ']
+  ];
+
+  const board1 = () => {
+    const out = [
+      text(0, 0, 'Tổng quan ngành nghề', 40, '#0a84ff', 600),
+      text(0, 56, 'Sản phẩm số trong 8 lĩnh vực', 20, GREY, 520),
+      text(0, 90, NOTE, 14, GREY, 700),
+      shape(870, 0, 280, 110, 'ellipse', '#0a84ff', 'SẢN PHẨM SỐ')
+    ];
+    IND.forEach(([name, c, goal, beh, focus, pain], i) => {
+      const x = i * 270;
+      out.push(
+        arrow(1010, 112, x + 115, 218, GREY),
+        shape(x, 220, 240, 70, 'rect', c, name),
+        card(x, 310, c, '01 MỤC TIÊU & NGƯỜI DÙNG\n' + goal, 240, 150, 14),
+        card(x, 475, c, '02 HÀNH VI NGƯỜI DÙNG\n' + beh, 240, 130, 14),
+        card(x, 620, c, '03 TRỌNG TÂM THIẾT KẾ\n' + focus, 240, 130, 14),
+        card(x, 765, c, '04 VẤN ĐỀ & HƯỚNG GIẢI QUYẾT\n' + pain, 240, 150, 14),
+        noimg(x, 935, 240, 150, name + ': sản phẩm thực tế')
+      );
+    });
+    return out;
+  };
+
+  /* ===== BOARD 02: CẢM HỨNG THIẾT KẾ (6 nhóm) ===== */
+  const notes = (x, y, a, b, c) => [
+    card(x, y, '#ffd60a', 'ĐIỂM ẤN TƯỢNG\n' + a, 210, 120, 14),
+    card(x + 220, y, '#ff7ad9', 'NHẬN XÉT\n' + b, 210, 120, 14),
+    card(x + 440, y, '#32d74b', 'BÀI HỌC\n' + c, 210, 120, 14)
+  ];
+
+  const board2 = () => {
+    const N = ['Tên sản phẩm + điểm gây ấn tượng', 'Nhận xét cá nhân', 'Bài học có thể vận dụng'];
+    // i = vị trí ô (3 cột x 2 hàng); content(x, y) dựng phần hình của nhóm
+    const G = (i, no, title, sub, c, content) => {
+      const x = (i % 3) * 760;
+      const y = 90 + Math.floor(i / 3) * 470;
+      return [...group(x, y, no + ' ' + title, sub, c), ...content(x, y + 80), ...notes(x, y + 230, ...N)];
+    };
+    return [
+      text(0, 0, 'Cảm hứng thiết kế', 40, '#bf5af2', 520),
+      ...G(0, '01', 'Sản phẩm tham khảo', 'Website · Mobile App · Mini App · Web App · Dashboard', '#0a84ff',
+        (x, y) => ['Website', 'Mobile App', 'Mini App', 'Web App', 'Dashboard'].map((n, k) => noimg(x + k * 130, y, 120, 110, n))),
+      ...G(1, '02', 'Thành phần giao diện', 'Button · Input · Card · Navigation · Modal', '#32d74b',
+        (x, y) => ['Button', 'Input', 'Card', 'Navigation'].map((n, k) => noimg(x + k * 160, y, 150, 110, n))),
+      ...G(2, '03', 'Kiểu chữ & phân cấp', 'Typography · Font size · Weight · Hierarchy', '#ff453a',
+        (x, y) => [
+          text(x, y, 'Aa', 72, '#ff453a', 120),
+          text(x + 130, y + 5, 'Tiêu đề 32', 32, '#0a84ff', 260),
+          text(x + 130, y + 50, 'Tiêu đề phụ 22', 22, '#bf5af2', 260),
+          text(x + 130, y + 85, 'Nội dung 16, dễ đọc', 16, GREY, 280)
+        ]),
+      ...G(3, '04', 'Bảng màu', 'Primary · Secondary · Neutral · Semantic · Contrast', '#ff9f0a',
+        (x, y) => [['#0a84ff', 'Primary'], ['#bf5af2', 'Secondary'], ['#a8957c', 'Neutral'], ['#32d74b', 'Semantic'], ['#1d1d1f', 'Contrast']]
+          .flatMap(([c, n], k) => [shape(x + k * 100, y, 90, 76, 'rect', c), text(x + k * 100, y + 84, n, 12, GREY, 90)])),
+      ...G(4, '05', 'Bố cục & cách sắp xếp', 'Grid · Spacing · Alignment · Responsive', '#32d74b',
+        (x, y) => ['Grid', 'Spacing', 'Responsive'].map((n, k) => noimg(x + k * 215, y, 205, 120, 'Layout: ' + n))),
+      ...G(5, '06', 'Hiệu ứng & tương tác', 'Hover · Click · Transition · Loading · Feedback', '#0a84ff',
+        (x, y) => ['Hover', 'Click', 'Transition', 'Loading', 'Feedback'].flatMap((n, k) => [
+          shape(x + k * 130, y + 20, 100, 60, 'ellipse', PAL[k + 2], n),
+          ...(k < 4 ? [arrow(x + k * 130 + 102, y + 50, x + k * 130 + 128, y + 50, GREY)] : [])
+        ]))
+    ];
+  };
+
+  /* ===== BOARD 03: VẤN ĐỀ TRẢI NGHIỆM NGƯỜI DÙNG (7 nhóm + mức ưu tiên) ===== */
+  // [nhóm, màu, ưu tiên, biểu hiện, ảnh hưởng, hướng cải thiện]
+  const UXC = [
+    ['Điều hướng', '#0a84ff', 'Cao', 'Quá nhiều mục menu, tên mục khó hiểu', 'Người dùng bị lạc, rời đi sớm', 'Ít mục hơn, tên rõ, chỉ rõ vị trí hiện tại'],
+    ['Cấu trúc thông tin', '#bf5af2', 'Cao', 'Nội dung liên quan rải rác, danh mục chồng chéo', 'Khó tìm thông tin, phải tìm lại nhiều lần', 'Nhóm theo tác vụ, thử card sorting'],
+    ['Phân cấp thị giác', '#ff9f0a', 'Trung bình', 'Mọi thứ cùng cỡ chữ, nhiều nút cạnh tranh', 'Không biết nhìn gì trước', '3 cấp chữ, 1 hành động chính mỗi màn hình'],
+    ['Khả năng sử dụng', '#ff453a', 'Cao', 'Vùng chạm nhỏ, form không báo lỗi rõ', 'Thao tác sai, bỏ dở', 'Vùng chạm lớn, báo lỗi ngay tại ô nhập'],
+    ['Responsive & Adaptability', '#32d74b', 'Trung bình', 'Desktop chỉ thu nhỏ, thao tác phụ thuộc hover', 'Dùng chậm trên điện thoại', 'Thiết kế mobile trước, kiểm tra từng kích thước'],
+    ['Tương tác & phản hồi', '#30b0c7', 'Trung bình', 'Bấm nút không thấy phản hồi, tải không báo trạng thái', 'Người dùng bấm lại nhiều lần, mất tin tưởng', 'Thêm trạng thái hover, loading, thành công / lỗi'],
+    ['Chuyển đổi', '#ff7ad9', 'Thấp', 'Liên hệ bị ẩn, form dài, CTA mơ hồ', 'Khách quan tâm bỏ đi', 'CTA nổi bật, form ngắn, thêm yếu tố tin cậy']
+  ];
+
+  const board3 = () => {
+    const out = [
+      text(0, 0, 'Vấn đề trải nghiệm người dùng', 40, '#ff453a', 700),
+      ...['Biểu hiện', 'Ảnh hưởng', 'Hướng cải thiện', 'Trước', 'Sau'].map((t, k) => text([230, 470, 710, 950, 1190][k], 66, t, 18, GREY, 230))
+    ];
+    UXC.forEach(([cat, c, pr, signs, impact, fix], i) => {
+      const y = 110 + i * 220;
+      out.push(
+        shape(0, y, 200, 100, 'rect', c, cat),
+        tag(55, y + 112, pr, PRI[pr]),
+        card(230, y, '#ffd60a', signs, 220, 170),
+        card(470, y, '#ff7ad9', impact, 220, 170),
+        card(710, y, '#32d74b', fix, 220, 170),
+        noimg(950, y, 220, 170, 'Trước · Desktop / Mobile'),
+        noimg(1190, y, 220, 170, 'Sau · Desktop / Mobile')
+      );
+    });
+    return out;
+  };
+
+  /* ===== BOARD 04: NGUYÊN TẮC THIẾT KẾ (6 nguyên tắc) ===== */
+  // [tên, tiếng Anh, màu, giải thích, ví dụ, quan điểm cá nhân]
+  const PRIN = [
+    ['Sự rõ ràng', 'Clarity', '#0a84ff', 'Nội dung dễ hiểu, phân cấp rõ, hành động dễ nhận biết.', 'Một nút chính nổi bật mỗi màn hình.', 'Người dùng không nên phải đoán.'],
+    ['Sự đơn giản', 'Simplicity', '#ff9f0a', 'Bỏ thành phần thừa, tối ưu thao tác, giảm tải nhận thức.', 'Form đăng ký chỉ giữ trường bắt buộc.', 'Bớt đi để giá trị cốt lõi nổi lên.'],
+    ['Tính nhất quán', 'Consistency', '#bf5af2', 'Đồng bộ giao diện, dùng Design System, hành vi component thống nhất.', 'Mọi nút chính cùng màu, cùng bo góc.', 'Nhất quán giúp học một lần dùng mãi.'],
+    ['Lấy người dùng làm trung tâm', 'User-centered', '#ff453a', 'Hiểu nhu cầu thực tế, thiết kế theo hành vi.', 'Sắp xếp menu theo tác vụ người dùng.', 'Thiết kế đẹp mà không giải quyết nhu cầu thì chưa đủ.'],
+    ['Khả năng tiếp cận', 'Accessibility', '#32d74b', 'Độ tương phản phù hợp, chữ dễ đọc, hỗ trợ nhiều nhóm người dùng.', 'Chữ thân bài ≥ 16px, tương phản đạt chuẩn.', 'Tiếp cận là điều kiện cơ bản của sản phẩm tốt.'],
+    ['Tính khả thi', 'Feasibility', '#30b0c7', 'Cân nhắc giới hạn kỹ thuật, nguồn lực, khả năng phát triển lâu dài.', 'Dùng component sẵn có thay vì dựng mới.', 'Trao đổi sớm với dev để tránh thiết kế không làm được.']
+  ];
+
+  const board4 = () => {
+    const out = [
+      text(0, 0, 'Nguyên tắc thiết kế', 40, '#32d74b', 520),
+      text(0, 56, 'Những điều tôi ưu tiên khi phát triển sản phẩm số', 20, GREY, 700)
+    ];
+    PRIN.forEach(([name, en, c, desc, ex, view], i) => {
+      const x = i * 270;
+      out.push(
+        text(x, 110, '0' + (i + 1), 44, c, 120),
+        shape(x, 170, 240, 80, 'rect', c, name),
+        text(x, 256, en, 15, GREY, 240),
+        card(x, 290, c, desc, 240, 120, 15),
+        card(x, 425, '#ffd60a', 'VÍ DỤ\n' + ex, 240, 100, 14),
+        card(x, 540, '#ff7ad9', 'QUAN ĐIỂM\n' + view, 240, 100, 14),
+        noimg(x, 660, 240, 170, 'Minh họa: ' + en)
+      );
+    });
+    return out;
+  };
+
+  /* ===== BOARD 05: QUY TRÌNH UX (đầu vào – hoạt động – đầu ra) ===== */
+  // [tên, màu, hoạt động, đầu ra]
+  const STEPS = [
+    ['Tìm hiểu (Discover)', '#0a84ff', 'Tiếp nhận yêu cầu\nTìm hiểu mục tiêu kinh doanh\nXác định phạm vi', 'Brief, mục tiêu, phạm vi'],
+    ['Nghiên cứu (Research)', '#32d74b', 'Tìm hiểu người dùng\nTham khảo thị trường\nPhân tích đối thủ', 'User Insight, kết quả nghiên cứu'],
+    ['Xác định (Define)', '#ff9f0a', 'Tổng hợp thông tin\nNhận diện vấn đề\nXếp thứ tự ưu tiên', 'Problem Statement, danh sách vấn đề'],
+    ['Lên ý tưởng (Ideate)', '#bf5af2', 'Brainstorming\nPhát triển User Flow\nPhác thảo giải pháp', 'Ý tưởng, User Flow, Sketch'],
+    ['Thiết kế (Design)', '#ff453a', 'Sitemap, Wireframe\nUI Design\nPrototype', 'Giao diện + nguyên mẫu tương tác'],
+    ['Kiểm chứng (Validate)', '#ff7ad9', 'Kiểm thử trải nghiệm\nTiếp nhận phản hồi\nĐánh giá & cải thiện', 'Feedback, kết quả kiểm thử, phương án tối ưu']
+  ];
+
+  const board5 = () => {
+    const out = [
+      text(0, 0, 'Quy trình UX', 40, '#ff9f0a', 400),
+      text(700, 70, 'Phản hồi quay lại Lên ý tưởng & Thiết kế (không phải đường thẳng bắt buộc)', 15, GREY, 700),
+      path([[1450, 150], [1450, 110], [880, 110]], GREY, 3), arrow(880, 112, 880, 148, GREY),
+      path([[1450, 110], [1170, 110]], GREY, 3), arrow(1170, 112, 1170, 148, GREY)
+    ];
+    STEPS.forEach(([name, c, doing, outp], i) => {
+      const x = i * 290;
+      out.push(
+        shape(x, 150, 250, 80, 'ellipse', c, (i + 1) + '. ' + name),
+        card(x, 255, '#d1d1d6', 'ĐẦU VÀO\n' + (i ? STEPS[i - 1][3] : 'Yêu cầu từ khách hàng'), 250, 100, 14),
+        card(x, 375, c, 'HOẠT ĐỘNG\n' + doing, 250, 140, 14),
+        card(x, 535, '#ffd60a', 'ĐẦU RA\n' + outp, 250, 100, 14),
+        noimg(x, 655, 250, 170, name)
+      );
+      if (i < STEPS.length - 1) out.push(arrow(x + 254, 190, x + 286, 190, GREY));
+    });
+    return out;
+  };
+
+  /* ===== BOARD 06: Ý TƯỞNG & THỬ NGHIỆM (5 giai đoạn) ===== */
+  const board6 = () => {
+    const X = i => i * 340;
+    const stage = (i, n, title, c) => [text(X(i), 70, n, 40, c, 100), shape(X(i), 125, 300, 60, 'rect', c, title)];
+    return [
+      text(0, 0, 'Ý tưởng & thử nghiệm', 40, '#ff7ad9', 600),
+
+      ...stage(0, '01', 'Ý tưởng ban đầu', '#ffd60a'),
+      noimg(X(0), 205, 300, 180, 'Ý tưởng ban đầu'),
+      card(X(0), 405, '#ffd60a', 'Xác định hướng tiếp cận\nGhi nhận ý tưởng\nĐề xuất phương án', 300, 120, 15),
+
+      ...stage(1, '02', 'Brainstorming', '#ff9f0a'),
+      card(X(1), 205, '#ff9f0a', 'Phát triển nhiều hướng giải quyết', 300, 90, 15),
+      card(X(1) + 20, 315, '#ffd60a', 'Kết nối & mở rộng ý tưởng', 280, 90, 15),
+      card(X(1), 425, '#ff7ad9', 'Phác thảo nhanh', 300, 90, 15),
+
+      ...stage(2, '03', 'Thử nghiệm', '#0a84ff'),
+      noimg(X(2), 205, 300, 110, 'Phương án A · Bố cục'),
+      noimg(X(2), 330, 300, 110, 'Phương án B · Màu sắc'),
+      noimg(X(2), 455, 300, 110, 'Phương án C · Tương tác'),
+
+      ...stage(3, '04', 'So sánh & đánh giá', '#bf5af2'),
+      noimg(X(3), 205, 300, 180, 'So sánh A / B / C'),
+      card(X(3), 405, '#bf5af2', 'Ưu / nhược điểm từng phương án\nMức độ phù hợp người dùng\nKhả năng triển khai', 300, 130, 14),
+
+      ...stage(4, '05', 'Lựa chọn giải pháp', '#32d74b'),
+      noimg(X(4), 205, 300, 180, 'Phương án cuối cùng'),
+      card(X(4), 405, '#32d74b', 'Phương án được chọn + lý do\nGiá trị mang lại\nHướng phát triển tiếp theo', 300, 130, 14),
+
+      ...[0, 1, 2, 3].map(i => arrow(X(i) + 304, 155, X(i) + 336, 155, GREY))
+    ];
+  };
+
   const SEED = () => ({
     boards: [
-      {
-        id: 'b1', title: 'Portfolio ideas', date: ago(0, 1), fav: true, others: 3,
-        items: [
-          text(40, 20, 'Portfolio 2026', 46, '#0a84ff', 420),
-          wave(44, 84, 12, '#ff9f0a'),
-          sticky(40, 140, '#ffd60a', 'Case study: banking app'),
-          sticky(220, 170, '#ff7ad9', 'Landing page hero'),
-          sticky(400, 140, '#32d74b', 'Add motion to cards'),
-          sticky(580, 175, '#0a84ff', 'Dark mode version?'),
-          shape(70, 340, 170, 100, 'rect', '#bf5af2', 'Research'),
-          shape(330, 340, 170, 100, 'ellipse', '#ff9f0a', 'Design'),
-          shape(590, 340, 170, 100, 'diamond', '#32d74b', 'Ship'),
-          arrow(240, 390, 328, 390), arrow(500, 390, 588, 390),
-          text(70, 480, 'Make a portfolio people remember', 24, '#ff453a', 520)
-        ]
-      },
-      {
-        id: 'b2', title: 'Brand mood board', date: ago(1, 2), others: 6,
-        items: [
-          text(30, 10, 'Warm · Friendly · Bold', 34, '#1d1d1f', 440),
-          shape(30, 80, 120, 120, 'rect', '#ff453a'), shape(160, 80, 120, 120, 'rect', '#ff9f0a'),
-          shape(290, 80, 120, 120, 'rect', '#ffd60a'), shape(420, 80, 120, 120, 'rect', '#32d74b'),
-          shape(550, 80, 120, 120, 'rect', '#0a84ff'),
-          shape(60, 230, 130, 130, 'star', '#bf5af2'), shape(220, 250, 140, 110, 'ellipse', '#ff7ad9'),
-          sticky(400, 235, '#ffd60a', 'Rounded type, big headlines'), sticky(570, 245, '#b5ead7', 'Photos with warm light', 140, 140),
-          wave(40, 400, 14, '#bf5af2')
-        ]
-      },
-      {
-        id: 'b3', title: 'Website sitemap', date: ago(3, 3), others: 0,
-        items: [
-          shape(260, 20, 160, 70, 'rect', '#0a84ff', 'Home'),
-          shape(40, 190, 150, 70, 'rect', '#32d74b', 'About'),
-          shape(260, 190, 160, 70, 'rect', '#ff9f0a', 'Work'),
-          shape(490, 190, 150, 70, 'rect', '#bf5af2', 'Contact'),
-          arrow(300, 92, 120, 188), arrow(340, 92, 340, 188), arrow(380, 92, 560, 188),
-          sticky(230, 330, '#ffd60a', 'Case studies grid + filters', 130, 130),
-          sticky(400, 345, '#ff7ad9', 'Form + map', 130, 130)
-        ]
-      },
-      {
-        id: 'b4', title: 'Weekly plan', date: ago(8, 5), fav: true, others: 1,
-        items: [
-          text(30, 10, 'This week', 36, '#ff9f0a', 300),
-          sticky(30, 80, '#ffd60a', 'Mon: wireframes'), sticky(200, 100, '#ff7ad9', 'Tue: visual design'),
-          sticky(370, 80, '#32d74b', 'Wed: prototype'), sticky(540, 100, '#0a84ff', 'Thu: user test'),
-          sticky(710, 80, '#bf5af2', 'Fri: handoff')
-        ]
-      },
-      {
-        id: 'b5', title: 'Trip to Da Lat', date: ago(20, 2), others: 2, deleted: true,
-        items: [text(30, 20, 'Packing list', 32, '#0a84ff', 300), sticky(30, 90, '#ffd60a', 'Jacket + camera')]
-      }
+      { id: 'b1', title: 'Tổng quan ngành nghề', date: ago(0, 1), fav: true, others: 2, items: board1() },
+      { id: 'b2', title: 'Cảm hứng thiết kế', date: ago(1, 3), others: 0, items: board2() },
+      { id: 'b3', title: 'Vấn đề trải nghiệm người dùng', date: ago(2, 5), others: 0, items: board3() },
+      { id: 'b4', title: 'Nguyên tắc thiết kế', date: ago(4, 2), fav: true, others: 1, items: board4() },
+      { id: 'b5', title: 'Quy trình UX', date: ago(6, 4), others: 0, items: board5() },
+      { id: 'b6', title: 'Ý tưởng & thử nghiệm', date: ago(9, 6), others: 3, items: board6() }
     ]
   });
 
@@ -122,7 +300,8 @@
     image:   svg('<rect x="4" y="5" width="16" height="14" rx="2.2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l4.5-4.5 3 3 2-2L19 17"/>'),
     plus:    svg('<path d="M12 5v14M5 12h14"/>'),
     minus:   svg('<path d="M5 12h14"/>'),
-    fit:     svg('<path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4"/>')
+    fit:     svg('<path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4"/>'),
+    redo:    svg('<path d="M15 7l4 4-4 4M19 11h-9a5 5 0 000 10h2"/>')
   };
 
   /* ---------- HÀM PHỤ ---------- */
@@ -279,6 +458,8 @@
     let editing = null;
     let vw = { x: 40, y: 40, k: 1 };
     let undoStack = [];
+    let redoStack = [];
+    let replaceId = null;        // id [NOIMG] / ảnh đang được thay
     const els = {};
 
     /* --- Khung chính --- */
@@ -301,7 +482,8 @@
     sInput.autocomplete = 'off';
     sInput.spellcheck = false;
     search.append(icon('search', 'fr-sico'), sInput);
-    gbar.append(h('div', 'fr-sp'), pill(gNew), pill(gGrid, gList), search);
+    const sbToggle = btn('Toggle Sidebar', I.sidebar);
+    gbar.append(pill(sbToggle), h('div', 'fr-sp'), pill(gNew), pill(gGrid, gList), search);
 
     const gTitle = h('h1', 'fr-gtitle');
     const grid = h('div', 'fr-grid');
@@ -351,6 +533,7 @@
     ttl.setAttribute('aria-label', 'Board name');
     const bUndo = btn('Undo', I.undo);
     const bShare = btn('Share', I.share);
+    const bRedo = btn('Redo', I.redo);
     const bDel = btn('Delete Item', I.trash);
 
     const tools = h('div', 'fr-tools');
@@ -371,7 +554,7 @@
     const ctx = h('div', 'fr-ctx');
     ctx.hidden = true;
 
-    bbar.append(pill(bBack), ttl, h('div', 'fr-sp'), pill(bDel, bUndo, bShare));
+    bbar.append(pill(bBack), ttl, h('div', 'fr-sp'), pill(bDel, bUndo, bRedo, bShare));
 
     // điều khiển zoom ở góc dưới
     const zm = h('div', 'fr-zoom');
@@ -435,8 +618,7 @@
     /* ===== SIDEBAR ===== */
     const rows = {};
     function renderSide() {
-      side.replaceChildren(h('div', 'win-drag fr-side-drag'), h('div', 'fr-sidebtn'));
-      side.querySelector('.fr-sidebtn').append(pill(sbToggle));
+      side.replaceChildren(h('div', 'win-drag fr-side-drag'));
       side.append(h('div', 'fr-head', 'Boards'));
       VIEWS.forEach(([id, label, ic, color, f]) => {
         const r = h('div', 'fr-row' + (id === view ? ' on' : ''));
@@ -454,7 +636,6 @@
       });
     }
 
-    const sbToggle = btn('Toggle Sidebar', I.sidebar);
     sbToggle.addEventListener('click', () => root.classList.toggle('no-side'));
 
     function selectView(id) {
@@ -563,12 +744,23 @@
       if (!cb()) return;
       undoStack.push(JSON.stringify(cb().items));
       if (undoStack.length > 40) undoStack.shift();
+      redoStack = [];
       bUndo.classList.toggle('dim', false);
     };
 
     function undo() {
       if (!undoStack.length || !cb()) return;
+      redoStack.push(JSON.stringify(cb().items));
       cb().items = JSON.parse(undoStack.pop());
+      sel = null;
+      touch();
+      renderWorld();
+    }
+
+    function redo() {
+      if (!redoStack.length || !cb()) return;
+      undoStack.push(JSON.stringify(cb().items));
+      cb().items = JSON.parse(redoStack.pop());
       sel = null;
       touch();
       renderWorld();
@@ -657,6 +849,7 @@
       if (it.t === 'sticky') {
         el.style.setProperty('--c', mix(it.c, .45));
         const tx = h('div', 'fr-txt', it.txt || '');
+        if (it.fs) tx.style.fontSize = it.fs + 'px';
         tx.style.fontFamily = HAND;
         el.append(tx);
       } else if (it.t === 'text') {
@@ -670,6 +863,8 @@
         const tx = h('div', 'fr-txt', it.txt || '');
         tx.style.fontFamily = HAND;
         el.append(tx);
+      } else if (it.t === 'noimg') {
+        el.innerHTML = `<div>[NOIMG]<small>${esc(it.txt || '')}</small><small>${Math.round(it.w)} × ${Math.round(it.h)}</small></div>`;
       } else if (it.t === 'image') {
         const im = new Image();
         im.src = it.src;
@@ -976,7 +1171,9 @@
     canvas.addEventListener('dblclick', e => {
       const hitEl = e.target.closest('[data-id]');
       const it = hitEl && itemOf(hitEl.dataset.id);
-      if (it && it.t !== 'path' && it.t !== 'image') { select(it.id); startEdit(it); }
+      if (!it) return;
+      if (it.t === 'noimg' || it.t === 'image') { replaceId = it.id; file.click(); return; }
+      if (it.t !== 'path') { select(it.id); startEdit(it); }
     });
 
     canvas.addEventListener('wheel', e => {
@@ -989,7 +1186,8 @@
       if (editing) return;
       if ((e.key === 'Delete' || e.key === 'Backspace') && sel) { e.preventDefault(); deleteSel(); }
       else if (e.key === 'Escape') { setTool('select'); select(null); }
-      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); undo(); }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'z') { e.preventDefault(); if (e.shiftKey) redo(); else undo(); }
+      else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'y') { e.preventDefault(); redo(); }
     });
 
     function deleteSel() {
@@ -1003,14 +1201,27 @@
 
     bDel.addEventListener('click', deleteSel);
     bUndo.addEventListener('click', undo);
+    bRedo.addEventListener('click', redo);
 
     bImg.addEventListener('click', () => file.click());
     file.addEventListener('change', () => {
       const f = file.files && file.files[0];
       file.value = '';
+      const rid = replaceId;
+      replaceId = null;
       if (!f || !cb()) return;
       const rd = new FileReader();
       rd.onload = () => {
+        const target = rid && itemOf(rid);
+        if (target) {                    // thay [NOIMG] / ảnh cũ, giữ nguyên x, y, w, h
+          pushUndo();
+          target.t = 'image';
+          target.src = rd.result;
+          delete target.txt;
+          remount(target);
+          touch();
+          return;
+        }
         const im = new Image();
         im.onload = () => {
           const s = Math.min(1, 280 / Math.max(im.width, im.height));
@@ -1040,6 +1251,7 @@
       cur = id;
       sel = null;
       undoStack = [];
+      redoStack = [];
       closePop();
       ttl.textContent = cb().title;
       gal.hidden = true;
