@@ -112,7 +112,7 @@
         "Vận dụng kiến thức công nghệ và tư duy hệ thống vào quá trình nghiên cứu, thiết kế và phát triển sản phẩm số.",
       ],
       cover: "assets/journey/hutech/cover.jpg",
-      logo: "assets/system/hutech/H.png",
+      logo: "assets/system/hutech/H.webp",
     },
     {
       id: "miniai",
@@ -146,7 +146,7 @@
         "Phát triển hệ thống giao diện có khả năng tái sử dụng, mở rộng và tối ưu thời gian triển khai sản phẩm.",
       ],
       cover: "assets/journey/miniai/cover.jpg",
-      logo: "assets/system/miniai/M.png",
+      logo: "assets/system/miniai/M.webp",
     },
     {
       id: "digibird",
@@ -176,7 +176,7 @@
         "Cải thiện kỹ năng phối hợp liên phòng ban, tư duy giải quyết vấn đề và chuyển đổi yêu cầu kinh doanh thành trải nghiệm người dùng trực quan.",
       ],
       cover: "assets/journey/digibird/cover.jpg",
-      logo: "assets/system/digibird/D.png",
+      logo: "assets/system/digibird/D.webp",
     },
     {
       id: "nasani",
@@ -203,7 +203,7 @@
         "Đảm bảo chất lượng thẩm mỹ và tính độc bản cho dải sản phẩm kỹ thuật số đa dạng của công ty.",
       ],
       cover: "assets/journey/nasani/cover.jpg",
-      logo: "assets/system/nasani/N.png",
+      logo: "assets/system/nasani/N.webp",
     },
   ];
 

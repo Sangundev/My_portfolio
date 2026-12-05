@@ -31,8 +31,8 @@
   const ITEMS = [
     { name: 'World Domination Plan.txt', icon: TXT_ICON },
     { name: 'breakdown.img',             icon: 'assets/trash/breakdown.png', photo: true },
-    { name: 'sorry_no thanks.pdf',       icon: 'assets/folders/pdf.png' },
-    { name: 'portfolio_2024.com',        icon: 'assets/dock/Safari.png' }
+    { name: 'sorry_no thanks.pdf',       icon: 'assets/folders/pdf.webp' },
+    { name: 'portfolio_2024.com',        icon: 'assets/dock/Safari.webp' }
   ];
 
   /* ---------- HÀM PHỤ ---------- */

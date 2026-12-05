@@ -19,7 +19,7 @@
   const CONVOS = [
     {
       name: "Ngọc Sang",
-      avatar: "assets/system/avata.jpg",
+      avatar: "assets/system/avata.webp",
       preview: "Tap a question to open it",
       items: [
         {

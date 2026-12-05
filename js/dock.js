@@ -148,7 +148,7 @@
   moreButton.tabIndex = 0;
   moreButton.setAttribute('aria-label', 'Launchpad');
   moreButton.innerHTML =
-    '<img src="assets/dock/Launchpad.png" alt="" decoding="async" />';
+    '<img src="assets/dock/Launchpad.webp" alt="" decoding="async" />';
   dock.append(moreButton);
 
   document.querySelectorAll('.dock-more-panel').forEach(n => n.remove());   // dọn popup cũ nếu có

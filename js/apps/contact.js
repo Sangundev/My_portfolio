@@ -11,7 +11,7 @@
     email: "nguyenngocsang1682@gmail.com",
     linkedin: "https://www.linkedin.com/in/your-profile",
     linkedinLabel: "LinkedIn",
-    photo: "assets/system/namecard.png",
+    photo: "assets/system/namecard.webp",
   };
 
   // Kích thước thẻ (px) + lề trong suốt quanh thẻ để bóng đổ không bị cắt

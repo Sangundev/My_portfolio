@@ -594,7 +594,7 @@
     cards.forEach((c) => {
       c.style.cursor = "pointer";
       c.addEventListener("click", () => {
-        location.href = "https://sangundev.github.io/Project/";
+        location.href = "https://sangundev.github.io/Showcase/";
       });
     });
 

@@ -2,8 +2,8 @@
 (() => {
   /* ---------- DỮ LIỆU (sửa ở đây) ---------- */
   const PHOTOS = [
-    { key: 'about_ngoc', name: 'Ngoc', src: 'assets/files/me1.png', w: 444, h: 487 },
-    { key: 'about_sang', name: 'Sang', src: 'assets/files/me2.png', w: 444, h: 314 }
+    { key: 'about_ngoc', name: 'Ngoc', src: 'assets/files/me1.webp', w: 444, h: 487 },
+    { key: 'about_sang', name: 'Sang', src: 'assets/files/me2.webp', w: 444, h: 314 }
   ];
   
   const TEXT = [

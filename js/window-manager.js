@@ -60,7 +60,7 @@
         t.tabIndex = 0;
       }
       const im = new Image();
-      im.src = "assets/folders/folder.png";
+      im.src = "assets/folders/folder.webp";
       im.alt = "";
       im.width = 64;
       im.height = 64;
@@ -809,7 +809,7 @@
         w.icon ||
         $(`#dock .dock-icon[data-open="${CSS.escape(w.cur?.key || "")}"] img`)
           ?.src ||
-        "assets/folders/folder.png";
+        "assets/folders/folder.webp";
       const head = h("div", "mc-h");
       head.append(
         ico,

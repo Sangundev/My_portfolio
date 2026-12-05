@@ -12,7 +12,7 @@
 ========================================================= */
 (() => {
   /* ---------- DỮ LIỆU MẪU (sửa ở đây) ---------- */
-  const KEY = 'ngocsang-freeform-v4';
+  const KEY = 'ngocsang-freeform-v23';
   const DAY = 864e5;
   const HOUR = 36e5;
   const T0 = Date.now();
@@ -26,7 +26,7 @@
   const uid = () => 'i' + Date.now().toString(36) + (++seq);
   const sticky = (x, y, c, txt, w = 150, h = 150) => ({ id: uid(), t: 'sticky', x, y, w, h, c, txt });
   const text = (x, y, txt, fs = 28, c = '#1d1d1f', w = 320) => ({ id: uid(), t: 'text', x, y, w, h: fs * 1.5, fs, c, txt });
-  const shape = (x, y, w, h, kind, c, txt = '') => ({ id: uid(), t: 'shape', x, y, w, h, kind, c, txt });
+  const shape = (x, y, w, h, kind, c, txt = '', fs) => ({ id: uid(), t: 'shape', x, y, w, h, kind, c, txt, ...(fs ? { fs } : {}) });
   const path = (pts, c = '#1d1d1f', sw = 4) => ({ id: uid(), t: 'path', pts, c, sw });
   const arrow = (x1, y1, x2, y2, c = '#1d1d1f') => {
     const a = Math.atan2(y2 - y1, x2 - x1);
@@ -43,7 +43,7 @@
   const card = (x, y, c, txt, w = 220, h = 130, fs = 15) => ({ ...sticky(x, y, c, txt, w, h), fs });
   const label = (x, y, txt, c, fs = 24, w = 420) => text(x, y, txt, fs, c, w);
   // tiêu đề nhóm + dòng phụ
-  const group = (x, y, title, sub, c) => [label(x, y, title, c, 24), label(x, y + 34, sub, GREY, 16)];
+  const group = (x, y, title, sub, c) => [label(x, y, title, c, 24, 650), label(x, y + 34, sub, GREY, 16, 650)];
   // khung trang web thu nhỏ (thay cho screenshot)
   const frame = (x, y, w, h, c) => [
     shape(x, y, w, h, 'rect', c),
@@ -54,7 +54,9 @@
   ];
   // khung ảnh placeholder [NOIMG]: bấm đúp để thay bằng ảnh thật
   const noimg = (x, y, w, h, txt = '') => ({ id: uid(), t: 'noimg', x, y, w, h, txt });
-  const tag = (x, y, txt, c) => shape(x, y, 90, 30, 'ellipse', c, txt);
+  // ảnh thật theo đường dẫn (fit: 'contain' = hiện đủ ảnh, không bị cắt)
+  const img = (x, y, w, h, src, fit = 'contain', pos = 'center') => ({ id: uid(), t: 'image', x, y, w, h, src, fit, pos });
+  const tag = (x, y, txt, c) => shape(x, y, 170, 34, 'ellipse', c, txt, 13);
   const PRI = { 'Cao': '#ff453a', 'Trung bình': '#ff9f0a', 'Thấp': '#32d74b' };
   const NOTE = 'Lưu ý: nội dung là nhận định tham khảo, chưa phải kết quả nghiên cứu thực tế.';
 
@@ -86,8 +88,7 @@
         card(x, 310, c, '01 MỤC TIÊU & NGƯỜI DÙNG\n' + goal, 240, 150, 14),
         card(x, 475, c, '02 HÀNH VI NGƯỜI DÙNG\n' + beh, 240, 130, 14),
         card(x, 620, c, '03 TRỌNG TÂM THIẾT KẾ\n' + focus, 240, 130, 14),
-        card(x, 765, c, '04 VẤN ĐỀ & HƯỚNG GIẢI QUYẾT\n' + pain, 240, 150, 14),
-        noimg(x, 935, 240, 150, name + ': sản phẩm thực tế')
+        card(x, 765, c, '04 VẤN ĐỀ & HƯỚNG GIẢI QUYẾT\n' + pain, 240, 150, 14)
       );
     });
     return out;
@@ -95,41 +96,82 @@
 
   /* ===== BOARD 02: CẢM HỨNG THIẾT KẾ (6 nhóm) ===== */
   const notes = (x, y, a, b, c) => [
-    card(x, y, '#ffd60a', 'ĐIỂM ẤN TƯỢNG\n' + a, 210, 120, 14),
-    card(x + 220, y, '#ff7ad9', 'NHẬN XÉT\n' + b, 210, 120, 14),
-    card(x + 440, y, '#32d74b', 'BÀI HỌC\n' + c, 210, 120, 14)
+    card(x, y, '#ffd60a', 'ĐIỂM ẤN TƯỢNG\n' + a, 210, 150, 14),
+    card(x + 220, y, '#ff7ad9', 'NHẬN XÉT\n' + b, 210, 150, 14),
+    card(x + 440, y, '#32d74b', 'BÀI HỌC\n' + c, 210, 150, 14)
   ];
 
   const board2 = () => {
-    const N = ['Tên sản phẩm + điểm gây ấn tượng', 'Nhận xét cá nhân', 'Bài học có thể vận dụng'];
-    // i = vị trí ô (3 cột x 2 hàng); content(x, y) dựng phần hình của nhóm
-    const G = (i, no, title, sub, c, content) => {
-      const x = (i % 3) * 760;
-      const y = 90 + Math.floor(i / 3) * 470;
-      return [...group(x, y, no + ' ' + title, sub, c), ...content(x, y + 80), ...notes(x, y + 230, ...N)];
+    // [điểm ấn tượng, nhận xét, bài học] cho từng nhóm 01 → 06
+    const NT = [
+      ['Airbnb: ảnh lớn, bộ lọc rõ ràng. Shopee: tìm kiếm và thanh toán gọn.',
+        'Sản phẩm tốt đặt tác vụ chính ngay tầm tay, ít bước, ít phải suy nghĩ.',
+        'Ưu tiên một hành động chính, giảm bước, dùng mẫu quen thuộc để người dùng không phải học lại.'],
+      ['Material Design, Apple HIG: component có đủ trạng thái, bo góc và khoảng cách thống nhất.',
+        'Component đồng nhất giúp giao diện dễ đoán và dev dựng nhanh hơn.',
+        'Dựng bộ component đủ trạng thái (mặc định, hover, vô hiệu, lỗi) trước khi thiết kế màn hình.'],
+      ['Apple, Medium: chỉ dùng vài cỡ chữ nhưng thứ tự đọc rất rõ.',
+        'Phân cấp tốt nhờ cỡ chữ, độ đậm và khoảng trắng, không cần thêm màu.',
+        'Giới hạn 3–4 cấp chữ (H1, H2, Body, Caption), nội dung chính từ 16px.'],
+      ['Stripe, Linear: một màu chính, phần còn lại là xám trung tính.',
+        'Dùng ít màu và có chủ đích thì giao diện dễ nhận diện hơn.',
+        'Dùng màu ngữ nghĩa cho trạng thái (thành công, lỗi, cảnh báo) và kiểm tra độ tương phản.'],
+      ['Material Design, Bootstrap: lưới 12 cột, khoảng cách theo bội số của 8.',
+        'Bố cục có lưới và khoảng cách đều giúp mắt quét nội dung nhanh hơn.',
+        'Dùng lưới và spacing theo bội số 8, kiểm tra trên desktop, tablet và mobile.'],
+      ['iOS, Material Design: hiệu ứng ngắn, đúng lúc, báo rõ kết quả thao tác.',
+        'Hiệu ứng nên giải thích thao tác chứ không chỉ để trang trí.',
+        'Mỗi thao tác đều có phản hồi (hover, loading, thành công / lỗi), giữ chuyển động ngắn gọn.']
+    ];
+    const AS = 'assets/freedom/';  // thư mục chứa ảnh: idea.png, btn.png, Typography.png, Colors.png, Grid.png
+    // mô tả ngắn dưới tiêu đề của từng nhóm (theo thứ tự 01 → 06)
+    const DESC = [
+      'Tổng hợp các sản phẩm và nền tảng có cách thiết kế phù hợp để tìm kiếm ý tưởng, tham khảo cách giải quyết vấn đề và định hướng trải nghiệm người dùng.',
+      'Nghiên cứu các thành phần UI như Button, Input, Card, Navigation và Modal nhằm xây dựng giao diện nhất quán, dễ sử dụng và thuận tiện khi phát triển.',
+      'Tham khảo cách sử dụng Typography, kích thước, độ đậm và phân cấp nội dung để đảm bảo thông tin dễ đọc, dễ hiểu và có thứ tự ưu tiên rõ ràng.',
+      'Xây dựng hệ thống màu sắc gồm Primary, Secondary, Neutral và Semantic nhằm tạo sự đồng nhất trong giao diện, đồng thời hỗ trợ nhận diện và truyền tải trạng thái.',
+      'Nghiên cứu Grid, Spacing và Alignment để tổ chức nội dung hợp lý, tạo sự cân bằng về thị giác và đảm bảo khả năng hiển thị trên nhiều kích thước màn hình.',
+      'Tham khảo các trạng thái Hover, Click, Transition, Loading và Feedback nhằm giúp người dùng nhận biết phản hồi của hệ thống và hiểu rõ hơn về thao tác của mình.'
+    ];
+    const colY = [90, 90, 90];     // y bắt đầu của nhóm kế tiếp trong từng cột
+    // i = thứ tự nhóm (cột = i % 3); ch = chiều cao phần hình (0 = chỉ có chữ)
+    // content(x, y) dựng phần hình; ghi chú nằm ngay dưới phần hình, nhóm sau nối tiếp nhóm trước
+    const G = (i, no, title, sub, c, ch, content) => {
+      const col = i % 3;
+      const x = col * 760;
+      const y = colY[col];
+      const top = y + 140;   // chừa chỗ cho đoạn mô tả (tối đa 3 dòng)
+      const ny = top + (ch ? ch + 20 : 0);
+      colY[col] = ny + 150 + 56;
+      return [
+        ...group(x, y, no + ' ' + title, sub, c),
+        text(x, y + 68, DESC[i], 14, '#636366', 650),
+        ...(content ? content(x, top) : []),
+        ...notes(x, ny, ...NT[i])
+      ];
     };
     return [
       text(0, 0, 'Cảm hứng thiết kế', 40, '#bf5af2', 520),
-      ...G(0, '01', 'Sản phẩm tham khảo', 'Website · Mobile App · Mini App · Web App · Dashboard', '#0a84ff',
-        (x, y) => ['Website', 'Mobile App', 'Mini App', 'Web App', 'Dashboard'].map((n, k) => noimg(x + k * 130, y, 120, 110, n))),
-      ...G(1, '02', 'Thành phần giao diện', 'Button · Input · Card · Navigation · Modal', '#32d74b',
-        (x, y) => ['Button', 'Input', 'Card', 'Navigation'].map((n, k) => noimg(x + k * 160, y, 150, 110, n))),
-      ...G(2, '03', 'Kiểu chữ & phân cấp', 'Typography · Font size · Weight · Hierarchy', '#ff453a',
-        (x, y) => [
-          text(x, y, 'Aa', 72, '#ff453a', 120),
-          text(x + 130, y + 5, 'Tiêu đề 32', 32, '#0a84ff', 260),
-          text(x + 130, y + 50, 'Tiêu đề phụ 22', 22, '#bf5af2', 260),
-          text(x + 130, y + 85, 'Nội dung 16, dễ đọc', 16, GREY, 280)
-        ]),
-      ...G(3, '04', 'Bảng màu', 'Primary · Secondary · Neutral · Semantic · Contrast', '#ff9f0a',
-        (x, y) => [['#0a84ff', 'Primary'], ['#bf5af2', 'Secondary'], ['#a8957c', 'Neutral'], ['#32d74b', 'Semantic'], ['#1d1d1f', 'Contrast']]
-          .flatMap(([c, n], k) => [shape(x + k * 100, y, 90, 76, 'rect', c), text(x + k * 100, y + 84, n, 12, GREY, 90)])),
-      ...G(4, '05', 'Bố cục & cách sắp xếp', 'Grid · Spacing · Alignment · Responsive', '#32d74b',
-        (x, y) => ['Grid', 'Spacing', 'Responsive'].map((n, k) => noimg(x + k * 215, y, 205, 120, 'Layout: ' + n))),
-      ...G(5, '06', 'Hiệu ứng & tương tác', 'Hover · Click · Transition · Loading · Feedback', '#0a84ff',
+      // 01: ảnh idea.png (các sản phẩm tham khảo)
+      ...G(0, '01', 'Sản phẩm tham khảo', 'Website · Mobile App · Mini App · Web App · Dashboard', '#0a84ff', 135,
+        (x, y) => [img(x, y, 650, 135, AS + 'idea.webp')]),
+      // 02: ảnh btn.png (tổng hợp UI Components)
+      ...G(1, '02', 'Thành phần giao diện', 'Button · Input · Card · Navigation · Modal', '#32d74b', 300,
+        (x, y) => [img(x, y, 650, 300, AS + 'btn.png')]),
+      // 03: ảnh Typography.png (ảnh dọc)
+      ...G(2, '03', 'Kiểu chữ & phân cấp', 'Typography · Font size · Weight · Hierarchy', '#ff453a', 430,
+        (x, y) => [img(x, y, 300, 430, AS + 'Typography.webp')]),
+      // 04: ảnh Colors.png (ảnh dọc)
+      ...G(3, '04', 'Bảng màu', 'Primary · Secondary · Neutral · Semantic · Contrast', '#ff9f0a', 445,
+        (x, y) => [img(x, y, 200, 445, AS + 'Colors.webp')]),
+      // 05: ảnh Grid.png
+      ...G(4, '05', 'Bố cục & cách sắp xếp', 'Grid · Spacing · Alignment · Responsive', '#32d74b', 260,
+        (x, y) => [img(x, y, 650, 260, AS + 'Grid.webp')]),
+      // 06: chỉ giữ sơ đồ (chưa có tư liệu tương tác thực tế nên bỏ khung GIF)
+      ...G(5, '06', 'Hiệu ứng & tương tác', 'Hover · Click · Transition · Loading · Feedback', '#0a84ff', 90,
         (x, y) => ['Hover', 'Click', 'Transition', 'Loading', 'Feedback'].flatMap((n, k) => [
-          shape(x + k * 130, y + 20, 100, 60, 'ellipse', PAL[k + 2], n),
-          ...(k < 4 ? [arrow(x + k * 130 + 102, y + 50, x + k * 130 + 128, y + 50, GREY)] : [])
+          shape(x + k * 150, y + 20, 130, 60, 'ellipse', PAL[k + 2], n, 15),
+          ...(k < 4 ? [arrow(x + k * 150 + 132, y + 50, x + k * 150 + 148, y + 50, GREY)] : [])
         ]))
     ];
   };
@@ -137,32 +179,69 @@
   /* ===== BOARD 03: VẤN ĐỀ TRẢI NGHIỆM NGƯỜI DÙNG (7 nhóm + mức ưu tiên) ===== */
   // [nhóm, màu, ưu tiên, biểu hiện, ảnh hưởng, hướng cải thiện]
   const UXC = [
-    ['Điều hướng', '#0a84ff', 'Cao', 'Quá nhiều mục menu, tên mục khó hiểu', 'Người dùng bị lạc, rời đi sớm', 'Ít mục hơn, tên rõ, chỉ rõ vị trí hiện tại'],
-    ['Cấu trúc thông tin', '#bf5af2', 'Cao', 'Nội dung liên quan rải rác, danh mục chồng chéo', 'Khó tìm thông tin, phải tìm lại nhiều lần', 'Nhóm theo tác vụ, thử card sorting'],
-    ['Phân cấp thị giác', '#ff9f0a', 'Trung bình', 'Mọi thứ cùng cỡ chữ, nhiều nút cạnh tranh', 'Không biết nhìn gì trước', '3 cấp chữ, 1 hành động chính mỗi màn hình'],
-    ['Khả năng sử dụng', '#ff453a', 'Cao', 'Vùng chạm nhỏ, form không báo lỗi rõ', 'Thao tác sai, bỏ dở', 'Vùng chạm lớn, báo lỗi ngay tại ô nhập'],
-    ['Responsive & Adaptability', '#32d74b', 'Trung bình', 'Desktop chỉ thu nhỏ, thao tác phụ thuộc hover', 'Dùng chậm trên điện thoại', 'Thiết kế mobile trước, kiểm tra từng kích thước'],
-    ['Tương tác & phản hồi', '#30b0c7', 'Trung bình', 'Bấm nút không thấy phản hồi, tải không báo trạng thái', 'Người dùng bấm lại nhiều lần, mất tin tưởng', 'Thêm trạng thái hover, loading, thành công / lỗi'],
-    ['Chuyển đổi', '#ff7ad9', 'Thấp', 'Liên hệ bị ẩn, form dài, CTA mơ hồ', 'Khách quan tâm bỏ đi', 'CTA nổi bật, form ngắn, thêm yếu tố tin cậy']
+    ['Điều hướng & cấu trúc thông tin', '#0a84ff', 'Cao',
+      'Quá nhiều mục menu, tên mục khó hiểu\nDanh mục trùng lặp, nội dung liên quan rải rác',
+      'Người dùng bị lạc, phải tìm lại nhiều lần, rời đi sớm',
+      '• Rà soát lại hệ thống menu và danh mục\n• Nhóm nội dung liên quan, bỏ danh mục trùng lặp\n• Làm rõ trạng thái mục đang truy cập\n• Tìm đến nội dung với ít thao tác hơn'],
+    ['Bố cục & phân cấp nội dung', '#ff9f0a', 'Trung bình',
+      'Nhiều thành phần có độ nổi bật giống nhau\nKhoảng cách giữa section, card chưa thống nhất',
+      'Không biết nhìn gì trước, CTA chính bị thành phần phụ lấn át',
+      '• Điều chỉnh thứ tự ưu tiên giữa tiêu đề, nội dung, hành động\n• Hạn chế nhiều thành phần nổi bật như nhau\n• Thống nhất khoảng cách section, card, nội dung\n• CTA chính dễ nhận biết'],
+    ['Khả năng sử dụng', '#ff453a', 'Cao',
+      'Vùng chạm nhỏ, lỗi không báo rõ vị trí\nLuồng thao tác chưa chỉ ra bước tiếp theo',
+      'Thao tác sai, bỏ dở, không biết làm gì tiếp',
+      '• Kiểm tra kích thước, vùng tương tác của Button, Input, Icon\n• Thuận tiện thao tác trên màn hình cảm ứng\n• Báo lỗi cụ thể tại vị trí cần xử lý\n• Rà soát luồng để luôn rõ bước tiếp theo'],
+    ['Responsive', '#32d74b', 'Trung bình',
+      'Tràn nội dung, vỡ bố cục, chữ quá nhỏ\nChức năng phụ thuộc Hover trên mobile',
+      'Khó sử dụng trên tablet và điện thoại',
+      '• Rà soát Desktop, Tablet, Mobile\n• Chỉnh cách sắp xếp Card, Grid, section theo từng kích thước\n• Không phụ thuộc hoàn toàn vào Hover'],
+    ['Tương tác & phản hồi', '#30b0c7', 'Trung bình',
+      'Thiếu trạng thái của Button, Input\nKhông có Loading hoặc thông báo sau thao tác',
+      'Người dùng bấm nhiều lần, mất tin tưởng',
+      '• Button: Default, Hover, Active, Disabled\n• Input: Default, Focus, Error, Success\n• Thêm Loading khi xử lý dữ liệu\n• Thông báo rõ sau khi lưu, gửi, cập nhật'],
+    ['Form & chuyển đổi', '#ff7ad9', 'Thấp',
+      'Form nhiều trường, khó phân biệt bắt buộc\nCTA mơ hồ, lỗi không hiện tại trường',
+      'Khách đang quan tâm bỏ dở biểu mẫu',
+      '• Chỉ giữ trường thông tin thật sự cần thiết\n• Làm rõ trường bắt buộc / không bắt buộc\n• Hiển thị lỗi ngay tại trường tương ứng\n• CTA nổi bật, nội dung dễ hiểu\n• Có thông báo khi hoàn thành biểu mẫu']
   ];
 
   const board3 = () => {
+    const AS = 'assets/freedom/';   // 1.png … 6.png; 1.1 / 2.1 / 3.1 là ảnh After
+    const P = { 'Cao': 'P1 · Quan trọng', 'Trung bình': 'P2 · Cần cải thiện', 'Thấp': 'P3 · Hoàn thiện' };
     const out = [
       text(0, 0, 'Vấn đề trải nghiệm người dùng', 40, '#ff453a', 700),
-      ...['Biểu hiện', 'Ảnh hưởng', 'Hướng cải thiện', 'Trước', 'Sau'].map((t, k) => text([230, 470, 710, 950, 1190][k], 66, t, 18, GREY, 230))
+      ...['Nhóm vấn đề · Ưu tiên', 'Biểu hiện', 'Ảnh hưởng', 'Hướng cải thiện', 'Hình ảnh']
+        .map((t, k) => text([0, 230, 490, 730, 1060][k], 66, t, 18, GREY, 240))
     ];
+    let y = 110;
     UXC.forEach(([cat, c, pr, signs, impact, fix], i) => {
-      const y = 110 + i * 220;
+      const n = i + 1;
       out.push(
-        shape(0, y, 200, 100, 'rect', c, cat),
-        tag(55, y + 112, pr, PRI[pr]),
-        card(230, y, '#ffd60a', signs, 220, 170),
-        card(470, y, '#ff7ad9', impact, 220, 170),
-        card(710, y, '#32d74b', fix, 220, 170),
-        noimg(950, y, 220, 170, 'Trước · Desktop / Mobile'),
-        noimg(1190, y, 220, 170, 'Sau · Desktop / Mobile')
+        shape(0, y, 200, 90, 'rect', c, cat, 16),
+        tag(15, y + 100, P[pr], PRI[pr]),
+        card(230, y, '#ffd60a', signs, 240, 200, 13),
+        card(490, y, '#ff7ad9', impact, 220, 200, 13),
+        card(730, y, '#32d74b', fix, 300, 200, 13)
       );
+      if (i < 3) out.push(
+        text(1060, y, 'BEFORE', 14, '#ff453a', 220),
+        text(1300, y, 'AFTER', 14, '#32d74b', 220),
+        img(1060, y + 26, 220, 170, AS + n + '.webp'),
+        img(1300, y + 26, 220, 170, AS + n + '.1.webp')
+      );
+      else out.push(
+        text(1060, y, 'MINH HỌA', 14, GREY, 220),
+        img(1060, y + 26, 220, 170, AS + n + '.webp')
+      );
+      y += 250;
     });
+    // 07: kiểm tra trước khi bàn giao + thứ tự ưu tiên
+    out.push(
+      shape(0, y, 200, 90, 'rect', GREY, 'Kiểm tra trước khi bàn giao', 16),
+      card(230, y, '#d1d1d6', 'KIỂM TRA TRƯỚC KHI BÀN GIAO\n• Các kích thước màn hình phổ biến\n• Đối chiếu Figma: bố cục, màu sắc, Typography, Spacing\n• Trạng thái tương tác và luồng hoạt động thực tế\n• Không phát sinh lỗi hiển thị, lỗi thao tác sau khi cập nhật', 480, 170, 13),
+      card(730, y, '#ffd60a', 'THỨ TỰ ƯU TIÊN TRIỂN KHAI\nP1 – Quan trọng: điều hướng, cấu trúc thông tin, khả năng sử dụng\nP2 – Cần cải thiện: phân cấp thị giác, responsive, tương tác và phản hồi\nP3 – Hoàn thiện: form, CTA, tối ưu chuyển đổi', 300, 170, 13),
+      text(1060, y, 'Lưu ý: đối chiếu với chức năng và nghiệp vụ hiện tại trước khi triển khai. Ưu tiên cải thiện trải nghiệm, không thay đổi logic đang có nếu chưa thống nhất.', 14, GREY, 460)
+    );
     return out;
   };
 
@@ -188,10 +267,9 @@
         text(x, 110, '0' + (i + 1), 44, c, 120),
         shape(x, 170, 240, 80, 'rect', c, name),
         text(x, 256, en, 15, GREY, 240),
-        card(x, 290, c, desc, 240, 120, 15),
-        card(x, 425, '#ffd60a', 'VÍ DỤ\n' + ex, 240, 100, 14),
-        card(x, 540, '#ff7ad9', 'QUAN ĐIỂM\n' + view, 240, 100, 14),
-        noimg(x, 660, 240, 170, 'Minh họa: ' + en)
+        card(x, 290, c, desc, 240, 140, 15),
+        card(x, 445, '#ffd60a', 'VÍ DỤ\n' + ex, 240, 110, 14),
+        card(x, 570, '#ff7ad9', 'QUAN ĐIỂM\n' + view, 240, 110, 14)
       );
     });
     return out;
@@ -221,42 +299,48 @@
         shape(x, 150, 250, 80, 'ellipse', c, (i + 1) + '. ' + name),
         card(x, 255, '#d1d1d6', 'ĐẦU VÀO\n' + (i ? STEPS[i - 1][3] : 'Yêu cầu từ khách hàng'), 250, 100, 14),
         card(x, 375, c, 'HOẠT ĐỘNG\n' + doing, 250, 140, 14),
-        card(x, 535, '#ffd60a', 'ĐẦU RA\n' + outp, 250, 100, 14),
-        noimg(x, 655, 250, 170, name)
+        card(x, 535, '#ffd60a', 'ĐẦU RA\n' + outp, 250, 100, 14)
       );
       if (i < STEPS.length - 1) out.push(arrow(x + 254, 190, x + 286, 190, GREY));
     });
+
     return out;
   };
 
   /* ===== BOARD 06: Ý TƯỞNG & THỬ NGHIỆM (5 giai đoạn) ===== */
   const board6 = () => {
     const X = i => i * 340;
+    const AS = 'assets/freedom/';
     const stage = (i, n, title, c) => [text(X(i), 70, n, 40, c, 100), shape(X(i), 125, 300, 60, 'rect', c, title)];
     return [
       text(0, 0, 'Ý tưởng & thử nghiệm', 40, '#ff7ad9', 600),
 
+      // 01: chỉ chữ (hướng tiếp cận, vấn đề cần giải quyết, ý tưởng đề xuất)
       ...stage(0, '01', 'Ý tưởng ban đầu', '#ffd60a'),
-      noimg(X(0), 205, 300, 180, 'Ý tưởng ban đầu'),
-      card(X(0), 405, '#ffd60a', 'Xác định hướng tiếp cận\nGhi nhận ý tưởng\nĐề xuất phương án', 300, 120, 15),
+      card(X(0), 205, '#ffd60a', 'Vấn đề cần giải quyết\nHướng tiếp cận\nCác ý tưởng đề xuất', 300, 140, 15),
 
+      // 02: chữ + khung ảnh (chỉ dùng khi có sketch / ghi chú thực tế, nếu không có thì xoá khung)
       ...stage(1, '02', 'Brainstorming', '#ff9f0a'),
       card(X(1), 205, '#ff9f0a', 'Phát triển nhiều hướng giải quyết', 300, 90, 15),
       card(X(1) + 20, 315, '#ffd60a', 'Kết nối & mở rộng ý tưởng', 280, 90, 15),
       card(X(1), 425, '#ff7ad9', 'Phác thảo nhanh', 300, 90, 15),
+      img(X(1), 535, 300, 170, AS + 'feedback.webp', 'cover', 'top'),
+      text(X(1), 712, 'Góp ý của khách hàng', 13, GREY, 300),
 
+      // 03: khung ảnh A/B/C (chỉ dùng khi có các phương án thử nghiệm thực tế, nếu không có thì xoá khung)
       ...stage(2, '03', 'Thử nghiệm', '#0a84ff'),
-      noimg(X(2), 205, 300, 110, 'Phương án A · Bố cục'),
-      noimg(X(2), 330, 300, 110, 'Phương án B · Màu sắc'),
-      noimg(X(2), 455, 300, 110, 'Phương án C · Tương tác'),
+       img(X(2), 205, 300, 240, AS + 'fd_1.webp', 'cover', 'center'),
+      text(X(2), 452, 'Chỉnh sửa theo góp ý', 13, GREY, 300),
 
+      // 04: chỉ chữ
       ...stage(3, '04', 'So sánh & đánh giá', '#bf5af2'),
-      noimg(X(3), 205, 300, 180, 'So sánh A / B / C'),
-      card(X(3), 405, '#bf5af2', 'Ưu / nhược điểm từng phương án\nMức độ phù hợp người dùng\nKhả năng triển khai', 300, 130, 14),
+      card(X(3), 205, '#bf5af2', 'Ưu / nhược điểm từng phương án\nMức độ phù hợp người dùng\nKhả năng triển khai', 300, 140, 14),
 
+      // 05: chỉ chữ
       ...stage(4, '05', 'Lựa chọn giải pháp', '#32d74b'),
-      noimg(X(4), 205, 300, 180, 'Phương án cuối cùng'),
-      card(X(4), 405, '#32d74b', 'Phương án được chọn + lý do\nGiá trị mang lại\nHướng phát triển tiếp theo', 300, 130, 14),
+      card(X(4), 205, '#32d74b', 'Phương án được chọn + lý do\nGiá trị mang lại\nHướng phát triển tiếp theo', 300, 140, 14),
+      img(X(4), 365, 300, 240, AS + 'Success.webp', 'cover', 'center'),
+      text(X(4), 612, 'Kết quả sau chỉnh sửa', 13, GREY, 300),
 
       ...[0, 1, 2, 3].map(i => arrow(X(i) + 304, 155, X(i) + 336, 155, GREY))
     ];
@@ -371,6 +455,17 @@
       return `<polygon points="${pts}" ${st}/>`;
     }
     return `<rect x="2" y="2" width="${w - 4}" height="${h2 - 4}" rx="10" ${st}/>`;
+  };
+
+  // cỡ chữ tự co theo kích thước hình (dùng khi hình không đặt fs riêng)
+  const autoFs = (txt, w, h2, kind) => {
+    const s = String(txt || '');
+    const longest = Math.max(1, ...s.split(/\s+/).map(x => x.length));
+    const lines = s.split('\n').length;
+    const inner = kind === 'rect' ? .86 : .62;
+    const byW = (w * inner) / (longest * .65);
+    const byH = (h2 * inner) / (1.25 * lines);
+    return Math.max(10, Math.min(22, Math.floor(Math.min(byW, byH))));
   };
 
   const bboxOf = it => {
@@ -614,6 +709,23 @@
       clearTimeout(tt);
       tt = setTimeout(() => { toastEl.hidden = true; }, 1600);
     };
+
+    // xem ảnh lớn
+    const lb = h('div', 'fr-lb');
+    lb.hidden = true;
+    lb.tabIndex = -1;
+    const lbImg = new Image();
+    lbImg.alt = '';
+    const lbRep = h('button', 'fr-lb-rep', 'Thay ảnh');
+    lbRep.type = 'button';
+    lb.append(lbImg, lbRep);
+    root.append(lb);
+    let lbId = null;
+    const closeLb = () => { lb.hidden = true; lbId = null; };
+    const openLb = it => { lbId = it.id; lbImg.src = it.src; lb.hidden = false; lb.focus(); };
+    lb.addEventListener('click', e => { if (e.target !== lbRep) closeLb(); });
+    lb.addEventListener('keydown', e => { if (e.key === 'Escape') closeLb(); });
+    lbRep.addEventListener('click', () => { replaceId = lbId; closeLb(); file.click(); });
 
     /* ===== SIDEBAR ===== */
     const rows = {};
@@ -861,6 +973,7 @@
       } else if (it.t === 'shape') {
         el.innerHTML = '<svg preserveAspectRatio="none"></svg>';
         const tx = h('div', 'fr-txt', it.txt || '');
+        tx.style.fontSize = (it.fs || autoFs(it.txt, it.w, it.h, it.kind)) + 'px';
         tx.style.fontFamily = HAND;
         el.append(tx);
       } else if (it.t === 'noimg') {
@@ -870,6 +983,7 @@
         im.src = it.src;
         im.draggable = false;
         im.alt = '';
+        if (it.fit) im.style.objectFit = it.fit;
         el.append(im);
       }
       itemsLayer.append(el);
@@ -1159,6 +1273,7 @@
       if (mode === 'pinch') { if (ptrs.size < 2) { mode = null; g = null; } return; }
       if (!mode) return;
       if (mode === 'drag' && g && g.moved) touch();
+      if (mode === 'drag' && g && !g.moved && g.it.t === 'image' && e.type === 'pointerup') openLb(g.it);
       if (mode === 'resize') touch();
       if (mode === 'draw') touch();
       if (mode === 'draw' && g && g.it) select(null);

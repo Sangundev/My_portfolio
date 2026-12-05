@@ -12,8 +12,8 @@ document.addEventListener("DOMContentLoaded", () => {
   /* dark: true/false = tự khai báo (chắc chắn nhất, nhất là khi mở file trực tiếp).
      Bỏ dark đi thì ảnh sẽ được đo độ sáng tự động (chỉ chạy khi có server). */
   const WALLPAPERS = [
-    { name: "Wall 1",   img: "assets/wallpapers/wall_1.jpg.png", dark: true },
-    { name: "Wall 2",   img: "assets/wallpapers/wall_2.jpg.png", dark: true },
+    { name: "Wall 1",   img: "assets/wallpapers/wall_1.jpg.webp", dark: true },
+    { name: "Wall 2",   img: "assets/wallpapers/wall_2.jpg.webp", dark: true },
     { name: "Lavender", bg: "linear-gradient(135deg,#c9c3ff,#a8d0ff 45%,#f3c6ff)", dark: false },
     { name: "Sunset",   bg: "linear-gradient(135deg,#ffd1a8,#ff9fb8 50%,#9d8cff)", dark: false },
     { name: "Ocean",    bg: "linear-gradient(135deg,#9be3ff,#5aa2ff 50%,#6c5cff)", dark: false },

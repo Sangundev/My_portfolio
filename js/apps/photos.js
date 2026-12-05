@@ -25,7 +25,7 @@
   const SETS = {
     favorites: { name: "Favorites", folder: "favorites", hue: 340 },
     videos: { name: "Videos", folder: "video", hue: 280, video: true },
-    people: { name: "People & Pets", folder: "people-pets", hue: 200 },
+    feedback: { name: "Feedback", folder: "feedback", hue: 120 },
   };
 
   const ALL = [];
@@ -106,7 +106,7 @@
     albums: "Album",
     favorites: "Yêu thích",
     videos: "Video",
-    people: "Người & Thú cưng",
+    feedback: "Feedback khách hàng",
     shared: "Album chia sẻ",
   };
   // icon, tiêu đề (EN), tiêu đề (VI), mô tả (EN), mô tả (VI)
@@ -132,12 +132,12 @@
       "Videos you add will appear here.",
       "Video bạn thêm sẽ hiện ở đây.",
     ],
-    people: [
-      "person",
-      "No People or Pets",
-      "Chưa có người hoặc thú cưng",
-      "Photos of people and pets will appear here.",
-      "Ảnh người và thú cưng sẽ hiện ở đây.",
+    feedback: [
+      "chat",
+      "No Feedback",
+      "Chưa có feedback",
+      "Customer feedback will appear here.",
+      "Feedback của khách hàng sẽ hiện ở đây.",
     ],
     shared: [
       "collections",
@@ -151,7 +151,7 @@
   const PINNED = [
     ["favorites", "Favorites", "heart"],
     ["videos", "Videos", "video"],
-    ["people", "People & Pets", "person"],
+    ["feedback", "Feedback", "chat"],
   ];
   const SIDE = [
     {
@@ -198,6 +198,9 @@
     ),
     person: svg(
       '<circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1-3.8 4-5.2 7-5.2s6 1.4 7 5.2"/>',
+    ),
+    chat: svg(
+      '<path d="M5.5 5h13A1.5 1.5 0 0120 6.5v8a1.5 1.5 0 01-1.5 1.5H11l-4.5 3.5V16H5.5A1.5 1.5 0 014 14.5v-8A1.5 1.5 0 015.5 5z"/>',
     ),
     trash: svg('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>'),
     left: svg('<path d="M14.5 6l-6 6 6 6"/>'),

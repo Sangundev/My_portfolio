@@ -17,7 +17,7 @@
 
   const PIC_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" fill="#d3262f" stroke="#fff" stroke-width="6"/><ellipse cx="32" cy="40" rx="11" ry="13" fill="#2a0a0c"/><circle cx="24" cy="26" r="3" fill="#fff"/><circle cx="40" cy="26" r="3" fill="#fff"/></svg>');
 
-  const PROJECT_URL = 'https://sangundev.github.io/Project/';
+  const PROJECT_URL = 'https://sangundev.github.io/Showcase/';
 
   const CV_URL = 'https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing';
 
@@ -31,8 +31,8 @@
     // Trash: mục nào có trash:true thì bấm vào chỉ hiện thông báo, không mở
     t_txt: { name: 'World Domination Plan.txt', img: 'txt',   date: '2026-06-01', src: TXT_ICON,                trash: true },
     t_img: { name: 'breakdown.img',             img: 'image', date: '2026-06-02', src: PIC_ICON,                trash: true },
-    t_pdf: { name: 'sorry_no thanks.pdf',       img: 'pdf',   date: '2026-06-03', src: 'assets/folders/pdf.png', trash: true },
-    t_web: { name: 'portfolio.html',        img: 'app',   date: '2026-06-04', src: 'assets/dock/Safari.png', trash: true, link: 'portfolio.html' },
+    t_pdf: { name: 'sorry_no thanks.pdf',       img: 'pdf',   date: '2026-06-03', src: 'assets/folders/pdf.webp', trash: true },
+    t_web: { name: 'portfolio.html',        img: 'app',   date: '2026-06-04', src: 'assets/dock/Safari.webp', trash: true, link: 'portfolio.html' },
 
     // Thư mục con (chỉ xem được khi đi vào bên trong Finder). leaf = chưa có nội dung
     wp_landing: { name: 'Landing page', img: 'folder', date: '2026-03-01', link: PROJECT_URL },
@@ -152,7 +152,7 @@
     return p;
   };
 
-  const imgSrc = k => FILES[k].src || `assets/folders/${FILES[k].img}.png`;
+  const imgSrc = k => FILES[k].src || `assets/folders/${FILES[k].img}.webp`;
   const kindOf = k => KIND[FILES[k].img] || 'Document';
   const fmt = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const tagColor = n => (TAGS.find(t => t[0] === n) || [])[1];
@@ -234,7 +234,7 @@
     const nav = pill(back, h('i', 'fd-div'), fwd);
 
     const title = h('div', 'fd-title');
-    const tIco = mkImg('assets/folders/folder.png');
+    const tIco = mkImg('assets/folders/folder.webp');
     const tText = h('span');
     title.append(tIco, tText);
 
