@@ -20,32 +20,47 @@
     {
       name: "Ngọc Sang",
       avatar: "assets/system/avata.webp",
-      preview: "Tap a question to open it",
+      preview: { en: "Tap a question to open it", vi: "Chạm vào một câu hỏi để mở" },
       items: [
         {
-          q: "Where do you draw inspiration from when designing?",
-          a: "I usually study competitors in the same industry and browse Pinterest, Cosmos, Freepik... for ideas on layout, color and typography, then combine them with my own creative thinking.",
+          q: { en: "Where do you draw inspiration from when designing?", vi: "Bạn lấy cảm hứng thiết kế từ đâu?" },
+          a: {
+            en: "I usually study competitors in the same industry and browse Pinterest, Cosmos, Freepik... for ideas on layout, color and typography, then combine them with my own creative thinking.",
+            vi: "Mình thường nghiên cứu đối thủ cùng ngành và lướt Pinterest, Cosmos, Freepik... để tìm ý tưởng về bố cục, màu sắc, typography, rồi kết hợp với tư duy sáng tạo của riêng mình.",
+          },
           sticker: "❤️",
           pos: "tr",
           open: true,
         },
         {
-          q: "What roles and types of clients have you worked with?",
-          a: "I've worked with a wide range of clients, from family-run businesses to chain enterprises, and collaborated closely with the Sales and Development teams to deliver products.",
+          q: { en: "What roles and types of clients have you worked with?", vi: "Bạn đã làm việc với những vai trò và loại khách hàng nào?" },
+          a: {
+            en: "I've worked with a wide range of clients, from family-run businesses to chain enterprises, and collaborated closely with the Sales and Development teams to deliver products.",
+            vi: "Mình đã làm việc với nhiều khách hàng, từ doanh nghiệp gia đình đến chuỗi doanh nghiệp, và phối hợp chặt chẽ với đội Sales và Development để bàn giao sản phẩm.",
+          },
         },
         {
-          q: "What's the hardest part of starting a design?",
-          a: "The hardest part is when clients haven't defined their needs clearly or keep changing direction. I usually present several visual options, shaped by the brand's own identity, so clients can picture them easily and choose the right direction.",
+          q: { en: "What's the hardest part of starting a design?", vi: "Khó nhất khi bắt đầu một thiết kế là gì?" },
+          a: {
+            en: "The hardest part is when clients haven't defined their needs clearly or keep changing direction. I usually present several visual options, shaped by the brand's own identity, so clients can picture them easily and choose the right direction.",
+            vi: "Khó nhất là khi khách hàng chưa xác định rõ nhu cầu hoặc liên tục thay đổi hướng đi. Mình thường đưa ra vài phương án trực quan, dựa trên chính nhận diện thương hiệu, để khách dễ hình dung và chọn đúng hướng.",
+          },
           sticker: "⭐",
           pos: "tl",
         },
         {
-          q: "What's your favorite design topic?",
-          a: "I love Web UI/UX Design, especially a minimalist, Apple-inspired style that feels modern and refined, focused on usability and a smooth user journey.",
+          q: { en: "What's your favorite design topic?", vi: "Chủ đề thiết kế bạn yêu thích là gì?" },
+          a: {
+            en: "I love Web UI/UX Design, especially a minimalist, Apple-inspired style that feels modern and refined, focused on usability and a smooth user journey.",
+            vi: "Mình yêu Web UI/UX Design, đặc biệt là phong cách tối giản lấy cảm hứng từ Apple, hiện đại và tinh tế, tập trung vào tính dễ dùng và hành trình người dùng mượt mà.",
+          },
         },
         {
-          q: "Where do you want to go in the future?",
-          a: "I want to grow deeper in Product Design and UI/UX Design, building simple, intuitive digital products that effectively meet real user needs.",
+          q: { en: "Where do you want to go in the future?", vi: "Bạn muốn đi tới đâu trong tương lai?" },
+          a: {
+            en: "I want to grow deeper in Product Design and UI/UX Design, building simple, intuitive digital products that effectively meet real user needs.",
+            vi: "Mình muốn đi sâu hơn vào Product Design và UI/UX Design, xây dựng những sản phẩm số đơn giản, trực quan, đáp ứng hiệu quả nhu cầu thực của người dùng.",
+          },
           sticker: "❤️",
           pos: "tr",
         },
@@ -123,7 +138,9 @@
       chev.innerHTML = svg('<path d="M9 5l7 7-7 7"/>');
       rr.append(h("time", null, TIME), chev);
       hd.append(h("strong", null, c.name), rr);
-      t.append(hd, h("p", null, c.preview));
+      const pv = h("p", null, Lang.pick(c.preview));
+      Lang.watch(app, () => { pv.textContent = Lang.pick(c.preview); });
+      t.append(hd, pv);
       r.append(h("span", "ct-dot"), avatar(c), t);
       r.addEventListener("click", () => {
         r.classList.remove("unread"); // đọc rồi thì mất chấm xanh
@@ -147,7 +164,7 @@
       const k = sInput.value.trim().toLowerCase();
       rows.forEach((r, i) => {
         const c = CONVOS[i];
-        r.hidden = !!k && !(c.name + " " + c.preview).toLowerCase().includes(k);
+        r.hidden = !!k && !(c.name + " " + Lang.pick(c.preview)).toLowerCase().includes(k);
       });
     });
     search.append(sInput);
@@ -335,7 +352,7 @@
         q.type = "button";
         q.setAttribute("aria-expanded", "false");
 
-        const pill = h("span", "ct-pill", f.q);
+        const pill = h("span", "ct-pill", Lang.pick(f.q));
         const tog = h("span", "ct-tog");
         tog.setAttribute("aria-hidden", "true");
         q.append(pill, tog);
@@ -349,7 +366,12 @@
         // câu trả lời: grid 0fr → 1fr để mở mượt mà không cần biết trước chiều cao
         const ans = h("div", "ct-a");
         const inner = h("div", "ct-a-in");
-        inner.append(h("p", "ct-bubble", f.a));
+        const bub = h("p", "ct-bubble", Lang.pick(f.a));
+        inner.append(bub);
+        Lang.watch(bub, () => {
+          pill.firstChild.nodeValue = Lang.pick(f.q);   // firstChild là chữ, sticker nằm phía sau nên không mất
+          bub.textContent = Lang.pick(f.a);
+        });
         ans.append(inner);
         ans.id = `ct-a-${ci}-${i}-${Math.random().toString(36).slice(2, 7)}`;
         q.setAttribute("aria-controls", ans.id);
@@ -383,11 +405,12 @@
 
       // Lời mời liên hệ ở cuối (bấm = mở Details)
       const end = h("div", "ct-end");
-      const endBtn = h(
-        "button",
-        "ct-bubble ct-me",
-        "Still curious? Let’s talk — tap here for ways to reach me.",
-      );
+      const INVITE = {
+        en: "Still curious? Let’s talk — tap here for ways to reach me.",
+        vi: "Vẫn còn tò mò? Cùng trò chuyện nhé — bấm vào đây để xem cách liên hệ.",
+      };
+      const endBtn = h("button", "ct-bubble ct-me", Lang.pick(INVITE));
+      Lang.watch(endBtn, () => { endBtn.textContent = Lang.pick(INVITE); });
       endBtn.type = "button";
       endBtn.addEventListener("click", () => toggleDetails(true));
       end.append(endBtn);
@@ -422,7 +445,9 @@
     plus.setAttribute("aria-hidden", "true");
     plus.innerHTML =
       '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
-    const field = h("button", "ct-comp-field", "Message · tap to contact me");
+    const FIELD = { en: "Message · tap to contact me", vi: "Tin nhắn · chạm để liên hệ với mình" };
+    const field = h("button", "ct-comp-field", Lang.pick(FIELD));
+    Lang.watch(field, () => { field.textContent = Lang.pick(FIELD); });
     field.type = "button";
     field.addEventListener("click", () => toggleDetails(true));
     comp.append(plus, field);

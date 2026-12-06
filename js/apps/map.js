@@ -207,7 +207,7 @@
     },
   ];
 
-  const TXT = {
+  const TXT_VI = {
     title: "Design Journey",
     lead: "Hành trình phát triển nghề nghiệp qua những điểm dừng thực tế.",
     sub: "Bản đồ TP.HCM thu gọn quanh 4 điểm: đúng hướng Bắc, số km hiển thị là khoảng cách thật giữa các cột mốc.",
@@ -221,6 +221,96 @@
       "Khoảng cách thật theo đường chim bay (bản đồ đã được thu nhỏ). Quãng đường đi thực tế dài hơn.",
     maps: "Mở trên Google Maps",
   };
+
+  const TXT_EN = {
+    title: "Design Journey",
+    lead: "My career path through real stops along the way.",
+    sub: "A compact Ho Chi Minh City map around 4 stops: true north up, and the km shown are the real distances between landmarks.",
+    sign1: "Ho Chi Minh City",
+    sign2: "My work. My journey.",
+    tasks: "Key responsibilities",
+    projects: "Featured projects",
+    highlights: "Key contributions",
+    dist: "Distance to other stops",
+    distNote: "Straight-line distance (the map is scaled down). Actual travel distance is longer.",
+    maps: "Open in Google Maps",
+  };
+  const TXT_L = { vi: TXT_VI, en: TXT_EN };
+  const TXT = new Proxy({}, { get: (_, k) => (TXT_L[Lang.get()] || TXT_VI)[k] });
+
+  // Bản tiếng Anh nội dung 4 mốc (tiếng Việt nằm sẵn trong COMPANIES)
+  const CO_EN = {
+    hutech: {
+      role: "Bachelor of Information Technology – Software Engineering",
+      tasksTitle: "Study & Research",
+      projectsTitle: "GitHub",
+      highlightsTitle: "Professional focus",
+      tasks: [
+        "Built a foundation in logical thinking, data structures, algorithms and the software development process; understood how systems run, how data flows and how users interact with an app",
+        "Gained basic Web/Mobile programming knowledge with HTML, CSS, JavaScript, C#, .NET, PHP, Node.js and Docker, which supports communication and collaboration with developers",
+        "Completed course projects on designing and building multi-platform digital products, including mobile apps, websites and desktop management systems",
+      ],
+      projects: [{ name: "github.com/Sangundev", url: "https://github.com/Sangundev" }],
+      highlights: ["Applied technical knowledge and systems thinking to researching, designing and developing digital products."],
+    },
+    miniai: {
+      role: "Product Designer",
+      tasks: [
+        "One of the first members to help build the Zalo Mini App development team at Miniai",
+        "Researched the Vietnamese market and user behavior, proposed ideas and developed the first template interfaces",
+        "Designed and improved Mini App interfaces and features such as user profiles, loyalty points, membership and interactive games",
+        "Built a library of customizable, reusable templates for many business fields",
+        "Worked with developers on design handoff, build testing and product polish",
+        "Joined technology and digital transformation events inside and outside the province to deploy and trial real apps and collect customer feedback to improve the product",
+      ],
+      projects: [
+        { name: "Miniai – Zalo Mini App Template Library", search: "Miniai" },
+        { name: "Tmark – Zalo Mini App", search: "Tmark" },
+        { name: "Real template apps for brands: KFC, YADEA, Pernod Ricard, Nerman and Viet My Dental Clinic" },
+      ],
+      highlights: [
+        "Helped build an interface library that Miniai kept using and commercializing for new clients after I left.",
+        "Developed a reusable, scalable interface system that shortened product delivery time.",
+      ],
+    },
+    digibird: {
+      role: "UI/UX Designer (Zalo Mini App)",
+      highlightsTitle: "Experience & Lessons Learned",
+      tasks: [
+        "Responsible for interface design, the template system and industry-specific features on the Zalo Mini App platform",
+        "Worked closely with Developers and Product to bring designs to life, ensuring a smooth, intuitive experience that carries each brand's identity",
+        "Researched, analyzed and optimized user flows to improve usability and efficiency for business applications",
+      ],
+      projects: [
+        { name: "Took part in designing and delivering 35+ Zalo Mini Apps and a diverse template system serving many business fields" },
+        { name: "Took part in developing solutions that digitize operations, sales and customer care on mobile" },
+        { name: "Had the chance to join projects in the client and partner ecosystem with well-known brands such as Vinamilk, Viettel Money, Castrol, Nutifood, PNJ, FPT Shop, ZaloPay, MoMo and VNPAY" },
+      ],
+      highlights: [
+        "My first time in a professional environment, with exposure to real product design processes and projects for major brands.",
+        "Improved my ability to design interfaces across industries, adapting flexibly to each client's brand and business needs.",
+        "Learned to build a highly reusable, flexible Template System that saves design and delivery time.",
+        "Improved cross-team collaboration, problem solving and turning business requirements into intuitive user experiences.",
+      ],
+    },
+    nasani: {
+      role: "2D Designer (Website)",
+      tasks: [
+        "Responsible for designing the interfaces of digital products, focusing on originality and visual experience for websites",
+        "Worked closely with Sales and Developers to understand requirements and deliver in practice",
+        "Shaped the design style and optimized interface components to meet the varied needs of digital projects",
+      ],
+      projects: [
+        { name: "Took part in designing and delivering “500+ projects” of websites for partners and clients" },
+        { name: "Digital products focused on professional, one-of-a-kind website design" },
+      ],
+      highlights: [
+        "Took part directly in large-scale production of 500+ successful website projects, helping streamline coordination between departments.",
+        "Kept the aesthetic quality and originality across the company's diverse range of digital products.",
+      ],
+    },
+  };
+  const locC = c => (Lang.get() === "en" && CO_EN[c.id] ? { ...c, ...CO_EN[c.id] } : c);
 
   const DEF = { rz: -28, rx: 58 }; // góc nhìn mặc định (rz = 0 là Bắc hướng lên)
   const MQ = window.matchMedia("(max-width:1100px)");
@@ -374,8 +464,9 @@
     "Tây",
     "Tây Bắc",
   ];
-  const dirName = (b) => DIRS[Math.round(b / 45) % 8];
-  const fmtKm = (k) => k.toFixed(1).replace(".", ",") + " km";
+  const DIRS_EN = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"];
+  const dirName = (b) => (Lang.get() === "en" ? DIRS_EN : DIRS)[Math.round(b / 45) % 8];
+  const fmtKm = (k) => (Lang.get() === "en" ? k.toFixed(1) : k.toFixed(1).replace(".", ",")) + " km";
 
   /* Tải ảnh thật nếu có, không có thì giữ hình dự phòng của CSS */
   const bgTry = (node, src) => {
@@ -1581,7 +1672,7 @@
       <label class="mp-search">${SV.find}<input type="search" placeholder="Tìm kiếm" enterkeyhint="search" autocomplete="off" aria-label="Tìm kiếm">${SV.mic}</label>
       <ul class="mp-res" hidden></ul>
       <div class="mp-menu" hidden><button type="button" data-a="ov">Xem toàn cảnh</button><button type="button" data-a="n">Về hướng Bắc</button></div>`);
-    const loading = el("div", "mp-loading", "Đang tải bản đồ…");
+    const loading = el("div", "mp-loading", Lang.t("Loading map…", "Đang tải bản đồ…"));
     root.append(view, title, sign, scaleEl, compass, ctl, legend, info, hdr, loading);
     body.append(root);
 
@@ -1878,18 +1969,19 @@
       );
     }
 
-    function fill(c) {
+    function fill(c0) {
+      const c = locC(c0);
       info.style.setProperty("--c", c.color);
       const maps =
         "https://www.google.com/maps/search/?api=1&query=" +
         encodeURIComponent(c.address);
-      const others = COMPANIES.filter((o) => o !== c)
+      const others = COMPANIES.filter((o) => o !== c0)
         .map((o) => {
           const brg = bearing(c, o);
           return `<li style="--c:${o.color}"><i class="ar" style="transform:rotate(${brg.toFixed(0)}deg)">${svgIc("arrow")}</i><span class="nm">${esc(o.name)}</span><span class="dr">${dirName(brg)}</span><b>${fmtKm(distKm(c, o))}</b></li>`;
         })
         .join("");
-      const idx = COMPANIES.indexOf(c) + 1;
+      const idx = COMPANIES.indexOf(c0) + 1;
       const gal = c.gallery || c.projects.map((p) => p.img).filter(Boolean);
       scroll.innerHTML = `
         <div class="mp-cover"><span class="mp-step">${idx} / ${COMPANIES.length}</span></div>
@@ -1905,7 +1997,7 @@
           <h3>${esc(c.tasksTitle || TXT.tasks)}</h3>
           <ul>${c.tasks.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
           <h3>${esc(c.projectsTitle || TXT.projects)}</h3>
-          <ul>${c.projects.map((p) => `<li>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)} ↗</a>` : esc(p.name)}${p.search ? ` <small>(Tìm trên Zalo: “${esc(p.search)}”)</small>` : ""}</li>`).join("")}</ul>
+          <ul>${c.projects.map((p) => `<li>${p.url ? `<a href="${esc(p.url)}" target="_blank" rel="noopener noreferrer">${esc(p.name)} ↗</a>` : esc(p.name)}${p.search ? ` <small>(${Lang.t("Search on Zalo", "Tìm trên Zalo")}: “${esc(p.search)}”)</small>` : ""}</li>`).join("")}</ul>
           ${c.highlights && c.highlights.length ? `<h3>${esc(c.highlightsTitle || TXT.highlights)}</h3><ul>${c.highlights.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>` : ""}
           ${gal.length ? `<div class="mp-proj" style="margin-top:14px">${gal.map(() => `<figure class="mp-pj"><i></i></figure>`).join("")}</div>` : ""}
         </div>`;
@@ -1958,8 +2050,8 @@
       const l = found();
       hres.hidden = !hq.value.trim();
       hres.innerHTML = l.length
-        ? l.map((c) => `<li><button type="button" data-id="${c.id}" style="--c:${c.color}"><span class="no"><img src="${esc(c.logo)}" alt=""></span><span><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.years)}</small></span></button></li>`).join("")
-        : `<li class="none">Không tìm thấy</li>`;
+        ? l.map((c0) => { const c = locC(c0); return `<li><button type="button" data-id="${c.id}" style="--c:${c.color}"><span class="no"><img src="${esc(c.logo)}" alt=""></span><span><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.years)}</small></span></button></li>`; }).join("")
+        : `<li class="none">${Lang.t("Not found", "Không tìm thấy")}</li>`;
     };
     const pick = (id) => { hq.value = ""; showRes(); hq.blur(); select(id); };
     const setMenu = (on) => { hmenu.hidden = !on; hmore.setAttribute("aria-expanded", String(on)); };
@@ -2319,6 +2411,19 @@
       io.observe(root);
     }
     document.addEventListener("visibilitychange", onVis);
+
+    Lang.watch(root, () => {
+      title.innerHTML = `<h1>${esc(TXT.title)}</h1><p>${esc(TXT.lead)}</p><p class="sub">${esc(TXT.sub)}</p>`;
+      sign.innerHTML = `<em>${esc(TXT.sign1)}</em><span>${esc(TXT.sign2)}</span>`;
+      hq.placeholder = Lang.t("Search", "Tìm kiếm");
+      hq.setAttribute("aria-label", Lang.t("Search", "Tìm kiếm"));
+      hdr.querySelector(".back").setAttribute("aria-label", Lang.t("Back", "Quay lại"));
+      hmenu.querySelector('[data-a="ov"]').textContent = Lang.t("Overview", "Xem toàn cảnh");
+      hmenu.querySelector('[data-a="n"]').textContent = Lang.t("Face north", "Về hướng Bắc");
+      compass.setAttribute("aria-label", Lang.t("Face north", "Về hướng Bắc"));
+      if (!hres.hidden) showRes();
+      if (sel) fill(BY[sel]);
+    });
 
     /* --- khởi động: đợi có kích thước rồi mới bay vào toàn cảnh --- */
     let started = false;

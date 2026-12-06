@@ -141,7 +141,111 @@
   };
 
   const TAGS_RE = /#[\p{L}\d_-]+/gu;
-  const VI = { back: 'Quay lại', folders: 'Thư mục', search: 'Tìm kiếm' };
+  const VI = {
+    get back()    { return Lang.t('Back', 'Quay lại'); },
+    get folders() { return Lang.t('Folders', 'Thư mục'); },
+    get search()  { return Lang.t('Search', 'Tìm kiếm'); }
+  };
+  const loc = () => (Lang.get() === 'vi' ? 'vi-VN' : 'en-GB');
+
+  const FOLDER_VI = { about: 'Về tôi', perspective: 'Góc nhìn thiết kế', journey: 'Hành trình thiết kế' };
+  const fname = (id, en) => (Lang.get() === 'vi' && FOLDER_VI[id]) || en;
+
+  const GROUP_VI = {
+    Pinned: 'Đã ghim', Today: 'Hôm nay', Yesterday: 'Hôm qua',
+    'Previous 7 Days': '7 ngày trước', 'Previous 30 Days': '30 ngày trước',
+    'Recently Deleted': 'Đã xóa gần đây'
+  };
+  const gname = g => (Lang.get() === 'vi' && GROUP_VI[g]) || g;
+
+  // Bản tiếng Việt của 12 ghi chú mẫu (tag giữ nguyên để lọc tag không bị lệch)
+  const NOTES_VI = {
+    n1: `<div>Mình là kiểu designer nào?</div>
+      <div>Mình là product designer kiêm UX/UI designer có nền tảng kỹ thuật phần mềm. Mình thích kết hợp tư duy logic với thẩm mỹ để xây dựng những sản phẩm số có trải nghiệm đơn giản, trực quan và dễ dùng.</div>
+      <div><br></div>
+      <div>Mình quan tâm không chỉ giao diện trông thế nào, mà còn cách người dùng tương tác, tiếp nhận thông tin và đạt được mục tiêu qua sản phẩm.</div>
+      <div><br></div><div>#about-me #product-design</div>`,
+    n2: `<div>Mình giải quyết được những vấn đề nào?</div>
+      <div>Mình có thể tiếp nhận, phân tích yêu cầu và biến những ý tưởng còn mơ hồ thành cấu trúc và giải pháp thiết kế cụ thể.</div>
+      <div><br></div>
+      <div>Những vấn đề mình thường tập trung vào:</div>
+      <ul><li>Cấu trúc nội dung chưa rõ khiến người dùng khó tìm thông tin.</li><li>Giao diện phức tạp, thiếu nhất quán, khó sử dụng.</li><li>Trải nghiệm chưa được tối ưu cho nhiều kích thước màn hình.</li><li>Ý tưởng kinh doanh chưa được biến thành trải nghiệm sản phẩm cụ thể.</li><li>Thiếu sự thống nhất giữa thiết kế và triển khai thực tế.</li></ul>
+      <div><br></div><div>#about-me #problem-solving</div>`,
+    n3: `<div>Điều gì làm mình khác biệt?</div>
+      <div>Mình kết hợp tư duy thiết kế với nền tảng vững về phát triển phần mềm.</div>
+      <div><br></div>
+      <div>Nhờ vậy mình nhìn vấn đề từ góc độ trải nghiệm người dùng nhưng vẫn cân nhắc được tính khả thi khi triển khai.</div>
+      <div><br></div>
+      <div>Kinh nghiệm làm nhiều loại website ở nhiều lĩnh vực cũng giúp mình linh hoạt: thích ứng với từng sản phẩm và tìm giải pháp phù hợp thay vì áp dụng một khuôn mẫu cố định.</div>
+      <div><br></div><div>#about-me #what-sets-me-apart</div>`,
+    n4: `<div>Mình tìm kiếm môi trường làm việc như thế nào?</div>
+      <div>Mình muốn làm việc trong môi trường chuyên nghiệp, cởi mở và coi trọng sự hợp tác.</div>
+      <div><br></div>
+      <div>Mình đánh giá cao những đội nhóm có cách làm việc rõ ràng, sẵn sàng trao đổi ý tưởng, phản biện và chia sẻ kiến thức giữa các thành viên.</div>
+      <div><br></div>
+      <div>Hơn hết, mình muốn tham gia sâu hơn vào quá trình phát triển sản phẩm, từ hiểu vấn đề, xây dựng giải pháp đến đánh giá và cải thiện trải nghiệm thực tế.</div>
+      <div><br></div><div>#about-me #work-environment</div>`,
+    n5: `<div>Những hạn chế mình thường thấy ở sản phẩm hiện nay</div>
+      <div>Sau khi thiết kế nhiều sản phẩm ở các lĩnh vực khác nhau, mình nhận thấy một vài vấn đề lặp đi lặp lại:</div>
+      <ul><li><b>Quá chú trọng vẻ ngoài:</b> Hiệu ứng và hình ảnh bắt mắt được ưu tiên, trong khi tính dễ dùng ít được quan tâm thực sự.</li><li><b>Cấu trúc nội dung yếu:</b> Thông tin rải rác, không có thứ bậc nên người dùng khó biết đâu là điều quan trọng.</li><li><b>Điều hướng thiếu rõ ràng:</b> Danh mục và tính năng không được tổ chức hợp lý, khiến thông tin khó tìm.</li><li><b>Thiếu nhất quán:</b> Màu sắc, typography, khoảng cách và thành phần giao diện không đồng bộ.</li><li><b>Chưa tối ưu cho mobile:</b> Trải nghiệm trên điện thoại đôi khi chỉ là bản thu nhỏ của giao diện desktop.</li><li><b>Phụ thuộc quá nhiều vào AI:</b> AI có thể rút ngắn quá trình sản xuất nhưng không thể thay thế vai trò của designer.</li></ul>
+      <div>Theo mình, một sản phẩm hiệu quả cần nhiều hơn ấn tượng ban đầu hay vẻ đẹp. Nó phải giúp người dùng nhanh chóng tìm thấy thông tin và đạt được mục tiêu.</div>
+      <div><br></div><div>#perspective #products</div>`,
+    n6: `<div>Những điều mình cân nhắc trước khi bắt đầu thiết kế</div>
+      <div>Trước khi mở Figma và dựng giao diện, mình thường dành thời gian hiểu các yếu tố cốt lõi của sản phẩm:</div>
+      <ol><li><b>Mục tiêu kinh doanh:</b> Sản phẩm được xây dựng để đáp ứng nhu cầu gì, hướng tới kết quả nào?</li><li><b>Người dùng mục tiêu:</b> Ai sẽ dùng sản phẩm, nhu cầu và hành vi của họ ra sao?</li><li><b>Nội dung và tính năng:</b> Thông tin và tính năng nào thật sự cần thiết?</li><li><b>Cấu trúc trải nghiệm:</b> Người dùng sẽ đi qua và tương tác với sản phẩm theo thứ tự nào?</li><li><b>Tính khả thi:</b> Giải pháp thiết kế có phù hợp với nguồn lực và những gì có thể triển khai thực tế không?</li></ol>
+      <div>Mình tin rằng hiểu đúng vấn đề ngay từ đầu giúp quá trình thiết kế đi đúng hướng và tránh những thay đổi không cần thiết về sau.</div>
+      <div><br></div><div>#perspective #process</div>`,
+    n7: `<div>5 điều mình nghĩ nên tránh trong thiết kế</div>
+      <h3>01. Thiết kế chỉ để trông đẹp</h3>
+      <div>Một giao diện đẹp nhưng khó dùng thì không thể mang lại trải nghiệm tốt. Hình thức nên phục vụ chức năng, không nên trở thành mục tiêu duy nhất.</div>
+      <h3>02. Nhồi nhét quá nhiều thông tin</h3>
+      <div>Quá nhiều nội dung và thành phần trên một màn hình khiến người dùng mất tập trung. Hãy ưu tiên thông tin thật sự quan trọng.</div>
+      <h3>03. Bỏ qua tính nhất quán</h3>
+      <div>Những khác biệt vô tình giữa các thành phần giao diện khiến sản phẩm thiếu chuyên nghiệp và tăng thời gian người dùng làm quen.</div>
+      <h3>04. Lạm dụng hiệu ứng và xu hướng</h3>
+      <div>Không phải hiệu ứng hay xu hướng thiết kế nào cũng hợp với mọi sản phẩm. Chỉ dùng khi chúng thật sự cải thiện tương tác hoặc giúp truyền đạt thông tin.</div>
+      <h3>05. Thiết kế mà không nghĩ đến triển khai</h3>
+      <div>Một giải pháp trông tuyệt trong file thiết kế nhưng không khả thi sẽ gây khó cho đội phát triển. Nên cân nhắc giới hạn kỹ thuật ngay khi xây dựng giải pháp.</div>
+      <div><br></div><div>#perspective #avoid</div>`,
+    n8: `<div>Những nguyên tắc mình luôn coi trọng</div>
+      <ul><li><b>Rõ ràng:</b> Người dùng cần hiểu mình đang ở đâu và có thể làm gì tiếp theo.</li><li><b>Đơn giản:</b> Loại bỏ những yếu tố không cần thiết để tập trung vào giá trị cốt lõi.</li><li><b>Nhất quán:</b> Giữ ngôn ngữ thiết kế thống nhất giữa các màn hình và tính năng.</li><li><b>Lấy người dùng làm trung tâm:</b> Mọi quyết định thiết kế đều xuất phát từ nhu cầu và bối cảnh sử dụng của người dùng.</li><li><b>Khả thi:</b> Thiết kế cần cân bằng giữa trải nghiệm, mục tiêu kinh doanh và năng lực phát triển.</li></ul>
+      <div><br></div><div>#perspective #principles</div>`,
+    n9: `<div>Mình học được gì từ mỗi môi trường làm việc</div>
+      <h3>Từ thiết kế website</h3>
+      <div>Mình học cách tiếp cận nhiều lĩnh vực kinh doanh khác nhau, phân tích yêu cầu khách hàng và biến nội dung thành cấu trúc giao diện phù hợp.</div>
+      <div><br></div>
+      <div>Làm nhiều dự án giúp mình cải thiện khả năng tổ chức thông tin, tư duy bố cục và thích ứng với các yêu cầu thiết kế đa dạng.</div>
+      <h3>Từ phát triển Zalo Mini App tại Miniai</h3>
+      <div>Mình có cơ hội cùng xây dựng đội phát triển Zalo Mini App từ giai đoạn đầu, đồng thời tìm hiểu thị trường và hành vi của người dùng Việt Nam.</div>
+      <div><br></div>
+      <div>Đặc biệt, việc tham gia các sự kiện chuyển đổi số để trải nghiệm thử sản phẩm và thu thập phản hồi khách hàng cho mình thấy trải nghiệm thực tế quan trọng đến mức nào so với việc chỉ đánh giá sản phẩm qua file thiết kế.</div>
+      <h3>Từ làm việc với khách hàng và đội phát triển</h3>
+      <div>Mình học cách lắng nghe, làm rõ yêu cầu còn mơ hồ, trình bày tư duy thiết kế và phối hợp với developer để ý tưởng được triển khai đúng.</div>
+      <div><br></div><div>#journey #experience</div>`,
+    n10: `<div>Thử thách và cách mình trưởng thành</div>
+      <div>Một trong những thử thách lớn nhất của mình là xử lý những yêu cầu chưa rõ ngay từ đầu, nhất là khi khách hàng chưa hình dung được sản phẩm cuối cùng.</div>
+      <div><br></div>
+      <div>Thay vì chờ yêu cầu đầy đủ, mình học cách chủ động: trao đổi, phân tích mục tiêu, đề xuất các phương án sơ bộ và hoàn thiện dần qua phản hồi.</div>
+      <div><br></div>
+      <div>Qua đó mình nhận ra thiết kế không chỉ là tạo ra giao diện. Đó còn là đặt câu hỏi, đưa ra giả định và tìm giải pháp phù hợp.</div>
+      <div><br></div><div>#journey #growth</div>`,
+    n11: `<div>Kinh nghiệm làm việc với các vai trò và đội nhóm khác nhau</div>
+      <div>Trong công việc, mình đã có cơ hội hợp tác với nhiều vai trò như khách hàng, quản lý dự án, đội kinh doanh và developer.</div>
+      <div><br></div>
+      <div>Mình hiểu rằng mỗi vai trò có góc nhìn và mục tiêu riêng. Vì vậy truyền đạt ý tưởng rõ ràng, thống nhất yêu cầu và tiếp nhận phản hồi là chìa khóa cho kết quả dự án tốt.</div>
+      <div><br></div>
+      <div>Mình luôn cố đặt mình vào vị trí của mọi người trong dự án để cùng tìm điểm chung giữa trải nghiệm người dùng, mục tiêu kinh doanh và năng lực kỹ thuật.</div>
+      <div><br></div><div>#journey #teamwork</div>`,
+    n12: `<div>Mình muốn phát triển theo hướng nào?</div>
+      <div>Thời gian tới, mình muốn đi sâu hơn vào Product Design, từng bước mở rộng từ thiết kế giao diện sang giải quyết vấn đề và xây dựng sản phẩm.</div>
+      <div><br></div>
+      <div>Mình muốn nâng cao kỹ năng nghiên cứu người dùng, phân tích dữ liệu và đánh giá trải nghiệm, đồng thời tham gia sâu hơn vào quá trình phát triển sản phẩm.</div>
+      <div><br></div>
+      <div>Mục tiêu của mình không chỉ là tạo ra những giao diện đẹp, dễ dùng, mà còn góp phần xây dựng những sản phẩm số thật sự hữu ích, mang lại giá trị lâu dài cho người dùng và doanh nghiệp.</div>
+      <div><br></div><div>#journey #direction</div>`
+  };
+  // ghi chú mẫu chưa bị người dùng sửa thì hiện theo ngôn ngữ đang chọn
+  const htmlOf = n => (Lang.get() === 'vi' && !n.edited && NOTES_VI[n.id]) || n.html;
 
   /* ---------- ICON (SVG) ---------- */
   const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -215,7 +319,7 @@
     if (d <= 30) return 'Previous 30 Days';
     const dt = new Date(n.date);
     return dt.getFullYear() === new Date().getFullYear()
-      ? dt.toLocaleDateString('en-GB', { month: 'long' })
+      ? dt.toLocaleDateString(loc(), { month: 'long' })
       : String(dt.getFullYear());
   };
 
@@ -223,12 +327,12 @@
   const shortDate = ms => {
     const d = dayDiff(ms);
     if (d <= 0) return hhmm(ms);
-    if (d === 1) return 'Yesterday';
-    if (d <= 7) return new Date(ms).toLocaleDateString('en-GB', { weekday: 'long' });
-    return new Date(ms).toLocaleDateString('en-GB');
+    if (d === 1) return Lang.t('Yesterday', 'Hôm qua');
+    if (d <= 7) return new Date(ms).toLocaleDateString(loc(), { weekday: 'long' });
+    return new Date(ms).toLocaleDateString(loc());
   };
 
-  const longDate = ms => new Date(ms).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }) + ' at ' + hhmm(ms);
+  const longDate = ms => new Date(ms).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }) + Lang.t(' at ', ' lúc ') + hhmm(ms);
 
   // Tách HTML thành các dòng chữ để lấy tiêu đề / xem trước / tag
   const linesOf = html => {
@@ -252,26 +356,26 @@
 
     const byId = id => data.notes.find(n => n.id === id);
     const info = n => {
-      const ls = linesOf(n.html);
+      const ls = linesOf(htmlOf(n));
       return {
-        title: ls[0] || 'New Note',
-        preview: ls[1] || 'No additional text',
+        title: ls[0] || Lang.t('New Note', 'Ghi chú mới'),
+        preview: ls[1] || Lang.t('No additional text', 'Không có văn bản bổ sung'),
         tags: [...new Set(ls.join(' ').match(TAGS_RE) || [])]
       };
     };
 
     const SMART = [
-      ['all', 'All Notes', 'all', n => !n.deleted],
-      ['quick', 'Quick Notes', 'quick', n => !n.deleted && n.quick],
-      ['shared', 'Shared', 'shared', () => false]
+      ['all',    { en: 'All Notes', vi: 'Tất cả ghi chú' },     'all',    n => !n.deleted],
+      ['quick',  { en: 'Quick Notes', vi: 'Ghi chú nhanh' },    'quick',  n => !n.deleted && n.quick],
+      ['shared', { en: 'Shared', vi: 'Được chia sẻ' },          'shared', () => false]
     ];
 
     const viewDef = id => {
       const s = SMART.find(x => x[0] === id);
-      if (s) return { label: s[1], icon: s[2], f: s[3] };
-      if (id === 'trash') return { label: 'Recently Deleted', icon: 'trash', f: n => !!n.deleted };
+      if (s) return { label: Lang.pick(s[1]), icon: s[2], f: s[3] };
+      if (id === 'trash') return { label: Lang.t('Recently Deleted', 'Đã xóa gần đây'), icon: 'trash', f: n => !!n.deleted };
       const fo = data.folders.find(x => x[0] === id);
-      return { label: fo ? fo[1] : 'Notes', icon: 'folder', f: n => !n.deleted && n.folder === id };
+      return { label: fo ? fname(fo[0], fo[1]) : Lang.t('Notes', 'Ghi chú'), icon: 'folder', f: n => !n.deleted && n.folder === id };
     };
 
     /* --- Trạng thái --- */
@@ -292,7 +396,7 @@
     const searchBox = h('label', 'nt-search');
     const sInput = h('input');
     sInput.type = 'search';
-    sInput.placeholder = 'Search';
+    sInput.placeholder = Lang.t('Search', 'Tìm kiếm');
     sInput.setAttribute('aria-label', 'Search');
     sInput.autocomplete = 'off';
     sInput.spellcheck = false;
@@ -307,7 +411,7 @@
     paper.contentEditable = 'true';
     paper.spellcheck = false;
     paper.setAttribute('aria-label', 'Note');
-    const empty = h('div', 'nt-none', 'No Note Selected');
+    const empty = h('div', 'nt-none', Lang.t('No Note Selected', 'Chưa chọn ghi chú'));
     scroller.append(dateEl, paper);
     edit.append(eBar, scroller, empty);
 
@@ -390,7 +494,7 @@
 
     function buildPop() {
       pop.replaceChildren();
-      const blocks = [['Title', 'h1'], ['Heading', 'h2'], ['Subheading', 'h3'], ['Body', 'p'], ['Monospaced', 'pre']];
+      const blocks = [[Lang.t('Title', 'Tiêu đề'), 'h1'], [Lang.t('Heading', 'Đề mục'), 'h2'], [Lang.t('Subheading', 'Đề mục phụ'), 'h3'], [Lang.t('Body', 'Nội dung'), 'p'], [Lang.t('Monospaced', 'Đơn cách'), 'pre']];
       blocks.forEach(([l, tag]) => {
         const b = h('button', 'nt-mi nt-mi-' + tag, l);
         b.type = 'button';
@@ -486,6 +590,7 @@
       const n = byId(curId);
       if (!n || n.deleted) return;
       n.html = paper.innerHTML;
+      n.edited = true;
       n.date = Date.now();
       dateEl.textContent = longDate(n.date);
       save();
@@ -510,17 +615,17 @@
       };
 
       side.append(h('div', 'nt-head', 'iCloud'));
-      SMART.forEach(([id, l, ic]) => add(id, l, ic));
-      side.append(h('div', 'nt-head gap', 'Folders'));
-      data.folders.forEach(([id, l]) => add(id, l, 'folder'));
-      add('trash', 'Recently Deleted', 'trash');
+      SMART.forEach(([id, l, ic]) => add(id, Lang.pick(l), ic));
+      side.append(h('div', 'nt-head gap', Lang.t('Folders', 'Thư mục')));
+      data.folders.forEach(([id, l]) => add(id, fname(id, l), 'folder'));
+      add('trash', Lang.t('Recently Deleted', 'Đã xóa gần đây'), 'trash');
 
       // Tags: lấy từ các từ bắt đầu bằng # trong ghi chú
       const all = new Set();
       data.notes.filter(n => !n.deleted).forEach(n => info(n).tags.forEach(t => all.add(t)));
       const tags = h('div', 'nt-tags');
       if (all.size) {
-        tags.append(h('div', 'nt-head', 'Tags'));
+        tags.append(h('div', 'nt-head', Lang.t('Tags', 'Thẻ')));
         const wrap = h('div', 'nt-chips');
         const chip = (label, val) => {
           const c = h('button', 'nt-chip' + (tagF === val ? ' on' : ''), label);
@@ -535,7 +640,7 @@
           });
           wrap.append(c);
         };
-        chip('All Tags', null);
+        chip(Lang.t('All Tags', 'Tất cả thẻ'), null);
         [...all].sort().forEach(t => chip(t, t));
         tags.append(wrap);
       }
@@ -543,10 +648,10 @@
 
       const nf = h('button', 'nt-newf');
       nf.type = 'button';
-      nf.append(icon('plus'), h('span', null, 'New Folder'));
+      nf.append(icon('plus'), h('span', null, Lang.t('New Folder', 'Thư mục mới')));
       nf.addEventListener('click', () => {
         const id = 'f' + Date.now().toString(36);
-        data.folders.push([id, 'New Folder ' + data.folders.length]);
+        data.folders.push([id, Lang.t('New Folder ', 'Thư mục mới ') + data.folders.length]);
         save();
         selectView(id);
       });
@@ -560,7 +665,7 @@
       return data.notes
         .filter(f)
         .filter(n => !tagF || info(n).tags.includes(tagF))
-        .filter(n => !s || linesOf(n.html).join(' ').toLowerCase().includes(s))
+        .filter(n => !s || linesOf(htmlOf(n)).join(' ').toLowerCase().includes(s))
         .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date - a.date);
     };
 
@@ -570,7 +675,7 @@
       const notes = visible();
 
       if (!notes.length) {
-        list.append(h('p', 'nt-empty', q ? 'No Results' : 'No Notes'));
+        list.append(h('p', 'nt-empty', q ? Lang.t('No Results', 'Không có kết quả') : Lang.t('No Notes', 'Chưa có ghi chú')));
         return;
       }
 
@@ -584,7 +689,7 @@
       groups.forEach((ns, g) => {
         const head = h('div', 'nt-gh');
         if (g === 'Pinned') head.append(icon('pin', 'nt-gh-i'));
-        head.append(h('span', null, g));
+        head.append(h('span', null, gname(g)));
         const box = h('div', 'nt-gbox');
         ns.forEach(n => box.append(noteRow(n)));
         list.append(head, box);
@@ -608,7 +713,7 @@
       if (view === 'all' || tagF || q) {
         const f = h('div', 'nt-n-f');
         const fo = data.folders.find(x => x[0] === n.folder);
-        f.append(icon('folder', 'nt-n-fi'), h('span', null, fo ? fo[1] : 'Notes'));
+        f.append(icon('folder', 'nt-n-fi'), h('span', null, fo ? fname(fo[0], fo[1]) : Lang.t('Notes', 'Ghi chú')));
         r.append(f);
       }
 
@@ -626,7 +731,7 @@
       scroller.hidden = !n;
       eBar.classList.toggle('off', !n);
       if (!n) { paper.innerHTML = ''; dateEl.textContent = ''; updateHead(); return; }
-      paper.innerHTML = n.html;
+      paper.innerHTML = htmlOf(n);
       paper.contentEditable = n.deleted ? 'false' : 'true';
       dateEl.textContent = longDate(n.date);
       bPin.classList.toggle('on', !!n.pinned);
@@ -691,7 +796,7 @@
       renderSide();
       renderList();
       loadEditor();
-      toast(n.deleted ? 'Moved to Recently Deleted' : 'Note deleted');
+      toast(n.deleted ? Lang.t('Moved to Recently Deleted', 'Đã chuyển vào Đã xóa gần đây') : Lang.t('Note deleted', 'Đã xóa ghi chú'));
       if (small()) setScreen('list');
     }
 
@@ -710,8 +815,8 @@
     });
 
     bShare.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href.split('#')[0] + '#' + (curId || '')); toast('Link copied'); }
-      catch { toast('Could not copy link'); }
+      try { await navigator.clipboard.writeText(location.href.split('#')[0] + '#' + (curId || '')); toast(Lang.t('Link copied', 'Đã sao chép liên kết')); }
+      catch { toast(Lang.t('Could not copy link', 'Không sao chép được liên kết')); }
     });
 
     sInput.addEventListener('input', () => {
@@ -758,6 +863,16 @@
       loadEditor();
       setScreen('list');
     }
+
+    Lang.watch(root, () => {
+      sInput.placeholder = Lang.t('Search', 'Tìm kiếm');
+      empty.textContent = Lang.t('No Note Selected', 'Chưa chọn ghi chú');
+      mBack.setAttribute('aria-label', VI.back);
+      buildPop();
+      renderSide();
+      renderList(true);
+      loadEditor();
+    });
   }
 
   /* ---------- ĐĂNG KÝ APP ---------- */

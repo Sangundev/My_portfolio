@@ -357,7 +357,22 @@
     ]
   });
 
-  const VI = { back: 'Quay lại', boards: 'Boards', views: 'Chế độ xem' };
+  const VI = {
+    get back()   { return Lang.t('Back', 'Quay lại'); },
+    get boards() { return 'Boards'; },
+    get views()  { return Lang.t('View options', 'Chế độ xem'); }
+  };
+
+  // Tên 6 board mẫu theo ngôn ngữ (board do người dùng đổi tên thì giữ nguyên tên họ đặt)
+  const TITLES = {
+    b1: { en: 'Industry Overview', vi: 'Tổng quan ngành nghề' },
+    b2: { en: 'Design Inspiration', vi: 'Cảm hứng thiết kế' },
+    b3: { en: 'User Experience Issues', vi: 'Vấn đề trải nghiệm người dùng' },
+    b4: { en: 'Design Principles', vi: 'Nguyên tắc thiết kế' },
+    b5: { en: 'UX Process', vi: 'Quy trình UX' },
+    b6: { en: 'Ideas & Experiments', vi: 'Ý tưởng & thử nghiệm' }
+  };
+  const titleOf = b => (!b.renamed && TITLES[b.id] ? Lang.pick(TITLES[b.id]) : b.title);
 
   /* ---------- ICON (SVG) ---------- */
   const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
@@ -506,20 +521,21 @@
   }
 
   const fmtDate = ms => {
+    const vi = Lang.get() === 'vi';
     const d = new Date(ms);
-    const t = d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+    const t = d.toLocaleTimeString(vi ? 'vi-VN' : 'en-US', { hour: 'numeric', minute: '2-digit' });
     const diff = Math.round((new Date().setHours(0, 0, 0, 0) - new Date(ms).setHours(0, 0, 0, 0)) / DAY);
-    if (diff <= 0) return `Today, ${t}`;
-    if (diff === 1) return `Yesterday, ${t}`;
-    return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+    if (diff <= 0) return `${vi ? 'Hôm nay' : 'Today'}, ${t}`;
+    if (diff === 1) return `${vi ? 'Hôm qua' : 'Yesterday'}, ${t}`;
+    return d.toLocaleDateString(vi ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   };
 
   const VIEWS = [
-    ['all', 'All Boards', 'boards', '#2fb4e6', b => !b.deleted],
-    ['recents', 'Recents', 'clock', '#ff9f0a', b => !b.deleted && T0 - b.date < 14 * DAY],
-    ['shared', 'Shared', 'people', '#0a84ff', b => !b.deleted && b.others > 0],
-    ['fav', 'Favorites', 'heart', '#ff453a', b => !b.deleted && b.fav],
-    ['trash', 'Recently Deleted', 'trash', '#8e8e93', b => !!b.deleted]
+    ['all',     { en: 'All Boards', vi: 'Tất cả board' },        'boards', '#2fb4e6', b => !b.deleted],
+    ['recents', { en: 'Recents', vi: 'Gần đây' },                'clock',  '#ff9f0a', b => !b.deleted && T0 - b.date < 14 * DAY],
+    ['shared',  { en: 'Shared', vi: 'Được chia sẻ' },           'people', '#0a84ff', b => !b.deleted && b.others > 0],
+    ['fav',     { en: 'Favorites', vi: 'Yêu thích' },           'heart',  '#ff453a', b => !b.deleted && b.fav],
+    ['trash',   { en: 'Recently Deleted', vi: 'Đã xóa gần đây' }, 'trash', '#8e8e93', b => !!b.deleted]
   ];
 
   /* ---------- BUILD ---------- */
@@ -739,7 +755,7 @@
         const dot = h('span', 'fr-dot');
         dot.style.background = color;
         dot.innerHTML = I[ic];
-        r.append(dot, h('span', 'fr-row-t', label), h('span', 'fr-cnt', String(data.boards.filter(f).length)));
+        r.append(dot, h('span', 'fr-row-t', Lang.pick(label)), h('span', 'fr-cnt', String(data.boards.filter(f).length)));
         const go = () => selectView(id);
         r.addEventListener('click', go);
         r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -762,13 +778,13 @@
     /* ===== GALLERY ===== */
     function renderGallery() {
       const def = viewDef(view);
-      gTitle.textContent = def[1];
-      mTitle.textContent = def[1];
+      gTitle.textContent = Lang.pick(def[1]);
+      mTitle.textContent = Lang.pick(def[1]);
       gTitle.style.color = def[3];
       const s = q.trim().toLowerCase();
       const list = data.boards
         .filter(def[4])
-        .filter(b => !s || b.title.toLowerCase().includes(s))
+        .filter(b => !s || titleOf(b).toLowerCase().includes(s))
         .sort((a, b) => b.date - a.date);
 
       grid.className = 'fr-grid' + (gridMode ? '' : ' as-list');
@@ -782,9 +798,11 @@
         const th = h('div', 'fr-thumb');
         th.innerHTML = thumb(b);
         const info = h('div', 'fr-cinfo');
-        const t = h('b', 'fr-ct', b.title);
+        const t = h('b', 'fr-ct', titleOf(b));
         if (b.fav) t.append(h('i', 'fr-fav', '♥'));
-        info.append(t, h('span', null, fmtDate(b.date)), h('span', null, b.others > 0 ? `You & ${b.others} Other${b.others > 1 ? 's' : ''}` : 'Only You'));
+        info.append(t, h('span', null, fmtDate(b.date)), h('span', null, b.others > 0
+          ? Lang.t(`You & ${b.others} Other${b.others > 1 ? 's' : ''}`, `Bạn và ${b.others} người khác`)
+          : Lang.t('Only You', 'Chỉ mình bạn')));
         const more = btn('More', I.more, 'fr-cmore');
         more.addEventListener('click', e => { e.stopPropagation(); cardMenu(more, b); });
         card.append(th, info, more);
@@ -842,10 +860,10 @@
 
     // [MOBILE] nút "…" chọn chế độ xem
     mViews.addEventListener('click', () => menu(mViews, [
-      ...VIEWS.map(([id, label]) => ({ label, on: id === view, run: () => selectView(id) })),
+      ...VIEWS.map(([id, label]) => ({ label: Lang.pick(label), on: id === view, run: () => selectView(id) })),
       { sep: true },
-      { label: 'Xem dạng lưới', on: gridMode, run: () => setMode(true) },
-      { label: 'Xem dạng danh sách', on: !gridMode, run: () => setMode(false) }
+      { label: Lang.t('As Grid', 'Xem dạng lưới'), on: gridMode, run: () => setMode(true) },
+      { label: Lang.t('As List', 'Xem dạng danh sách'), on: !gridMode, run: () => setMode(false) }
     ]));
 
     /* ===== BOARD: dữ liệu + vẽ ===== */
@@ -1401,6 +1419,14 @@
     renderSide();
     renderGallery();
     applyView();
+
+    Lang.watch(root, () => {
+      sInput.placeholder = Lang.t('Search', 'Tìm kiếm');
+      mBack && 0;
+      if (cur) ttl.textContent = titleOf(cb());
+      renderSide();
+      if (!cur) renderGallery();
+    });
   }
 
   /* ---------- ĐĂNG KÝ APP ---------- */

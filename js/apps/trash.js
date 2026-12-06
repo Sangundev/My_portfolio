@@ -8,7 +8,7 @@
 ========================================================= */
 (() => {
   /* ---------- DỮ LIỆU (sửa ở đây) ---------- */
-  const SUB = "I said, don't look!";           // dòng phụ dưới chữ "Trash" + nội dung thông báo khi mở file
+  const SUB = { en: "I said, don't look!", vi: "Đã bảo là đừng nhìn mà!" };   // dòng phụ + thông báo khi mở file
 
   const svgUri = s => 'data:image/svg+xml,' + encodeURIComponent(s);
 
@@ -52,7 +52,13 @@
 
     // Tiêu đề + dòng phụ (vùng .win-drag: kéo được cả cửa sổ)
     const head = h('header', 'tr-head win-drag');
-    head.append(h('h3', 'tr-title', 'Trash'), h('p', 'tr-sub', SUB));
+    const titleEl = h('h3', 'tr-title', Lang.t('Trash', 'Thùng rác'));
+    const subEl = h('p', 'tr-sub', Lang.pick(SUB));
+    head.append(titleEl, subEl);
+    Lang.watch(root, () => {
+      titleEl.textContent = Lang.t('Trash', 'Thùng rác');
+      subEl.textContent = Lang.pick(SUB);
+    });
 
     const grid = h('div', 'tr-grid');
 
@@ -61,7 +67,7 @@
     toast.hidden = true;
     let tt;
     const say = m => {
-      toast.textContent = m;
+      toast.textContent = Lang.pick(m);
       toast.hidden = false;
       clearTimeout(tt);
       tt = setTimeout(() => { toast.hidden = true; }, 1600);

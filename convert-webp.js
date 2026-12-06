@@ -4,10 +4,12 @@ const sharp = require('sharp');
 
 const ROOT = __dirname;
 const ASSETS = path.join(ROOT, 'assets');
-const IMG_RE = /\.(png|jpe?g)$/i;      // muốn chỉ PNG thì đổi thành /\.png$/i
+const IMG_RE = /\.(png|jpe?g)$/i;
 const CODE_RE = /\.(html|css|js|json)$/i;
 const SKIP_DIRS = ['node_modules', '.git'];
 const QUALITY = 80;
+const MAX_SIDE = 16383; // giới hạn của WebP, có thể giảm xuống 4096 nếu muốn
+const DRY = process.argv.includes('--dry');
 
 function walk(dir, test, out = []) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -23,19 +25,32 @@ function walk(dir, test, out = []) {
   const images = walk(ASSETS, IMG_RE);
   const map = [];
   const converted = [];
+  const outputs = new Set();
+  let saved = 0;
 
   // 1. Chuyển sang WebP
   for (const img of images) {
     const out = img.replace(IMG_RE, '.webp');
+    const rel = 'assets/' + path.relative(ASSETS, img).split(path.sep).join('/');
+
+    if (outputs.has(out)) { console.log('⚠ trùng tên, bỏ qua:', rel); continue; }
     try {
-      await sharp(img).webp({ quality: QUALITY }).toFile(out);
-      if (fs.statSync(out).size === 0) throw new Error('file rỗng');
-      const rel = path.relative(ASSETS, img).split(path.sep).join('/');
+      const buf = await sharp(img)
+        .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
+        .webp({ quality: QUALITY })
+        .toBuffer();
+      const oldSize = fs.statSync(img).size;
+      if (buf.length === 0) throw new Error('file rỗng');
+      if (buf.length >= oldSize) { console.log('= WebP không nhẹ hơn, giữ nguyên:', rel); continue; }
+
+      if (!DRY) fs.writeFileSync(out, buf);
+      outputs.add(out);
       map.push([rel, rel.replace(IMG_RE, '.webp')]);
       converted.push(img);
-      console.log('✔', rel);
+      saved += oldSize - buf.length;
+      console.log('✔', rel, `(${(oldSize / 1024).toFixed(0)}KB → ${(buf.length / 1024).toFixed(0)}KB)`);
     } catch (e) {
-      console.log('✘ lỗi, giữ nguyên:', img, e.message);
+      console.log('✘ lỗi, giữ nguyên:', rel, e.message);
     }
   }
 
@@ -49,13 +64,24 @@ function walk(dir, test, out = []) {
       text = text.split(encodeURI(oldP)).join(encodeURI(newP));
     }
     if (text !== before) {
-      fs.writeFileSync(file, text);
-      console.log('✎ đã sửa:', path.relative(ROOT, file));
+      if (!DRY) fs.writeFileSync(file, text);
+      console.log('✎ sửa:', path.relative(ROOT, file));
     }
   }
 
-  // 3. Xóa ảnh gốc (chỉ những ảnh đã chuyển thành công)
-  converted.forEach(f => fs.unlinkSync(f));
+  // 3. Xóa ảnh gốc đã chuyển thành công (có báo lỗi từng file)
+  let deleted = 0;
+  if (!DRY) {
+    for (const f of converted) {
+      try {
+        fs.unlinkSync(f);
+        deleted++;
+        console.log('🗑 đã xóa:', path.relative(ROOT, f));
+      } catch (e) {
+        console.log('✘ không xóa được:', path.relative(ROOT, f), e.code);
+      }
+    }
+  }
 
-  console.log(`\nXong: chuyển và xóa ${converted.length}/${images.length} ảnh.`);
+  console.log(`\n${DRY ? '[DRY RUN] ' : ''}Chuyển ${converted.length}/${images.length} ảnh, xóa ${deleted}, tiết kiệm ~${(saved / 1024 / 1024).toFixed(2)}MB`);
 })();

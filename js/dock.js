@@ -8,14 +8,24 @@
   const fine = matchMedia('(hover: hover) and (pointer: fine)');
   const originalItems = [...dock.querySelectorAll('.dock-icon, .dock-sep')];
 
-  /* ---------- Nhãn: data-label > title > alt (không ghi đè nhãn đã có) ---------- */
-  originalItems.forEach(it => {
-    if (!it.classList.contains('dock-icon')) return;
-    const label = it.dataset.label || it.getAttribute('title') || it.querySelector('img')?.alt || '';
-    it.dataset.label = label;
-    it.setAttribute('aria-label', label);
-    it.removeAttribute('title');
-  });
+  /* ---------- Nhãn: data-label > title > alt; có bản dịch theo ngôn ngữ ---------- */
+  const DOCK_VI = {
+    Messages: 'Tin nhắn', Contact: 'Liên hệ', Maps: 'Bản đồ', Photos: 'Ảnh',
+    Notes: 'Ghi chú', Translate: 'Dịch', Trash: 'Thùng rác'
+  };
+  const dl = en => (window.Lang && Lang.get() === 'vi' && DOCK_VI[en]) || en;
+
+  const paintLabels = () => {
+    originalItems.forEach(it => {
+      if (!it.classList.contains('dock-icon')) return;
+      const en = it.dataset.labelEn || it.dataset.label || it.getAttribute('title') || it.querySelector('img')?.alt || '';
+      it.dataset.labelEn = en;
+      it.dataset.label = dl(en);
+      it.setAttribute('aria-label', dl(en));
+      it.removeAttribute('title');
+    });
+  };
+  paintLabels();
 
   const tip = document.createElement('div');
   tip.className = 'dock-tip';
@@ -32,19 +42,34 @@
     ic.addEventListener('animationend', () => ic.classList.remove('bounce'), { once: true });
   });
 
+  /* ---------- Icon có data-href: mở link ở tab mới ---------- */
+  const openHref = ic => {
+    if (ic && ic.dataset.href) window.open(ic.dataset.href, '_blank', 'noopener');
+  };
+  dock.addEventListener('click', e => openHref(e.target.closest('.dock-icon[data-href]')));
+  dock.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    const ic = e.target.closest('.dock-icon[data-href]');
+    if (!ic) return;
+    e.preventDefault();
+    openHref(ic);
+  });
+
   /* =====================================================
      PHÓNG TO KIỂU macOS
      - base[i]: tâm icon theo bố cục gốc (không đổi khi phóng to)
      - Icon phóng to bằng transform; dock nới rộng bằng --ex
      ===================================================== */
-  let items = [], isIcon = [], base = [], cur = [], tgt = [];
+  let items = [], isIcon = [], wd = [], base = [], cur = [], tgt = [];
   let sz = 76, raf = 0, over = false, hov = -1;
 
   const enabled = () => fine.matches && innerWidth > 768 && !reduce.matches;
 
   function measure() {
-    items = [...dock.querySelectorAll(':scope > .dock-icon, :scope > .dock-sep')];
-    isIcon = items.map(n => n.classList.contains('dock-icon'));
+    items = [...dock.querySelectorAll(':scope > .dock-icon, :scope > .dock-sep, :scope > .dock-more')]
+      .filter(n => n.offsetParent !== null);                // bỏ nút More khi đang ẩn
+    isIcon = items.map(n => n.classList.contains('dock-icon') || n.classList.contains('dock-more'));
+    wd = items.map(n => n.offsetWidth);
     sz = items.find((n, i) => isIcon[i])?.offsetWidth || 76;
     const left = dock.getBoundingClientRect().left + dock.clientLeft;
     base = items.map(n => left + n.offsetLeft + n.offsetWidth / 2);
@@ -67,7 +92,7 @@
       return c + d * 0.26;
     });
 
-    const extra = items.map((_, i) => (isIcon[i] ? sz * (cur[i] - 1) : 0));
+    const extra = items.map((_, i) => (isIcon[i] ? wd[i] * (cur[i] - 1) : 0));
     const total = extra.reduce((a, b) => a + b, 0);
     let run = 0;
     items.forEach((n, i) => {
@@ -147,6 +172,7 @@
   moreButton.setAttribute('role', 'button');
   moreButton.tabIndex = 0;
   moreButton.setAttribute('aria-label', 'Launchpad');
+  moreButton.dataset.label = 'Launchpad';
   moreButton.innerHTML =
     '<img src="assets/dock/Launchpad.webp" alt="" decoding="async" />';
   dock.append(moreButton);
@@ -172,6 +198,7 @@
       ev.stopPropagation();
       closeMore();
       if (item.dataset.open && window.WM) WM.open(item.dataset.open, item);
+      else if (item.dataset.href) window.open(item.dataset.href, '_blank', 'noopener');
     });
     morePanel.append(p);
   }
@@ -221,4 +248,11 @@
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(updateDock, 100); });
 
   updateDock();
+
+  // Đổi ngôn ngữ: cập nhật nhãn icon, nút Launchpad và popup More
+  document.addEventListener('langchange', () => {
+    paintLabels();
+    moreButton.dataset.label = 'Launchpad';
+    updateDock();
+  });
 })();

@@ -34,6 +34,9 @@
   pointer-events:none;user-select:none;-webkit-user-drag:none;transition:filter .15s;
 }
 .dock-icon:active img{filter:brightness(.78)}
+.dock-icon[data-lang-toggle] img{box-sizing:border-box;padding:10%}   /* icon kín khung: thu nhỏ cho bằng các icon khác */
+.dock-icon[data-open="trash"] img{box-sizing:border-box;padding:6%}
+.dock-icon[data-open="trash"]{margin-left:-6px}   /* hình thùng rác hẹp: kéo sát lại cho khe đều */
 .dock-icon:focus-visible{outline:2px solid #fff;outline-offset:2px;border-radius:18px}
 
 /* Chấm "đang mở" */
@@ -72,6 +75,7 @@
   position:relative;flex:0 0 var(--sz);width:var(--sz);height:var(--sz);
   display:none;align-items:center;justify-content:center;cursor:pointer;
   background:none;border:0;
+  transform-origin:50% 100%;will-change:transform;
   -webkit-tap-highlight-color:transparent;
 }
 .dock-more img{

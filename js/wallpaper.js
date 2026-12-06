@@ -14,6 +14,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const WALLPAPERS = [
     { name: "Wall 1",   img: "assets/wallpapers/wall_1.jpg.webp", dark: true },
     { name: "Wall 2",   img: "assets/wallpapers/wall_2.jpg.webp", dark: true },
+    { name: "Wall 3",   img: "assets/wallpapers/wall_3.webp", pos: "center 40%" },
+    { name: "Wall 4",   img: "assets/wallpapers/wall_4.webp" },
     { name: "Lavender", bg: "linear-gradient(135deg,#c9c3ff,#a8d0ff 45%,#f3c6ff)", dark: false },
     { name: "Sunset",   bg: "linear-gradient(135deg,#ffd1a8,#ff9fb8 50%,#9d8cff)", dark: false },
     { name: "Ocean",    bg: "linear-gradient(135deg,#9be3ff,#5aa2ff 50%,#6c5cff)", dark: false },
@@ -63,8 +65,9 @@ document.addEventListener("DOMContentLoaded", () => {
   let cur = 0;
   let active = -1;
 
-  const css = (w) => (w.img ? `url("${w.img}") center / cover no-repeat` : w.bg);
+  const css = (w) => (w.img ? `url("${w.img}") ${w.pos || "center"} / ${w.size || "cover"} no-repeat` : w.bg);
   const setDark = (on) => document.body.classList.toggle("wp-dark", on);
+  const setBarDark = (on) => document.body.classList.toggle("bar-dark", on);
 
   /* Nền tối? Ưu tiên khai báo tay; không có thì đo độ sáng ảnh */
   function detectDark(w, done) {
@@ -91,11 +94,39 @@ document.addEventListener("DOMContentLoaded", () => {
     im.src = w.img;
   }
 
+  /* Thanh menu nằm trên dải trên cùng của ảnh nên chỉ đo dải đó.
+     Muốn tự chọn: thêm barDark: true / false vào ảnh trong WALLPAPERS. */
+  function detectBar(w, done) {
+    if (w.barDark !== undefined) return done(w.barDark);
+    if (!w.img) return done(w.dark === true);
+
+    const im = new Image();
+    im.onload = () => {
+      try {
+        const c = document.createElement("canvas");
+        c.width = 32;
+        c.height = 4;
+        const x = c.getContext("2d", { willReadFrequently: true });
+        x.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * 0.06, 0, 0, 32, 4);
+
+        const p = x.getImageData(0, 0, 32, 4).data;
+        let sum = 0;
+        for (let i = 0; i < p.length; i += 4) sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
+        done(sum / (p.length / 4) < 140);
+      } catch {
+        done(w.dark === true);                        // file:// chặn đọc pixel -> dùng cờ dark đã khai báo
+      }
+    };
+    im.onerror = () => done(w.dark === true);
+    im.src = w.img;
+  }
+
   function apply(i) {
     const w = WALLPAPERS[i];
     if (!w || i === active) return;
     active = i;
     detectDark(w, setDark);
+    detectBar(w, setBarDark);
 
     const next = layers[1 - cur];
     const show = () => {
@@ -146,7 +177,6 @@ document.addEventListener("DOMContentLoaded", () => {
       b.setAttribute("aria-label", w.name);
       b.setAttribute("aria-pressed", String(i === active));
       b.style.background = css(w);
-      b.style.backgroundSize = "cover";
       b.addEventListener("click", () => apply(i));
       grid.append(b);
     });

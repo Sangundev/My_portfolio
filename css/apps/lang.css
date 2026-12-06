@@ -1,0 +1,56 @@
+/* Menu ngôn ngữ trên menubar – kính mờ kiểu macOS, tự theo giao diện sáng / tối của máy */
+.lg-pop {
+  --lg-text: #14142b;
+  --lg-muted: rgba(20, 20, 43, 0.45);
+  --lg-sel: #0a84ff;
+  --ax: 50%;
+  position: fixed; z-index: 9000;
+  width: min(210px, calc(100vw - 16px));
+  padding: 5px;
+  border-radius: 14px;
+  color: var(--lg-text);
+  font: 14px/1.3 -apple-system, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  background: linear-gradient(160deg, rgba(214, 240, 255, 0.82), rgba(236, 246, 255, 0.78));
+  -webkit-backdrop-filter: blur(28px) saturate(1.8);
+  backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: 0 14px 38px rgba(10, 60, 110, 0.25), 0 0 0 0.5px rgba(0, 0, 0, 0.1);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(8px) scale(0.97);
+  transform-origin: var(--ax) 100%;
+  transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s 0.2s;
+}
+/* menu xổ xuống từ menubar */
+.lg-pop.below { transform: translateY(-8px) scale(0.97); transform-origin: var(--ax) 0; }
+.lg-pop.on {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+  transition: opacity 0.15s ease, transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0s;
+}
+
+@media (prefers-color-scheme: dark) {
+  .lg-pop {
+    --lg-text: #f2f2f7;
+    --lg-muted: rgba(242, 242, 247, 0.5);
+    background: linear-gradient(160deg, rgba(58, 62, 84, 0.86), rgba(34, 34, 42, 0.88));
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 14px 38px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.1);
+  }
+}
+
+.lg-list { display: flex; flex-direction: column; gap: 1px; }
+
+.lg-opt {
+  display: flex; align-items: center; gap: 4px; width: 100%;
+  padding: 6px 10px 6px 6px; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: default;
+}
+.lg-opt:hover, .lg-opt:focus-visible { background: var(--lg-sel); color: #fff; outline: none; }
+.lg-check { flex: none; width: 18px; text-align: center; font-weight: 700; }
+.lg-name { flex: 1; min-width: 0; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lg-code { flex: none; font-size: 12px; color: var(--lg-muted); }
+.lg-opt:hover .lg-code, .lg-opt:focus-visible .lg-code { color: rgba(255, 255, 255, 0.8); }
+
+/* icon dịch trên menubar khi menu đang mở */
+.sb.lg-active { background: var(--mb-hover, rgba(0, 0, 0, 0.1)); }
+
+@media (prefers-reduced-motion: reduce) { .lg-pop, .lg-pop.on { transition: none; } }

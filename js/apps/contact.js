@@ -2,11 +2,11 @@
 (() => {
   /* ---------- DỮ LIỆU (sửa ở đây) ---------- */
   const INFO = {
-    heading: "Get In Touch",
-    lines: [
-      "Let's build something cool.",
-      "Or just talk design. Either works.",
-    ],
+    heading: { en: "Get In Touch", vi: "Liên hệ với tôi" },
+    lines: {
+      en: ["Let's build something cool.", "Or just talk design. Either works."],
+      vi: ["Cùng tạo ra điều gì đó thú vị nhé.", "Hoặc chỉ cần trò chuyện về thiết kế cũng được."],
+    },
     phone: "+84 37 405 9466",
     email: "nguyenngocsang1682@gmail.com",
     linkedin: "https://www.linkedin.com/in/your-profile",
@@ -56,8 +56,8 @@
           <button class="ct-x" type="button" aria-label="Close">
             <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 3.5l5 5m0-5l-5 5"/></svg>
           </button>
-          <h1 class="ct-h">${esc(INFO.heading)}</h1>
-          <p class="ct-sub">${INFO.lines.map(esc).join("<br>")}</p>
+          <h1 class="ct-h">${esc(Lang.pick(INFO.heading))}</h1>
+          <p class="ct-sub">${Lang.pick(INFO.lines).map(esc).join("<br>")}</p>
           <div class="ct-art"></div>
           <address class="ct-info">
             <a href="${esc(tel)}">${esc(INFO.phone)}</a>
@@ -69,6 +69,11 @@
         </div>
       </div>`;
     body.append(root);
+
+    Lang.watch(root, () => {
+      root.querySelector(".ct-h").textContent = Lang.pick(INFO.heading);
+      root.querySelector(".ct-sub").innerHTML = Lang.pick(INFO.lines).map(esc).join("<br>");
+    });
 
     /* hình góc trái dưới: ảnh của bạn, hoặc điện thoại vẽ bằng CSS (không dùng id để Genie nhân bản không vỡ) */
     const art = root.querySelector(".ct-art");

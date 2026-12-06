@@ -17,10 +17,12 @@
 
   const PIC_ICON = 'data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect x="3" y="3" width="58" height="58" fill="#d3262f" stroke="#fff" stroke-width="6"/><ellipse cx="32" cy="40" rx="11" ry="13" fill="#2a0a0c"/><circle cx="24" cy="26" r="3" fill="#fff"/><circle cx="40" cy="26" r="3" fill="#fff"/></svg>');
 
-  const PROJECT_URL = 'https://sangundev.github.io/Showcase/';
+  const PROJECT_URL = 'https://sangundev.github.io/Showcase/home';
+  const PROJECT_WEB = PROJECT_URL + '/website';
+  const PROJECT_MINI = PROJECT_URL + '/mini-app';
+  const PROJECT_OTHER = PROJECT_URL + '/other';
 
   const CV_URL = 'https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing';
-
   const FILES = {
     website_project:  { name: 'Website_project',  img: 'folder', date: '2026-03-12' },
     mobile_project:   { name: 'Mobile_project',   img: 'folder', date: '2026-02-20' },
@@ -35,14 +37,14 @@
     t_web: { name: 'portfolio.html',        img: 'app',   date: '2026-06-04', src: 'assets/dock/Safari.webp', trash: true, link: 'portfolio.html' },
 
     // Thư mục con (chỉ xem được khi đi vào bên trong Finder). leaf = chưa có nội dung
-    wp_landing: { name: 'Landing page', img: 'folder', date: '2026-03-01', link: PROJECT_URL },
-    wp_full:    { name: 'Full source',  img: 'folder', date: '2026-03-12', link: PROJECT_URL },
-    mp_mini:    { name: 'Mini app',     img: 'folder', date: '2026-02-11', link: PROJECT_URL },
-    mp_mobile:  { name: 'Mobile app',   img: 'folder', date: '2026-02-20', link: PROJECT_URL },
-    bp_banner:  { name: 'Banner',       img: 'folder', date: '2026-01-02', link: PROJECT_URL },
-    bp_poster:  { name: 'Poster',       img: 'folder', date: '2026-01-05', link: PROJECT_URL },
-    bp_logo:    { name: 'Logo system',  img: 'folder', date: '2026-01-06', link: PROJECT_URL },
-    bp_pack:    { name: 'Packaging',    img: 'folder', date: '2026-01-08', link: PROJECT_URL }
+    wp_landing: { name: 'Landing page', img: 'folder', date: '2026-03-01', link: PROJECT_WEB },
+    wp_full:    { name: 'Full source',  img: 'folder', date: '2026-03-12', link: PROJECT_WEB },
+    mp_mini:    { name: 'Mini app',     img: 'folder', date: '2026-02-11', link: PROJECT_MINI },
+    mp_mobile:  { name: 'Mobile app',   img: 'folder', date: '2026-02-20', link: PROJECT_MINI },
+    bp_banner:  { name: 'Banner',       img: 'folder', date: '2026-01-02', link: PROJECT_OTHER },
+    bp_poster:  { name: 'Poster',       img: 'folder', date: '2026-01-05', link: PROJECT_OTHER },
+    bp_logo:    { name: 'Logo system',  img: 'folder', date: '2026-01-06', link: PROJECT_OTHER },
+    bp_pack:    { name: 'Packaging',    img: 'folder', date: '2026-01-08', link: PROJECT_OTHER }
   };
 
   // Folder nào có nội dung bên trong: bấm đúp trong Finder (desktop) sẽ đi vào, giống macOS
@@ -52,7 +54,13 @@
     branding_project: ['bp_banner', 'bp_poster', 'bp_logo', 'bp_pack']
   };
 
-  const KIND = { folder: 'Folder', pdf: 'PDF Document', txt: 'Plain Text', image: 'Image', app: 'Application' };
+  const KIND = {
+    folder: { en: 'Folder', vi: 'Thư mục' },
+    pdf:    { en: 'PDF Document', vi: 'Tài liệu PDF' },
+    txt:    { en: 'Plain Text', vi: 'Văn bản thuần' },
+    image:  { en: 'Image', vi: 'Hình ảnh' },
+    app:    { en: 'Application', vi: 'Ứng dụng' }
+  };
 
   const TAGS = [
     ['Red', '#ff453a'], ['Orange', '#ff9f0a'], ['Yellow', '#ffd60a'],
@@ -61,13 +69,25 @@
 
   // [MOBILE] Chữ tiếng Việt cho giao diện điện thoại / tablet
   const VI = {
-    search: 'Tìm kiếm', items: 'mục', recents: 'Gần đây', shared: 'Được chia sẻ', browse: 'Duyệt',
-    synced: 'Đã đồng bộ hóa với iCloud', empty: 'Thư mục trống', back: 'Quay lại', more: 'Thêm'
+    get search()  { return Lang.t('Search', 'Tìm kiếm'); },
+    get items()   { return Lang.t('items', 'mục'); },
+    get recents() { return Lang.t('Recents', 'Gần đây'); },
+    get shared()  { return Lang.t('Shared', 'Được chia sẻ'); },
+    get browse()  { return Lang.t('Browse', 'Duyệt'); },
+    get synced()  { return Lang.t('Synced with iCloud', 'Đã đồng bộ hóa với iCloud'); },
+    get empty()   { return Lang.t('This folder is empty', 'Thư mục trống'); },
+    get back()    { return Lang.t('Back', 'Quay lại'); },
+    get more()    { return Lang.t('More', 'Thêm'); }
   };
   // [MOBILE] Tên hiển thị trên tiêu đề (mục nào không có ở đây thì dùng tên gốc)
   const VI_TITLE = {
-    recents: 'Gần đây', shared: 'Được chia sẻ', apps: 'Ứng dụng',
-    desktop: 'Màn hình nền', docs: 'Tài liệu', downloads: 'Tải về', trash: 'Thùng rác'
+    recents:   { en: 'Recents', vi: 'Gần đây' },
+    shared:    { en: 'Shared', vi: 'Được chia sẻ' },
+    apps:      { en: 'Applications', vi: 'Ứng dụng' },
+    desktop:   { en: 'Desktop', vi: 'Màn hình nền' },
+    docs:      { en: 'Documents', vi: 'Tài liệu' },
+    downloads: { en: 'Downloads', vi: 'Tải về' },
+    trash:     { en: 'Trash', vi: 'Thùng rác' }
   };
 
   const ALL = ['website_project', 'mobile_project', 'branding_project', 'about', 'cv'];
@@ -78,19 +98,18 @@
 
   // [id, tên hiển thị, icon, danh sách file trong mục đó]
   const SIDE = [
-    { head: 'Favourites', rows: [
-      ['recents',   'Recents',      'clock',   ['website_project', 'cv']],
-      ['apps',      'Applications', 'apps',    ALL],
-      ['desktop',   'Desktop',      'desktop', ['website_project', 'mobile_project', 'branding_project', 'cv', 'about']],
-      // ['docs',      'Documents',    'doc',     ['cv']],
-      ['docs',      'Documents',    'doc',     ['cv']],
-      ['trash',     'Trash',        'trash',   ['t_txt', 't_img', 't_pdf', 't_web']]
+    { head: { en: 'Favourites', vi: 'Mục yêu thích' }, rows: [
+      ['recents', { en: 'Recents', vi: 'Gần đây' },           'clock',   ['website_project', 'cv']],
+      ['apps',    { en: 'Applications', vi: 'Ứng dụng' },     'apps',    ALL],
+      ['desktop', { en: 'Desktop', vi: 'Màn hình nền' },      'desktop', ['website_project', 'mobile_project', 'branding_project', 'cv', 'about']],
+      ['docs',    { en: 'Documents', vi: 'Tài liệu' },        'doc',     ['cv']],
+      ['trash',   { en: 'Trash', vi: 'Thùng rác' },           'trash',   ['t_txt', 't_img', 't_pdf', 't_web']]
     ] },
-    { head: 'iCloud', rows: [
-      ['p1',     'Website',     'folder', ['website_project']],
-      ['p2',     'Mobile',     'folder', ['mobile_project']],
-      ['p3',     'Branding',     'folder', ['branding_project']],
-      ['icloud', 'iCloud Drive', 'cloud',  []]
+    { head: { en: 'iCloud', vi: 'iCloud' }, rows: [
+      ['p1',     { en: 'Website', vi: 'Website' },           'folder', ['website_project']],
+      ['p2',     { en: 'Mobile', vi: 'Di động' },            'folder', ['mobile_project']],
+      ['p3',     { en: 'Branding', vi: 'Thương hiệu' },      'folder', ['branding_project']],
+      ['icloud', { en: 'iCloud Drive', vi: 'iCloud Drive' }, 'cloud',  []]
     ] }
   ];
 
@@ -153,8 +172,8 @@
   };
 
   const imgSrc = k => FILES[k].src || `assets/folders/${FILES[k].img}.webp`;
-  const kindOf = k => KIND[FILES[k].img] || 'Document';
-  const fmt = d => new Date(d).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  const kindOf = k => Lang.pick(KIND[FILES[k].img]) || Lang.t('Document', 'Tài liệu');
+  const fmt = d => new Date(d).toLocaleDateString(Lang.get() === 'vi' ? 'vi-VN' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const tagColor = n => (TAGS.find(t => t[0] === n) || [])[1];
   const mkImg = src => {
     const im = new Image();
@@ -200,16 +219,21 @@
     const small = () => window.matchMedia('(max-width:1100px)').matches;
 
     /* --- Sidebar --- */
+    const sideTxt = [];   // [phần tử, {en, vi}] để đổi chữ khi đổi ngôn ngữ
     SIDE.forEach((g, gi) => {
-      side.append(h('div', 'fd-head' + (gi ? ' gap' : ''), g.head));
+      const hd = h('div', 'fd-head' + (gi ? ' gap' : ''), Lang.pick(g.head));
+      sideTxt.push([hd, g.head]);
+      side.append(hd);
       g.rows.forEach(([id, label, icon, files]) => {
-        entries[id] = { label, files };
+        entries[id] = { get label() { return Lang.pick(label); }, files };
         const row = h('div', 'fd-row');
         row.setAttribute('role', 'button');
         row.tabIndex = 0;
         const ic = h('span', 'fd-ico');
         ic.innerHTML = I[icon];
-        row.append(ic, h('span', null, label));
+        const sp = h('span', null, Lang.pick(label));
+        sideTxt.push([sp, label]);
+        row.append(ic, sp);
         row.addEventListener('click', () => {
           show(PROJ[id] || id, true);
         });
@@ -222,10 +246,12 @@
     Object.keys(CHILDREN).forEach(k => { entries[k] = { label: FILES[k].name, files: CHILDREN[k] }; });
 
     // [MOBILE] tab "Được chia sẻ" (chưa có nội dung)
-    entries.shared = { label: 'Shared', files: [] };
+    entries.shared = { get label() { return VI.shared; }, files: [] };
 
-    // Trash: có dòng phụ dưới tiêu đề và xếp icon thành hàng ngang (không rải rác)
-    entries.trash.sub = "I said, don't look!";
+    // Trash: dòng phụ dưới tiêu đề (đổi theo ngôn ngữ)
+    Object.defineProperty(entries.trash, 'sub', {
+      get: () => Lang.t("I said, don't look!", 'Đã bảo là đừng nhìn mà!')
+    });
     // entries.trash.flow = true;
 
     /* --- Thanh công cụ --- */
@@ -262,7 +288,7 @@
     sIco.innerHTML = I.search;
     const input = h('input');
     input.type = 'search';
-    input.placeholder = 'Search';
+    input.placeholder = Lang.t('Search', 'Tìm kiếm');
     input.setAttribute('aria-label', 'Search');
     input.autocomplete = 'off';
     input.spellcheck = false;
@@ -382,14 +408,14 @@
     function info(k) {
       const ov = h('div', 'fd-ov');
       const card = h('div', 'fd-card');
-      const ok = h('button', 'fd-ok', 'Done');
+      const ok = h('button', 'fd-ok', Lang.t('Done', 'Xong'));
       ok.type = 'button';
       card.append(
         mkImg(imgSrc(k)),
         h('b', null, FILES[k].name),
-        h('p', null, `Kind: ${kindOf(k)}`),
-        h('p', null, `Modified: ${fmt(FILES[k].date)}`),
-        h('p', null, `Tag: ${tags[k] || 'None'}`),
+        h('p', null, `${Lang.t('Kind', 'Loại')}: ${kindOf(k)}`),
+        h('p', null, `${Lang.t('Modified', 'Sửa đổi')}: ${fmt(FILES[k].date)}`),
+        h('p', null, `${Lang.t('Tag', 'Thẻ')}: ${tags[k] || Lang.t('None', 'Không')}`),
         ok
       );
       ov.append(card);
@@ -399,8 +425,8 @@
 
     /* --- Menu: Group --- */
     gBtn.addEventListener('click', () => menu(gBtn, [
-      { head: 'Group by' },
-      ...[['none', 'None'], ['kind', 'Kind'], ['name', 'Name'], ['tag', 'Tag']].map(([k, l]) => ({
+      { head: Lang.t('Group by', 'Nhóm theo') },
+      ...[['none', Lang.t('None', 'Không')], ['kind', Lang.t('Kind', 'Loại')], ['name', Lang.t('Name', 'Tên')], ['tag', Lang.t('Tag', 'Thẻ')]].map(([k, l]) => ({
         label: l, on: group === k,
         run: () => { group = k; gBtn.classList.toggle('dim', k === 'none'); render(); }
       }))
@@ -447,23 +473,23 @@
 
     /* --- Menu: More --- */
     moBtn.addEventListener('click', () => menu(moBtn, [
-      { label: 'Open', off: !sel, run: () => activate(sel, canvas.querySelector(`[data-key="${sel}"]`)) },
-      { label: 'Get Info', off: !sel, run: () => info(sel) },
+      { label: Lang.t('Open', 'Mở'), off: !sel, run: () => activate(sel, canvas.querySelector(`[data-key="${sel}"]`)) },
+      { label: Lang.t('Get Info', 'Xem thông tin'), off: !sel, run: () => info(sel) },
       { sep: true },
-      { head: 'Sort by' },
-      ...[['none', 'None'], ['name', 'Name'], ['kind', 'Kind'], ['date', 'Date Modified']].map(([k, l]) => ({
+      { head: Lang.t('Sort by', 'Sắp xếp theo') },
+      ...[['none', Lang.t('None', 'Không')], ['name', Lang.t('Name', 'Tên')], ['kind', Lang.t('Kind', 'Loại')], ['date', Lang.t('Date Modified', 'Ngày sửa đổi')]].map(([k, l]) => ({
         label: l, on: sort === k, run: () => { sort = k; render(); }
       }))
     ]));
 
     /* --- [MOBILE] Menu "…" : kiểu xem + sắp xếp --- */
     mMore.addEventListener('click', () => menu(mMore, [
-      { head: 'Xem dạng' },
-      { label: 'Biểu tượng', on: mview === 'icons', run: () => { mview = 'icons'; render(); } },
-      { label: 'Danh sách',  on: mview === 'list',  run: () => { mview = 'list'; render(); } },
+      { head: Lang.t('View as', 'Xem dạng') },
+      { label: Lang.t('Icons', 'Biểu tượng'), on: mview === 'icons', run: () => { mview = 'icons'; render(); } },
+      { label: Lang.t('List', 'Danh sách'),   on: mview === 'list',  run: () => { mview = 'list'; render(); } },
       { sep: true },
-      { head: 'Sắp xếp theo' },
-      ...[['none', 'Mặc định'], ['name', 'Tên'], ['kind', 'Loại'], ['date', 'Ngày sửa đổi']].map(([k, l]) => ({
+      { head: Lang.t('Sort by', 'Sắp xếp theo') },
+      ...[['none', Lang.t('Default', 'Mặc định')], ['name', Lang.t('Name', 'Tên')], ['kind', Lang.t('Kind', 'Loại')], ['date', Lang.t('Date Modified', 'Ngày sửa đổi')]].map(([k, l]) => ({
         label: l, on: sort === k, run: () => { sort = k; render(); }
       }))
     ]));
@@ -738,6 +764,20 @@
     hist = want && want !== base ? [base, want] : [base];
     hi = hist.length - 1;
     show(hist[hi], false);
+
+    // Đổi ngôn ngữ: cập nhật sidebar, ô tìm kiếm, thanh tab rồi vẽ lại màn hiện tại
+    Lang.watch(root, () => {
+      sideTxt.forEach(([n, l]) => { n.textContent = Lang.pick(l); });
+      input.placeholder = Lang.t('Search', 'Tìm kiếm');
+      mInput.placeholder = VI.search;
+      mInput.setAttribute('aria-label', VI.search);
+      mBack.setAttribute('aria-label', VI.back);
+      mMore.setAttribute('aria-label', VI.more);
+      [VI.recents, VI.shared, VI.browse].forEach((txt, i) => {
+        tabBtns[i][1].lastChild.textContent = txt;
+      });
+      show(cur, false);
+    });
   }
 
   /* ---------- ĐĂNG KÝ APP ---------- */

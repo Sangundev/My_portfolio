@@ -16,16 +16,16 @@
   const EXT = 'jpg';
   const EXTS = ['jpg', 'jpeg', 'png', 'webp'];        // các đuôi sẽ thử lần lượt
   const ALBUMS = [
-    { id: 'travel', name: 'Travel', folder: 'travels', hue: 160 },
-    { id: 'saigon', name: 'Saigon', folder: 'Saigon',  hue: 20  },
-    { id: 'pets',   name: 'Pets',   folder: 'pets',    hue: 30  }
+    { id: 'travel', en: 'Travel', vi: 'Du lịch',  get name() { return Lang.t(this.en, this.vi); }, folder: 'travels', hue: 160 },
+    { id: 'saigon', en: 'Saigon', vi: 'Sài Gòn',  get name() { return Lang.t(this.en, this.vi); }, folder: 'Saigon',  hue: 20  },
+    { id: 'pets',   en: 'Pets',   vi: 'Thú cưng', get name() { return Lang.t(this.en, this.vi); }, folder: 'pets',    hue: 30  }
   ];
 
   // Các mục ghim ở sidebar, mỗi mục một thư mục riêng
   const SETS = {
-    favorites: { name: "Favorites", folder: "favorites", hue: 340 },
-    videos: { name: "Videos", folder: "video", hue: 280, video: true },
-    feedback: { name: "Feedback", folder: "feedback", hue: 120 },
+    favorites: { get name() { return Lang.t('Favorites', 'Yêu thích'); }, folder: "favorites", hue: 340 },
+    videos:    { get name() { return Lang.t('Videos', 'Video'); }, folder: "video", hue: 280, video: true },
+    feedback:  { get name() { return Lang.t('Feedback', 'Phản hồi khách hàng'); }, folder: "feedback", hue: 120 },
   };
 
   const ALL = [];
@@ -35,7 +35,7 @@
   const makePhoto = (key, g, n, ext = EXT) => {
     const src = `${BASE}/${g.folder}/${n}.${ext}`;
     const p = {
-      id: `${key}-${n}`, album: g, title: `${g.name} ${n}`,
+      id: `${key}-${n}`, album: g, get title() { return `${g.name} ${n}`; },
       src,
       thumb: USE_THUMBS ? `${BASE}/${g.folder}/thumbs/${n}.webp` : src,
       hue: (g.hue + n * 11) % 360,
@@ -99,15 +99,19 @@
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // Chữ tiếng Việt cho giao diện điện thoại / tablet
-  const VI = { search: "Tìm kiếm", back: "Quay lại", more: "Thêm" };
+  const VI = {
+    get search() { return Lang.t("Search", "Tìm kiếm"); },
+    get back()   { return Lang.t("Back", "Quay lại"); },
+    get more()   { return Lang.t("More", "Thêm"); },
+  };
   const VI_TITLE = {
-    library: "Thư viện",
-    collections: "Album",
-    albums: "Album",
-    favorites: "Yêu thích",
-    videos: "Video",
-    feedback: "Feedback khách hàng",
-    shared: "Album chia sẻ",
+    library:     { en: "Library", vi: "Thư viện" },
+    collections: { en: "Collections", vi: "Album" },
+    albums:      { en: "All Albums", vi: "Album" },
+    favorites:   { en: "Favorites", vi: "Yêu thích" },
+    videos:      { en: "Videos", vi: "Video" },
+    feedback:    { en: "Customer Feedback", vi: "Feedback khách hàng" },
+    shared:      { en: "Shared Albums", vi: "Album chia sẻ" },
   };
   // icon, tiêu đề (EN), tiêu đề (VI), mô tả (EN), mô tả (VI)
   const EMPTY = {
@@ -149,26 +153,25 @@
   };
   // [id, tên hiển thị, icon]
   const PINNED = [
-    ["favorites", "Favorites", "heart"],
-    ["videos", "Videos", "video"],
-    ["feedback", "Feedback", "chat"],
+    ["favorites", { en: "Favorites", vi: "Yêu thích" }, "heart"],
+    ["videos", { en: "Videos", vi: "Video" }, "video"],
+    ["feedback", { en: "Feedback", vi: "Phản hồi" }, "chat"],
   ];
   const SIDE = [
     {
       rows: [
-        ["library", "Library", "photo"],
-        ["collections", "Collections", "collections"],
+        ["library", { en: "Library", vi: "Thư viện" }, "photo"],
+        ["collections", { en: "Collections", vi: "Bộ sưu tập" }, "collections"],
       ],
     },
-    { head: "Pinned", rows: PINNED },
+    { head: { en: "Pinned", vi: "Đã ghim" }, rows: PINNED },
     {
-      head: "Albums",
+      head: { en: "Albums", vi: "Album" },
       rows: [
-        ["albums", "All Albums", "album"],
-        ...ALBUMS.map((a) => ["album:" + a.id, a.name, null, a]),
+        ["albums", { en: "All Albums", vi: "Tất cả album" }, "album"],
+        ...ALBUMS.map((a) => ["album:" + a.id, { en: a.en, vi: a.vi }, null, a]),
       ],
     },
-
   ];
 
   /* ---------- ICON (SVG, kiểu nét như Finder) ---------- */
@@ -312,7 +315,7 @@
     body.classList.add("flush", "ph-body");
 
     const small = () => window.matchMedia("(max-width:1100px)").matches;
-    const T = (en, vi) => (small() ? vi : en);
+    const T = Lang.t;
 
     const root = h("div", "ph");
     root.tabIndex = -1;
@@ -342,18 +345,24 @@
     const tileMap = new Map(); // id ảnh -> ô đang hiển thị
 
     /* --- Sidebar --- */
+    const sideTxt = [];   // [phần tử, {en, vi}]
     SIDE.forEach((g, gi) => {
-      if (g.head)
-        side.append(h("div", "ph-head" + (gi > 1 ? " gap" : ""), g.head));
+      if (g.head) {
+        const hd = h("div", "ph-head" + (gi > 1 ? " gap" : ""), Lang.pick(g.head));
+        sideTxt.push([hd, g.head]);
+        side.append(hd);
+      }
       g.rows.forEach(([id, label, icon, album]) => {
-        entries[id] = { label };
+        entries[id] = { get label() { return Lang.pick(label); } };
         const row = h("div", "ph-row");
         row.setAttribute("role", "button");
         row.tabIndex = 0;
         const ic = h("span", album ? "ph-sth" : "ph-ico");
         if (album) paint(ic, cover(album));
         else ic.innerHTML = I[icon];
-        row.append(ic, h("span", null, label));
+        const sp = h("span", null, Lang.pick(label));
+        sideTxt.push([sp, label]);
+        row.append(ic, sp);
         row.addEventListener("click", () => show(id, true));
         rows[id] = row;
         side.append(row);
@@ -396,7 +405,7 @@
     sIco.innerHTML = I.search;
     const input = h("input");
     input.type = "search";
-    input.placeholder = "Search";
+    input.placeholder = Lang.t("Search", "Tìm kiếm");
     input.setAttribute("aria-label", "Search");
     input.autocomplete = "off";
     input.spellcheck = false;
@@ -443,9 +452,9 @@
     mSearch.append(msIco, mInput, mic);
 
     const TABS = [
-      ["library", "Thư viện", I.photo],
-      ["collections", "Album", I.collections],
-      ["favorites", "Yêu thích", I.heart],
+      ["library", { en: "Library", vi: "Thư viện" }, I.photo],
+      ["collections", { en: "Albums", vi: "Album" }, I.collections],
+      ["favorites", { en: "Favorites", vi: "Yêu thích" }, I.heart],
     ];
     const mTabs = h("nav", "pm-tabs");
     mTabs.setAttribute("aria-label", "Tabs");
@@ -453,7 +462,7 @@
       const b = h("button", "pm-tab");
       b.type = "button";
       b.innerHTML = ic;
-      b.append(h("span", null, label));
+      b.append(h("span", null, Lang.pick(label)));
       b.addEventListener("click", () => show(id, true));
       return [id, b];
     });
@@ -629,7 +638,7 @@
       return e;
     };
 
-    const nores = emptyV("search", "No Results", "Try a different search.");
+    const nores = emptyV("search", T("No Results", "Không có kết quả"), T("Try a different search.", "Hãy thử từ khóa khác."));
     nores.hidden = true;
     const footB = h("b");
     const foot = h("div", "ph-foot");
@@ -786,7 +795,7 @@
       );
       const label = entries[id].label;
       tText.textContent = label;
-      mTitle.textContent = VI_TITLE[id] || label;
+      mTitle.textContent = Lang.pick(VI_TITLE[id]) || label;
       paintTabs(id);
       render();
       sync();
@@ -1364,9 +1373,9 @@
 
     moBtn.addEventListener("click", () =>
       menu(moBtn, [
-        { label: "Slideshow", off: !canPlay(), run: slideshow },
+        { label: Lang.t("Slideshow", "Trình chiếu"), off: !canPlay(), run: slideshow },
         {
-          label: "Open",
+          label: Lang.t("Open", "Mở"),
           off: !sel,
           run: () =>
             canvas
@@ -1380,11 +1389,11 @@
 
     mMore.addEventListener("click", () =>
       menu(mMore, [
-        { head: "Xem dạng" },
-        { label: "Lưới", on: vmode === "grid", run: () => setView("grid") },
+        { head: Lang.t("View as", "Xem dạng") },
+        { label: Lang.t("Grid", "Lưới"), on: vmode === "grid", run: () => setView("grid") },
         { label: "3D", on: vmode === "3d", run: () => setView("3d") },
         { sep: true },
-        { label: "Trình chiếu", off: !canPlay(), run: slideshow },
+        { label: Lang.t("Slideshow", "Trình chiếu"), off: !canPlay(), run: slideshow },
         { sep: true },
         ...sortItems(),
       ]),
@@ -1403,6 +1412,21 @@
     mq.addEventListener("change", onMq);
 
     show("collections", false);
+
+    // Đổi ngôn ngữ: cập nhật sidebar, ô tìm kiếm, thanh tab rồi vẽ lại màn hiện tại
+    Lang.watch(root, () => {
+      sideTxt.forEach(([n, l]) => { n.textContent = Lang.pick(l); });
+      input.placeholder = Lang.t("Search", "Tìm kiếm");
+      mInput.placeholder = VI.search;
+      mInput.setAttribute("aria-label", VI.search);
+      mBack.setAttribute("aria-label", VI.back);
+      mMore.setAttribute("aria-label", VI.more);
+      TABS.forEach(([, label], i) => { tabBtns[i][1].lastChild.textContent = Lang.pick(label); });
+      const ns = nores.querySelector("strong"), nd = nores.querySelector("span");
+      if (ns) ns.textContent = T("No Results", "Không có kết quả");
+      if (nd) nd.textContent = T("Try a different search.", "Hãy thử từ khóa khác.");
+      show(cur, false);
+    });
   }
 
   /* ---------- ĐĂNG KÝ APP ---------- */

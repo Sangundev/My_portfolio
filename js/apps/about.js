@@ -6,13 +6,22 @@
     { key: 'about_sang', name: 'Sang', src: 'assets/files/me2.webp', w: 444, h: 314 }
   ];
   
-  const TEXT = [
+  const TEXT_EN = [
     "Hi, I'm Ngọc Sang, a Designer based in Ho Chi Minh City, Vietnam.",
     "With 3 years of experience in the design industry, I focus on creating modern, minimal, and user-friendly digital experiences. My areas of expertise include Web Design, UI/UX Design, Mobile App Design, Mini App Design, and Visual Design. I enjoy transforming ideas into intuitive, visually appealing interfaces that deliver meaningful and practical experiences.",
     "I'm always curious about new technologies and passionate about learning through real-world projects. I believe great design comes from finding the right balance between creativity, functionality, and user experience.",
     "I'm constantly seeking new ideas, fresh challenges, and opportunities to grow while continuously refining my design thinking and skills.",
     "Welcome to my portfolio — feel free to explore my work and discover the projects I've created."
   ];
+
+  const TEXT_VI = [
+    "Xin chào, mình là Ngọc Sang, một Designer đang sống tại TP. Hồ Chí Minh, Việt Nam.",
+    "Với 3 năm kinh nghiệm trong ngành thiết kế, mình tập trung tạo ra những trải nghiệm số hiện đại, tối giản và thân thiện với người dùng. Lĩnh vực chuyên môn gồm Web Design, UI/UX Design, Mobile App Design, Mini App Design và Visual Design. Mình thích biến ý tưởng thành những giao diện trực quan, đẹp mắt, mang lại trải nghiệm thiết thực và có ý nghĩa.",
+    "Mình luôn tò mò về công nghệ mới và đam mê học hỏi qua các dự án thực tế. Mình tin thiết kế tốt đến từ sự cân bằng giữa sáng tạo, tính năng và trải nghiệm người dùng.",
+    "Mình không ngừng tìm kiếm ý tưởng mới, thử thách mới và cơ hội để phát triển, đồng thời liên tục trau dồi tư duy và kỹ năng thiết kế.",
+    "Chào mừng bạn đến với portfolio của mình — hãy thoải mái khám phá các dự án mình đã thực hiện."
+  ];
+  const TEXT = { en: TEXT_EN, vi: TEXT_VI };
 
   // Nhạc: thêm nhiều bài thì thêm dòng
   // url: link bài hát trên Spotify, dạng https://open.spotify.com/track/XXXX
@@ -90,7 +99,9 @@
     });
 
     const text = h('div', 'about-text');
-    text.append(...TEXT.map(t => h('p', null, t)));
+    const paintText = () => text.replaceChildren(...Lang.pick(TEXT).map(t => h('p', null, t)));
+    paintText();
+    Lang.watch(page, paintText);
 
     page.append(pics, text);
     body.append(page);

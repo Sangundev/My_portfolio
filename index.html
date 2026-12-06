@@ -41,6 +41,7 @@
   <link rel="stylesheet" href="css/apps/contact.css" />
   <link rel="stylesheet" href="css/apps/map.css" />
   <link rel="stylesheet" href="css/apps/freeform.css" />
+  <link rel="stylesheet" href="css/apps/lang.css" />
   <!-- <link rel="stylesheet" href="css/apps/trash.css" /> -->
 
   <!-- responsive.css (đã gộp ios.css): nạp CUỐI CÙNG để ghi đè mọi file khác -->
@@ -48,9 +49,11 @@
 
   <!-- JS: defer = tải song song, chạy đúng thứ tự sau khi parse xong DOM.
        Các app đăng ký vào window.WMApps nên phải đứng TRƯỚC window-manager.js -->
+  <script src="js/apps/lang.js" defer></script>
   <script src="js/clock.js" defer></script>
   <script src="js/dock.js" defer></script>
   <script src="js/genie.js" defer></script>
+  <!-- <script src="js/lang.js" defer></script> -->
 
   <script src="js/apps/finder.js" defer></script>
   <script src="js/apps/folders.js" defer></script>
@@ -62,8 +65,8 @@
   <script src="js/apps/map.js" defer></script>
   <script src="js/apps/doc.js" defer></script>
   <script src="js/apps/freeform.js" defer></script>
-  <!-- <script src="js/apps/trash.js" defer></script> -->
   <script src="js/apps/spotify.js" defer></script>
+  <script src="js/apps/translate.js" defer></script>
 
 
   <script src="js/window-manager.js" defer></script>
@@ -83,10 +86,18 @@
       <span class="menu-item active">NgocSang Portfolio</span>
       <a class="menu-item" href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
         target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">NgocSang_CV.pdf</a>
-      <span class="menu-item" data-open="contact" role="button" tabindex="0">Contact</span>
+      <span class="menu-item" data-open="contact" role="button" tabindex="0" data-i18n="contact">Contact</span>
+      <!-- <span class="menu-item" data-lang-switch role="button" tabindex="0">EN / VI</span> -->
     </nav>
 
     <div class="menubar-right">
+      <span class="sb sb-lang" role="button" tabindex="0" data-lang-toggle title="Translate" aria-label="Translate">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M12 5c-.5 3-3 6-7.5 8" />
+          <path d="M12.5 20l4-9 4 9M14 17h5" />
+        </svg>
+      </span>
       <div class="status-icons" aria-hidden="true">
         <!-- Battery -->
         <span class="sb sb-battery">
@@ -147,24 +158,24 @@
 
     <!-- Welcome -->
     <section class="welcome">
-      <p class="welcome-sub">Welcome to my</p>
-      <h1 class="welcome-title">Portfolio</h1>
+      <p class="welcome-sub" data-i18n="welcome_sub">Welcome to my</p>
+      <h1 class="welcome-title" data-i18n="welcome_title">Portfolio</h1>
     </section>
 
     <!-- Sticky note -->
     <aside class="sticky-note" aria-label="To do list">
-      <h2>NGOC SANG — TO DO</h2>
+      <h2 data-i18n="todo_title">NGOC SANG — TO DO</h2>
       <ul>
-        <li>Become a better designer</li>
-        <li>Get really good at Figma</li>
-        <li>Speak English without overthinking</li>
-        <li>Build something I'm proud of</li>
-        <li>Work with people around the world</li>
-        <li>Make a portfolio people remember</li>
-        <li class="done">Travel more</li>
-        <li>Drink coffee ☕</li>
-        <li class="done">Stop saying &ldquo;I'll do it tomorrow&rdquo;</li>
-        <li class="done">Become the designer I want to be</li>
+        <li data-i18n="todo1">Become a better designer</li>
+        <li data-i18n="todo2">Get really good at Figma</li>
+        <li data-i18n="todo3">Speak English without overthinking</li>
+        <li data-i18n="todo4">Build something I'm proud of</li>
+        <li data-i18n="todo5">Work with people around the world</li>
+        <li data-i18n="todo6">Make a portfolio people remember</li>
+        <li class="done" data-i18n="todo7">Travel more</li>
+        <li data-i18n="todo8">Drink coffee ☕</li>
+        <li class="done" data-i18n="todo9">Stop saying &ldquo;I'll do it tomorrow&rdquo;</li>
+        <li class="done" data-i18n="todo10">Become the designer I want to be</li>
       </ul>
     </aside>
 
@@ -194,14 +205,13 @@
 
       <div class="desk-icon" data-open="about" role="button" tabindex="0" style="bottom:160px; left:140px;">
         <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
-        <span class="label">About Me</span>
+        <span class="label" data-i18n="about">About Me</span>
       </div>
 
       <div class="desk-icon" data-open="trash" role="button" tabindex="0" style="bottom:160px; right:140px;">
         <img src="assets/dock/Trashn.webp" alt="" width="80" height="80" loading="lazy" />
-        <span class="label">Trash</span>
+        <span class="label" data-i18n="trash">Trash</span>
       </div>
-
     </div>
   </main>
   <!-- DOCK -->
@@ -224,8 +234,8 @@
         alt="" decoding="async" /></div>
     <div class="dock-icon" role="button" tabindex="0" data-open="freeform" title="Freeform"><img
         src="assets/dock/Freeform.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Safari"><img src="assets/dock/Safari.webp" alt=""
-        decoding="async" /></div>
+    <div class="dock-icon" role="button" tabindex="0" title="Safari" data-href="portfolio.html"><img
+        src="assets/dock/Safari.webp" alt="" decoding="async" /></div>
 
     <!-- <div class="dock-sep" role="separator"></div> -->
 
@@ -243,9 +253,11 @@
         decoding="async" /></div>
 
     <div class="dock-sep" role="separator"></div>
-
+        <div class="dock-icon" role="button" tabindex="0" data-lang-toggle title="Translate"><img
+        src="assets/dock/Translate.webp" alt="" decoding="async" /></div>
     <div class="dock-icon" role="button" data-open="spotify" tabindex="0" title="Spotify"><img
         src="assets/dock/Spotify.webp" alt="" decoding="async" /></div>
+
     <div class="dock-icon" role="button" tabindex="0" data-open="trash" title="Trash"><img src="assets/dock/Trash0.webp"
         alt="" decoding="async" /></div>
   </nav>
