@@ -67,6 +67,7 @@
   <script src="js/apps/freeform.js" defer></script>
   <script src="js/apps/spotify.js" defer></script>
   <script src="js/apps/translate.js" defer></script>
+  <script src="js/apps/dock-color.js" defer></script>
 
 
   <script src="js/window-manager.js" defer></script>
@@ -101,51 +102,67 @@
       <div class="status-icons" aria-hidden="true">
         <!-- Battery -->
         <span class="sb sb-battery">
-          <svg viewBox="0 0 28 14" width="25" height="12">
-            <rect x="0.5" y="0.5" width="23" height="13" rx="3.5" fill="none" stroke="currentColor" opacity=".45" />
-            <rect x="2" y="2" width="20" height="10" rx="2" fill="currentColor" />
-            <path d="M25 4.5v5c1-.3 1.8-1.2 1.8-2.5S26 4.8 25 4.5z" fill="currentColor" opacity=".5" />
+          <svg viewBox="0 0 28 13" width="26" height="12">
+            <rect x="0.5" y="0.5" width="24" height="12" rx="4" fill="none" stroke="currentColor" stroke-opacity=".4" />
+            <rect x="2" y="2" width="21" height="9" rx="2.6" fill="currentColor" />
+            <path d="M26 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1S26.9 4.7 26 4.4z" fill="currentColor" fill-opacity=".45" />
           </svg>
         </span>
         <!-- Wi-Fi -->
         <span class="sb sb-wifi">
-          <svg viewBox="0 0 20 16" width="17" height="14" fill="none" stroke="currentColor" stroke-width="1.9"
+          <svg viewBox="0 0 20 15" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
             stroke-linecap="round">
-            <path d="M1.5 5.6a12 12 0 0 1 17 0" />
-            <path d="M4.6 8.9a7.6 7.6 0 0 1 10.8 0" />
-            <path d="M7.6 12a3.3 3.3 0 0 1 4.8 0" />
-            <circle cx="10" cy="14.4" r="1" fill="currentColor" stroke="none" />
+            <path d="M2.22 5.72A11 11 0 0 1 17.78 5.72" />
+            <path d="M5.05 8.55A7 7 0 0 1 14.95 8.55" />
+            <path d="M10 13.5L7.88 11.38A3 3 0 0 1 12.12 11.38Z" fill="currentColor" stroke-width="1"
+              stroke-linejoin="round" />
           </svg>
         </span>
         <!-- Spotlight -->
         <span class="sb sb-search">
-          <svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1"
             stroke-linecap="round">
-            <circle cx="8.5" cy="8.5" r="5.8" />
-            <path d="M13 13l5 5" />
+            <circle cx="7.6" cy="7.6" r="5.3" />
+            <path d="M11.6 11.6l4.6 4.6" />
           </svg>
         </span>
         <!-- Control Center -->
         <span class="sb sb-cc">
-          <svg viewBox="0 0 20 16" width="16" height="13" fill="none" stroke="currentColor" stroke-width="1.5">
-            <rect x="0.75" y="0.75" width="18.5" height="6.5" rx="3.25" />
-            <circle cx="15.5" cy="4" r="2" fill="currentColor" stroke="none" />
-            <rect x="0.75" y="8.75" width="18.5" height="6.5" rx="3.25" />
-            <circle cx="4.5" cy="12" r="2" fill="currentColor" stroke="none" />
+          <svg viewBox="0 0 18 15" width="16" height="13" fill="none" stroke="currentColor" stroke-width="1.4">
+            <rect x="0.7" y="0.7" width="16.6" height="5.8" rx="2.9" />
+            <circle cx="14.4" cy="3.6" r="1.9" fill="currentColor" stroke="none" />
+            <rect x="0.7" y="8.5" width="16.6" height="5.8" rx="2.9" />
+            <circle cx="3.6" cy="11.4" r="1.9" fill="currentColor" stroke="none" />
           </svg>
         </span>
         <!-- Siri -->
         <span class="sb sb-siri">
-          <svg viewBox="0 0 20 20" width="15" height="15">
+          <svg viewBox="0 0 20 20" width="16" height="16">
             <defs>
-              <linearGradient id="siriG" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0" stop-color="#ff4fa3" />
-                <stop offset=".5" stop-color="#7a5cff" />
-                <stop offset="1" stop-color="#2fd0ff" />
-              </linearGradient>
+              <clipPath id="siriClip"><circle cx="10" cy="10" r="9" /></clipPath>
+              <filter id="siriBlur" x="-50%" y="-50%" width="200%" height="200%">
+                <feGaussianBlur stdDeviation="1.6" />
+              </filter>
+              <radialGradient id="siriBase" cx=".5" cy=".5" r=".6">
+                <stop offset="0" stop-color="#2b1b6b" />
+                <stop offset="1" stop-color="#0b0620" />
+              </radialGradient>
+              <radialGradient id="siriGloss" cx=".35" cy=".25" r=".7">
+                <stop offset="0" stop-color="#fff" stop-opacity=".55" />
+                <stop offset="1" stop-color="#fff" stop-opacity="0" />
+              </radialGradient>
             </defs>
-            <circle cx="10" cy="10" r="8.5" fill="url(#siriG)" />
-            <ellipse cx="8" cy="7.5" rx="4" ry="2.6" fill="#fff" opacity=".45" transform="rotate(-25 8 7.5)" />
+            <g clip-path="url(#siriClip)">
+              <circle cx="10" cy="10" r="9" fill="url(#siriBase)" />
+              <g filter="url(#siriBlur)">
+                <ellipse cx="6" cy="12" rx="6" ry="4" fill="#ff3ea5" transform="rotate(-30 6 12)" />
+                <ellipse cx="14" cy="7" rx="6" ry="4" fill="#2fd0ff" transform="rotate(-30 14 7)" />
+                <ellipse cx="13" cy="14" rx="4" ry="3" fill="#7a5cff" />
+                <ellipse cx="10" cy="10" rx="4" ry="2" fill="#fff" opacity=".9" transform="rotate(-30 10 10)" />
+              </g>
+              <circle cx="10" cy="10" r="9" fill="url(#siriGloss)" />
+            </g>
+            <circle cx="10" cy="10" r="8.7" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6" />
           </svg>
         </span>
       </div>
@@ -234,10 +251,10 @@
         alt="" decoding="async" /></div>
     <div class="dock-icon" role="button" tabindex="0" data-open="freeform" title="Freeform"><img
         src="assets/dock/Freeform.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Safari" data-href="portfolio.html"><img
+    <div class="dock-icon" role="button" tabindex="0" title="Safari" title="Illustrator" data-href="https://sangundev.github.io/Showcase/index.html"><img
         src="assets/dock/Safari.webp" alt="" decoding="async" /></div>
 
-    <!-- <div class="dock-sep" role="separator"></div> -->
+    <div class="dock-sep" role="separator"></div>
 
     <!-- <div class="dock-icon" role="button" tabindex="0" title="WPS Office"><img src="assets/dock/Wps.webp" alt=""
         decoding="async" /></div> -->
@@ -249,7 +266,7 @@
         src="assets/dock/Figma.webp" alt="" decoding="async" /></div>
     <div class="dock-icon" role="button" tabindex="0" title="Illustrator"><img src="assets/dock/aiAi.webp" alt=""
         decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Photoshop"><img src="assets/dock/Ps.webp" alt=""
+    <div class="dock-icon" role="button" tabindex="0" title="Photoshop" data-href="https://sangundev.github.io/Showcase/index.html"><img src="assets/dock/Ps.webp" alt=""
         decoding="async" /></div>
 
     <div class="dock-sep" role="separator"></div>

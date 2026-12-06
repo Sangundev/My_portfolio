@@ -135,11 +135,20 @@ body.wp-dark {
   from { opacity: 0; transform: scale(.86); }
   to   { opacity: 1; transform: none; }
 }
-
+/* ---------- 3b. CLASS KÍNH DÙNG CHUNG (widget, thanh Spotlight...) ---------- */
+.lg{
+  position:relative;
+  background:var(--lg-fill);
+  border:1px solid transparent;
+  box-shadow:var(--lg-spec),var(--lg-shadow);
+  -webkit-backdrop-filter:var(--lg-blur);
+  backdrop-filter:var(--lg-blur);
+}
 
 /* ---------- 4. VIỀN SÁNG (specular rim) dùng chung ---------- */
 .group-panel::after,
-.desk-group .group-tile::after {
+.desk-group .group-tile::after,
+.lg::after {
   content: "";
   position: absolute;
   inset: -1px;
