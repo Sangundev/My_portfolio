@@ -231,7 +231,9 @@
     };
 
     /* Vùng nền tối: bật .lt để thước dùng chữ trắng; vùng sáng tắt .lt để dùng màu mực */
-    const darkEls = [".dark", ".stack", ".end"].map((s) => $(s)).filter(Boolean);
+    const darkEls = [".dark", ".stack", ".end"]
+      .map((s) => $(s))
+      .filter(Boolean);
     let darkRanges = [];
 
     measurers.push(() => {
@@ -240,7 +242,8 @@
       let prev = 0;
       sy = items.map(({ el }, i) => {
         const top = el.getBoundingClientRect().top + scrollY;
-        prev = i === 0 ? 0 : Math.max(prev, clamp(top - innerHeight * DREF, 0, max));
+        prev =
+          i === 0 ? 0 : Math.max(prev, clamp(top - innerHeight * DREF, 0, max));
         return prev;
       });
       darkRanges = darkEls.map((el) => {
@@ -252,7 +255,9 @@
 
     return (y, on) => {
       rail.classList.toggle("on", on);
-      const isDark = darkRanges.some(([a, b]) => y + innerHeight * 0.5 > a && y < b); // giữa màn hình đang ở vùng tối
+      const isDark = darkRanges.some(
+        ([a, b]) => y + innerHeight * 0.5 > a && y < b,
+      ); // giữa màn hình đang ở vùng tối
       rail.classList.toggle("lt", isDark);
       tgt = at(y);
       if (reduce) {
@@ -302,7 +307,10 @@
           lastJ = j;
           tl.style.setProperty("--j", j.toFixed(3));
           tlItems.forEach((li, i) =>
-            li.classList.toggle("on", i === 0 ? j > 0 : j >= i / tlItems.length),
+            li.classList.toggle(
+              "on",
+              i === 0 ? j > 0 : j >= i / tlItems.length,
+            ),
           );
         }
       }
@@ -429,9 +437,7 @@
       cell.w.style.zIndex = k % 100000; // ô mới luôn nằm trên ô cũ
       cell.w.style.transform = `translate3d(${(x - S / 2).toFixed(1)}px,${(y - S / 2).toFixed(1)}px,0)`;
 
-      const dur = speed
-        ? clamp((TRAIL * S * 1.1) / speed, DMIN, DMAX)
-        : DMAX;
+      const dur = speed ? clamp((TRAIL * S * 1.1) / speed, DMIN, DMAX) : DMAX;
       const a0 = Math.min(Number.isFinite(age) ? age : 0, dur * 0.3); // tối đa 30% đời: ô luôn bắt đầu từ nhỏ
       cell.x = x;
       cell.y = y;
@@ -582,7 +588,7 @@
     });
   }
 
-//
+  //
 
   /* ---------- 6. Selected work: thẻ xếp chồng ----------
      Thẻ i bị thẻ i+1 đè dần thì k đi từ 0 đến 1 (thu nhỏ + nhạt dần, k = 1 thì biến mất) */
@@ -847,7 +853,9 @@
         p = Math.round(p * p * (3 - 2 * p) * 200) / 200;
         if (p === o.last) continue;
         o.last = p;
-        o.el.style.transform = p ? `translate3d(0,${(-p * JUMP).toFixed(1)}px,0)` : "";
+        o.el.style.transform = p
+          ? `translate3d(0,${(-p * JUMP).toFixed(1)}px,0)`
+          : "";
         o.el.style.opacity = p ? (1 - p * 0.9).toFixed(3) : "";
       }
     });
@@ -994,7 +1002,11 @@
     gl.useProgram(prog);
 
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
-    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); // một tam giác phủ kín màn hình
+    gl.bufferData(
+      gl.ARRAY_BUFFER,
+      new Float32Array([-1, -1, 3, -1, -1, 3]),
+      gl.STATIC_DRAW,
+    ); // một tam giác phủ kín màn hình
     const loc = gl.getAttribLocation(prog, "a");
     gl.enableVertexAttribArray(loc);
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
@@ -1020,7 +1032,8 @@
       if (vis && !document.hidden) raf = requestAnimationFrame(loop);
     };
     const start = () => {
-      if (!reduce && vis && !document.hidden && !raf) raf = requestAnimationFrame(loop);
+      if (!reduce && vis && !document.hidden && !raf)
+        raf = requestAnimationFrame(loop);
     };
 
     measurers.push(() => {

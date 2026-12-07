@@ -1,84 +1,190 @@
-:root{ --mb-h:24px; }   /* chiều cao menu bar thật của macOS; muốn to hơn thì đổi số này */
+:root {
+  --mb-h: 24px;
+} /* chiều cao menu bar thật của macOS; muốn to hơn thì đổi số này */
 
 /* Màu thanh menu: mặc định cho nền sáng (chữ đen). wallpaper.js thêm class "bar-dark" lên <body>
    khi dải ảnh nền phía sau thanh menu tối -> đổi sang chữ trắng. */
-#menubar{
-  --mb-fg:#111;
-  --mb-hover:rgba(0,0,0,.1);
+#menubar {
+  --mb-fg: #111;
+  --mb-hover: rgba(0, 0, 0, 0.1);
 
-  position:fixed; top:0; left:0; right:0; height:var(--mb-h);
-  background:transparent;
-  display:flex; align-items:center; justify-content:space-between;
-  padding:0 8px;
-  font:13px/1 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  color:var(--mb-fg); z-index:100;
-  user-select:none; -webkit-user-select:none;
-  transition:background-color .5s ease, border-color .5s ease, color .5s ease;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: var(--mb-h);
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 8px;
+  font:
+    13px/1 -apple-system,
+    BlinkMacSystemFont,
+    "SF Pro Text",
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+  color: var(--mb-fg);
+  z-index: 100;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease;
 }
-body.bar-dark #menubar{
-  --mb-fg:#fff;
-  --mb-hover:rgba(255,255,255,.18);
+body.bar-dark #menubar {
+  --mb-fg: #fff;
+  --mb-hover: rgba(255, 255, 255, 0.18);
 }
 
-.menubar-left{ display:flex; align-items:center; gap:0; height:100%; }
-.logo{ width:auto; height:15px; margin:0 12px 0 8px; transition:filter .5s ease; }
-body.bar-dark .logo{ filter:brightness(0) invert(1); }   /* logo đen -> trắng */
-
-.menu-item{
-  display:flex; align-items:center; height:20px; padding:0 9px;
-  border-radius:4px; cursor:default; color:var(--mb-fg); white-space:nowrap;
-  transition:color .5s ease, background-color .15s ease;
+.menubar-left {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  height: 100%;
 }
-.menu-item.active{ font-weight:700; }          /* giống tên app trên macOS: chữ đậm, không gạch chân */
-.menu-item:hover{ background:var(--mb-hover); }
-
-.menubar-right{ display:flex; align-items:center; height:100%; }
-.status-icons{ display:flex; align-items:center; height:100%; }
-.sb{
-  display:flex; align-items:center; justify-content:center;
-  height:20px; padding:0 7px; border-radius:4px; color:var(--mb-fg);
-  transition:color .5s ease, background-color .15s ease;
+.logo {
+  width: auto;
+  height: 15px;
+  margin: 0 12px 0 8px;
+  transition: filter 0.5s ease;
 }
-.sb:hover{ background:var(--mb-hover); }
-.sb svg{ display:block; }
+body.bar-dark .logo {
+  filter: brightness(0) invert(1);
+} /* logo đen -> trắng */
 
-#clock{
-  display:flex; align-items:center; height:20px; padding:0 8px; border-radius:4px;
-  color:var(--mb-fg); font-weight:500; font-variant-numeric:tabular-nums; white-space:nowrap;
-  transition:color .5s ease, background-color .15s ease;
+.menu-item {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 9px;
+  border-radius: 4px;
+  cursor: default;
+  color: var(--mb-fg);
+  white-space: nowrap;
+  transition:
+    color 0.5s ease,
+    background-color 0.15s ease;
 }
-#clock:hover{ background:var(--mb-hover); }
+.menu-item.active {
+  font-weight: 700;
+} /* giống tên app trên macOS: chữ đậm, không gạch chân */
+.menu-item:hover {
+  background: var(--mb-hover);
+}
 
-@media (prefers-reduced-motion:reduce){
-  #menubar, .logo, .menu-item, .sb, #clock{ transition:none; }
+.menubar-right {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.status-icons {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+.sb {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 4px;
+  color: var(--mb-fg);
+  transition:
+    color 0.5s ease,
+    background-color 0.15s ease;
+}
+.sb:hover {
+  background: var(--mb-hover);
+}
+.sb svg {
+  display: block;
+}
+
+#clock {
+  display: flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 8px;
+  border-radius: 4px;
+  color: var(--mb-fg);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition:
+    color 0.5s ease,
+    background-color 0.15s ease;
+}
+#clock:hover {
+  background: var(--mb-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #menubar,
+  .logo,
+  .menu-item,
+  .sb,
+  #clock {
+    transition: none;
+  }
 }
 
 /* TABLET <= 1024px */
-@media (max-width:1024px){
-  .menu-item{ font-size:12.5px; }
+@media (max-width: 1024px) {
+  .menu-item {
+    font-size: 12.5px;
+  }
 }
 
 /* MOBILE <= 768px */
-@media (max-width:768px){
-  #menubar{ font-size:12px; padding:0 4px; }
-  .logo{ margin:0 8px 0 6px; }
+@media (max-width: 768px) {
+  #menubar {
+    font-size: 12px;
+    padding: 0 4px;
+  }
+  .logo {
+    margin: 0 8px 0 6px;
+  }
 
   /* Chỉ ẩn CV; giữ Contact để điện thoại vẫn mở được */
-  .menubar-left .menu-item[data-open="cv"]{ display:none; }
-
-  .menubar-left{ min-width:0; }
-  .menubar-left .menu-item.active{
-    max-width:110px;
-    overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+  .menubar-left .menu-item[data-open="cv"] {
+    display: none;
   }
-  .menubar-right{ flex-shrink:0; }
-  .sb-search, .sb-siri{ display:none; }
-  #clock{ font-size:12px; }
+
+  .menubar-left {
+    min-width: 0;
+  }
+  .menubar-left .menu-item.active {
+    max-width: 110px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .menubar-right {
+    flex-shrink: 0;
+  }
+  .sb-search,
+  .sb-siri {
+    display: none;
+  }
+  #clock {
+    font-size: 12px;
+  }
 }
 
 /* SMALL MOBILE <= 480px */
-@media (max-width:480px){
-  .menubar-left .menu-item.active{ max-width:90px; }
-  .sb-cc{ display:none; }
-  #clock{ font-size:11px; padding:0 6px; }
+@media (max-width: 480px) {
+  .menubar-left .menu-item.active {
+    max-width: 90px;
+  }
+  .sb-cc {
+    display: none;
+  }
+  #clock {
+    font-size: 11px;
+    padding: 0 6px;
+  }
 }

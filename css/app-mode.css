@@ -7,20 +7,30 @@
 ========================================================= */
 
 @keyframes win-open {
-  from { opacity: 0; transform: scale(.12); border-radius: 200px; }
-  35%  { opacity: 1; }
+  from {
+    opacity: 0;
+    transform: scale(0.12);
+    border-radius: 200px;
+  }
+  35% {
+    opacity: 1;
+  }
 }
 
 @keyframes mc-in {
-  from { opacity: 0; transform: scale(1.18); }
+  from {
+    opacity: 0;
+    transform: scale(1.18);
+  }
 }
 
 @keyframes mc-in-cur {
-  from { transform: scale(1.5); }
+  from {
+    transform: scale(1.5);
+  }
 }
 
 @media (max-width: 1100px) {
-
   /* ---------- App toàn màn hình ---------- */
   #windows .win {
     left: 0 !important;
@@ -37,26 +47,53 @@
     backdrop-filter: none;
   }
 
-  .win .lights, .win .win-add, .win .rs, .win .win-tabs { display: none !important; }
+  .win .lights,
+  .win .win-add,
+  .win .rs,
+  .win .win-tabs {
+    display: none !important;
+  }
 
-  .win-bar { flex-basis: 48px; height: 48px; }
-  .win-title { inset: 0 16px; line-height: 48px; font-size: 17px; }
-  .win:not(.is-active) .win-title { color: inherit; }
-  .win-body { padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px)); }
+  .win-bar {
+    flex-basis: 48px;
+    height: 48px;
+  }
+  .win-title {
+    inset: 0 16px;
+    line-height: 48px;
+    font-size: 17px;
+  }
+  .win:not(.is-active) .win-title {
+    color: inherit;
+  }
+  .win-body {
+    padding-bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+  }
 
-  .win.from-icon { animation: win-open .5s var(--win-ease); }
+  .win.from-icon {
+    animation: win-open 0.5s var(--win-ease);
+  }
 
   /* ---------- Dock + thanh home ---------- */
   #dock {
-    transition: translate .4s var(--win-ease);
-    margin-bottom: calc(14px + env(safe-area-inset-bottom, 0px));   /* chừa chỗ cho thanh home bên dưới */
+    transition: translate 0.4s var(--win-ease);
+    margin-bottom: calc(
+      14px + env(safe-area-inset-bottom, 0px)
+    ); /* chừa chỗ cho thanh home bên dưới */
   }
 
   /* Không hiện chấm "đang mở" dưới icon dock trên tablet + điện thoại */
-  .dock-icon.running::after { content: none; }
+  .dock-icon.running::after {
+    content: none;
+  }
 
-  body.app-open #dock { translate: 0 190%; pointer-events: none; }
-  body.app-open .dock-more-panel { display: none; }
+  body.app-open #dock {
+    translate: 0 190%;
+    pointer-events: none;
+  }
+  body.app-open .dock-more-panel {
+    display: none;
+  }
 
   #home-bar {
     position: fixed;
@@ -65,7 +102,7 @@
     bottom: 0;
     height: 40px;
     z-index: 101;
-    display: block;                    /* luôn hiện, cả ở màn hình chính */
+    display: block; /* luôn hiện, cả ở màn hình chính */
     touch-action: none;
     cursor: pointer;
   }
@@ -79,24 +116,39 @@
     height: 5px;
     margin-left: -67px;
     border-radius: 3px;
-    background: rgba(255, 255, 255, .85);          /* màn hình chính / xem tất cả: thanh trắng */
-    box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25);
-    transition: background .25s ease;
+    background: rgba(
+      255,
+      255,
+      255,
+      0.85
+    ); /* màn hình chính / xem tất cả: thanh trắng */
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25);
+    transition: background 0.25s ease;
   }
 
-  body.app-open:not(.mc-active) #home-bar::after { background: rgba(0, 0, 0, .45); }   /* trong app sáng: thanh tối */
+  body.app-open:not(.mc-active) #home-bar::after {
+    background: rgba(0, 0, 0, 0.45);
+  } /* trong app sáng: thanh tối */
 
   /* ---------- Cửa sổ thật ẩn đi khi đang xem thẻ (kể cả khi vừa đổi kích thước) ---------- */
-  body.mc-active #windows .win { opacity: 0 !important; visibility: hidden !important; pointer-events: none; }
+  body.mc-active #windows .win {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none;
+  }
 
   /* ---------- Xem tất cả app: thẻ lướt ngang, chồng lên nhau ---------- */
   #mc {
-    background: rgba(0, 0, 0, .28);
+    background: rgba(0, 0, 0, 0.28);
     -webkit-backdrop-filter: blur(34px) saturate(130%);
     backdrop-filter: blur(34px) saturate(130%);
   }
 
-  .mc-pill, .mc-t, .mc-x { display: none; }
+  .mc-pill,
+  .mc-t,
+  .mc-x {
+    display: none;
+  }
 
   #mc-items {
     pointer-events: auto;
@@ -109,8 +161,13 @@
     -webkit-user-select: none;
   }
 
-  #mc-items:active { cursor: grabbing; }
-  #mc-items::before, #mc-items::after { display: none; }
+  #mc-items:active {
+    cursor: grabbing;
+  }
+  #mc-items::before,
+  #mc-items::after {
+    display: none;
+  }
 
   /* Mỗi thẻ đặt chính giữa; JS dịch chuyển bằng translate/scale (không dùng thanh cuộn) */
   .mc-it {
@@ -122,14 +179,24 @@
     touch-action: none;
     scroll-snap-align: none;
     will-change: translate, scale;
-    transition: none;                                  /* không transition khi kéo để bám tay tức thì */
+    transition: none; /* không transition khi kéo để bám tay tức thì */
   }
 
-  .mc-it.closing { transition: translate .3s var(--win-ease), opacity .25s ease; }
-  .mc-it:hover { box-shadow: none; }
+  .mc-it.closing {
+    transition:
+      translate 0.3s var(--win-ease),
+      opacity 0.25s ease;
+  }
+  .mc-it:hover {
+    box-shadow: none;
+  }
 
-  #mc-items.enter .mc-it { animation: mc-in .45s var(--win-ease) backwards; }
-  #mc-items.enter .mc-it.cur { animation: mc-in-cur .5s var(--win-ease) backwards; }
+  #mc-items.enter .mc-it {
+    animation: mc-in 0.45s var(--win-ease) backwards;
+  }
+  #mc-items.enter .mc-it.cur {
+    animation: mc-in-cur 0.5s var(--win-ease) backwards;
+  }
 
   .mc-card {
     position: relative;
@@ -138,11 +205,12 @@
     overflow: hidden;
     border-radius: 30px;
     background: #f5f5f7;
-    box-shadow: 0 14px 40px rgba(0, 0, 0, .4);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
     pointer-events: none;
   }
 
-  .mc-card::after {                                    /* thẻ càng xa tâm càng tối */
+  .mc-card::after {
+    /* thẻ càng xa tâm càng tối */
     content: "";
     position: absolute;
     inset: 0;
@@ -182,40 +250,84 @@
     gap: 10px;
     pointer-events: none;
     color: #fff;
-    font: 600 17px/1.2 var(--ui-font, -apple-system, BlinkMacSystemFont, "SF Pro Text", sans-serif);
-    text-shadow: 0 1px 6px rgba(0, 0, 0, .4);
+    font: 600 17px/1.2
+      var(
+        --ui-font,
+        -apple-system,
+        BlinkMacSystemFont,
+        "SF Pro Text",
+        sans-serif
+      );
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
   }
 
-  .mc-h img { flex: none; width: 32px; height: 32px; object-fit: cover; border-radius: 8px; box-shadow: 0 1px 4px rgba(0, 0, 0, .3); }
-  .mc-h span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .mc-h img {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+  }
+  .mc-h span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
 
   /* Chạm thẻ: thẻ được chọn phóng ra toàn màn hình, các thẻ khác mờ đi */
-  #mc-items.zooming .mc-it:not(.pick) { opacity: 0; transition: opacity .2s ease; }
-  #mc-items .mc-it.pick { z-index: 999 !important; transition: none; }
-  .pick .mc-h { opacity: 0; transition: opacity .15s ease; }
-  .pick .mc-card::after { opacity: 0; }
+  #mc-items.zooming .mc-it:not(.pick) {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  #mc-items .mc-it.pick {
+    z-index: 999 !important;
+    transition: none;
+  }
+  .pick .mc-h {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .pick .mc-card::after {
+    opacity: 0;
+  }
 }
 
 @media (max-width: 1100px) and (prefers-color-scheme: dark) {
-  #windows .win, .mc-card { background: #1c1c1e; }
+  #windows .win,
+  .mc-card {
+    background: #1c1c1e;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .win.from-icon, #mc-items.enter .mc-it, #mc-items.enter .mc-it.cur { animation: none; }
-  .mc-it.closing { transition: none; }
+  .win.from-icon,
+  #mc-items.enter .mc-it,
+  #mc-items.enter .mc-it.cur {
+    animation: none;
+  }
+  .mc-it.closing {
+    transition: none;
+  }
 }
 
 /* ---------- Popup More nằm ngay trên dock (dock đã được nâng lên chừa chỗ cho thanh home) ---------- */
 @media (max-width: 1100px) and (min-width: 769px) {
-  .dock-more-panel { bottom: calc(106px + env(safe-area-inset-bottom, 0px)); }
+  .dock-more-panel {
+    bottom: calc(106px + env(safe-area-inset-bottom, 0px));
+  }
 }
-
 
 /* ---------- Kích thước dock theo thiết bị ---------- */
-@media (max-width: 1100px) and (min-width: 769px) {      /* tablet, kể cả iPad Pro 13" dọc (1032px) */
-  #dock { --sz: 62px; bottom: 12px; border-radius: 19px; max-width: calc(100vw - 24px); }
+@media (max-width: 1100px) and (min-width: 769px) {
+  /* tablet, kể cả iPad Pro 13" dọc (1032px) */
+  #dock {
+    --sz: 62px;
+    bottom: 12px;
+    border-radius: 19px;
+    max-width: calc(100vw - 24px);
+  }
 }
-
 
 /* =========================================================
    ĐIỆN THOẠI: dock lớn như iPhone thật
@@ -225,27 +337,37 @@
   #dock {
     --sz: clamp(50px, 15vw, 66px);
     box-sizing: border-box;
-    width: calc(100vw - 28px);                     /* khung rộng gần hết màn hình như iOS */
+    width: calc(100vw - 28px); /* khung rộng gần hết màn hình như iOS */
     max-width: none;
     height: auto;
-    padding: 10px 14px;                            /* icon ngoài cùng sát mép khung */
+    padding: 10px 14px; /* icon ngoài cùng sát mép khung */
     gap: 0;
-    justify-content: space-between;                /* 4 icon chia đều, 2 icon ngoài cùng dính 2 mép */
+    justify-content: space-between; /* 4 icon chia đều, 2 icon ngoài cùng dính 2 mép */
     border-radius: 30px;
   }
 
   /* Chừa chỗ cho dock: nội dung desktop không bị che */
-  #desktop.is-phone { --dock-space: calc(clamp(50px, 15vw, 66px) + 68px + env(safe-area-inset-bottom, 0px)); }
+  #desktop.is-phone {
+    --dock-space: calc(
+      clamp(50px, 15vw, 66px) + 68px + env(safe-area-inset-bottom, 0px)
+    );
+  }
 
   /* Popup More: nằm ngay trên dock */
   .dock-more-panel {
-    bottom: calc(clamp(50px, 15vw, 66px) + 52px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(
+      clamp(50px, 15vw, 66px) + 52px + env(safe-area-inset-bottom, 0px)
+    );
     width: min(calc(100vw - 32px), 340px);
     padding: 16px;
     gap: 12px;
     border-radius: 28px;
   }
 
-  .dock-more-item, .dock-more-item img { width: 56px; height: 56px; }
+  .dock-more-item,
+  .dock-more-item img {
+    width: 56px;
+    height: 56px;
+  }
 }
 /* 1 */

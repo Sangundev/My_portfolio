@@ -10,6 +10,8 @@
   "license": "ISC",
   "description": "",
   "devDependencies": {
+    "@cspell/dict-vi-vn": "^3.0.7",
+    "cspell": "^9.6.0",
     "sharp": "^0.35.6"
   }
 }

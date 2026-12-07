@@ -1,11 +1,13 @@
-
 (() => {
   /* ---------- DỮ LIỆU (sửa ở đây) ---------- */
   const INFO = {
     heading: { en: "Get In Touch", vi: "Liên hệ với tôi" },
     lines: {
       en: ["Let's build something cool.", "Or just talk design. Either works."],
-      vi: ["Cùng tạo ra điều gì đó thú vị nhé.", "Hoặc chỉ cần trò chuyện về thiết kế cũng được."],
+      vi: [
+        "Cùng tạo ra điều gì đó thú vị nhé.",
+        "Hoặc chỉ cần trò chuyện về thiết kế cũng được.",
+      ],
     },
     phone: "+84 37 405 9466",
     email: "nguyenngocsang1682@gmail.com",
@@ -72,7 +74,9 @@
 
     Lang.watch(root, () => {
       root.querySelector(".ct-h").textContent = Lang.pick(INFO.heading);
-      root.querySelector(".ct-sub").innerHTML = Lang.pick(INFO.lines).map(esc).join("<br>");
+      root.querySelector(".ct-sub").innerHTML = Lang.pick(INFO.lines)
+        .map(esc)
+        .join("<br>");
     });
 
     /* hình góc trái dưới: ảnh của bạn, hoặc điện thoại vẽ bằng CSS (không dùng id để Genie nhân bản không vỡ) */

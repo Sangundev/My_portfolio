@@ -1,0 +1,5 @@
+{
+  "import": ["@cspell/dict-vi-vn/cspell-ext.json"],
+  "language": "en,vi",
+  "ignorePaths": ["node_modules", "assets", "package-lock.json"]
+}

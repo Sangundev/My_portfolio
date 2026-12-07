@@ -138,14 +138,14 @@ document.addEventListener("DOMContentLoaded", () => {
       }
     }
 
-        /** Hiệu ứng iOS: icon phình lên rồi nhỏ lại khi vào edit mode */
+    /** Hiệu ứng iOS: icon phình lên rồi nhỏ lại khi vào edit mode */
     function popIcon(el) {
       el.classList.remove("pressed", "pop");
-      void el.offsetWidth;                       // chạy lại animation
+      void el.offsetWidth; // chạy lại animation
       el.classList.add("pop");
       setTimeout(() => el.classList.remove("pop"), 520);
     }
-    
+
     function resetVisual(d) {
       cancelAnimationFrame(d.raf);
       d.raf = 0;
@@ -1084,7 +1084,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "pointermove",
         (e) => {
           if (e.target.closest?.(".win, #dock, .group-overlay")) {
-            if (px > -9000) away();            // chuột đang ở trên cửa sổ: trả chữ về mức thường rồi nghỉ
+            if (px > -9000) away(); // chuột đang ở trên cửa sổ: trả chữ về mức thường rồi nghỉ
             return;
           }
           px = e.clientX;

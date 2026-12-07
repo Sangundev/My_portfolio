@@ -1,4 +1,3 @@
-
 (() => {
   const M = 0.67;
   const FL = 3.4 * M;
@@ -362,8 +361,8 @@
      bệ nay được bao bởi chính mạng phố chung.
      zf = tầng được đặt LÊN trên một khối khác có chiều cao zf tầng (landmark() gắn lv = 1 cho khối đó,
      và lv + 1 cho bể nước / máy kỹ thuật "plant" đặt tiếp lên trên). */
-  
-    /* Mái 4 mái dốc dựng bằng các bậc thu nhỏ dần. Gọi: ...hipRoof(x, y, w, d, zf, lv, opts)
+
+  /* Mái 4 mái dốc dựng bằng các bậc thu nhỏ dần. Gọi: ...hipRoof(x, y, w, d, zf, lv, opts)
      zf = chiều cao (tầng) của toà bên dưới; lv = số tầng nằm dưới phần diềm mái (toà đặt trên đất => 1)
      opts: cls ("ot" cam, "gy" xám), st (cao mỗi bậc), n (số bậc), ins (độ thu mỗi bậc), ew (diềm mái nhô ra) */
   const hipRoof = (x, y, w, d, zf, lv = 1, o = {}) => {
@@ -389,7 +388,7 @@
     out[out.length - 1].tp = 1; // đỉnh mái: để ghim / bệ nằm trên mái
     return out;
   };
-     const MODELS = {
+  const MODELS = {
     hutech: [
       { k: "f", x: 0, y: 26, w: 58, d: 26, cls: "court" },
       { k: "f", x: 0, y: 50, w: 246, d: 8, cls: "lawn" },
@@ -541,16 +540,82 @@
       { k: "f", x: -72, y: -40, w: 44, d: 24, cls: "courtp" },
       { k: "f", x: 0, y: 32, w: 74, d: 12, cls: "plaza" },
       // tầng trệt
-      { k: "b", x: 0, y: 0, w: 44, d: 36, f: 1.7, cls: "dz cp lit", b: "#e9e6da", lit: "day:#5f9a84", lv: 0 },
+      {
+        k: "b",
+        x: 0,
+        y: 0,
+        w: 44,
+        d: 36,
+        f: 1.7,
+        cls: "dz cp lit",
+        b: "#e9e6da",
+        lit: "day:#5f9a84",
+        lv: 0,
+      },
       // 4 tầng kính xanh dương (thụt vào một chút)
-      { k: "b", x: 0, y: 0, w: 41, d: 33, f: 4, zf: 1.7, cls: "dz gl3 lit", b: "#2a5fc4", lit: "glass:#2f6bd6", lv: 1 },
+      {
+        k: "b",
+        x: 0,
+        y: 0,
+        w: 41,
+        d: 33,
+        f: 4,
+        zf: 1.7,
+        cls: "dz gl3 lit",
+        b: "#2a5fc4",
+        lit: "glass:#2f6bd6",
+        lv: 1,
+      },
       // gờ mái xám
-      { k: "b", x: 0, y: 0, w: 41, d: 33, f: 0.45, zf: 5.7, cls: "dz rf", b: "#8a909c", main: 1, lv: 2 },
+      {
+        k: "b",
+        x: 0,
+        y: 0,
+        w: 41,
+        d: 33,
+        f: 0.45,
+        zf: 5.7,
+        cls: "dz rf",
+        b: "#8a909c",
+        main: 1,
+        lv: 2,
+      },
       // phòng kỹ thuật nhỏ trên mái
-      { k: "b", x: 8, y: -6, w: 10, d: 8, f: 0.7, zf: 6.15, cls: "dz rf", tp: 1, lv: 3 },
+      {
+        k: "b",
+        x: 8,
+        y: -6,
+        w: 10,
+        d: 8,
+        f: 0.7,
+        zf: 6.15,
+        cls: "dz rf",
+        tp: 1,
+        lv: 3,
+      },
       // nhà thấp màu trắng hai bên + dãy phía sau
-      { k: "b", x: -48, y: 2, w: 28, d: 30, f: 3, cls: "dz cp lit", b: "#f0eee8", lit: "day:#7b93b0" },
-      { k: "b", x: 48, y: 6, w: 28, d: 24, f: 4, cls: "dz cp lit", b: "#f0eee8", lit: "day:#7b93b0" },
+      {
+        k: "b",
+        x: -48,
+        y: 2,
+        w: 28,
+        d: 30,
+        f: 3,
+        cls: "dz cp lit",
+        b: "#f0eee8",
+        lit: "day:#7b93b0",
+      },
+      {
+        k: "b",
+        x: 48,
+        y: 6,
+        w: 28,
+        d: 24,
+        f: 4,
+        cls: "dz cp lit",
+        b: "#f0eee8",
+        lit: "day:#7b93b0",
+      },
       { k: "b", x: 0, y: -40, w: 60, d: 14, f: 2, cls: "dz wh" },
       { k: "tr", x: -92, y: 46, n: 8, dx: 26, dy: 0 },
       { k: "tr", x: 40, y: -50, n: 3, dx: 22, dy: 0 },
@@ -975,8 +1040,30 @@
         let top = ph + h;
         if (h > fl(10)) {
           // mũ tháp 2 bậc cho tháp cao: lv 2 và 3 (mỗi bậc nằm trên một khối đã được nâng)
-          box(f, cx, cy, W * 0.46, D2 * 0.46, fl(1.5), top, "dz rf", null, null).lv = 2;
-          box(f, cx, cy, W * 0.2, D2 * 0.2, fl(2.5), top + fl(1.5), "dz rf", null, null).lv = 3;
+          box(
+            f,
+            cx,
+            cy,
+            W * 0.46,
+            D2 * 0.46,
+            fl(1.5),
+            top,
+            "dz rf",
+            null,
+            null,
+          ).lv = 2;
+          box(
+            f,
+            cx,
+            cy,
+            W * 0.2,
+            D2 * 0.2,
+            fl(2.5),
+            top + fl(1.5),
+            "dz rf",
+            null,
+            null,
+          ).lv = 3;
           top += fl(4);
         }
         return top;
@@ -1000,7 +1087,19 @@
         const awc = pick(["tl", "sl"]),
           awb = pick(["#c8602f", "#2f7f8f", "#d9a441"]);
         if (w > 7 && aw >= 0.5) {
-          box(f, cx, cy + d / 2 + aw / 2, w * 0.7, aw, 0.5, fl(1), "dz " + awc, awb, null, 0.4).att = 1;
+          box(
+            f,
+            cx,
+            cy + d / 2 + aw / 2,
+            w * 0.7,
+            aw,
+            0.5,
+            fl(1),
+            "dz " + awc,
+            awb,
+            null,
+            0.4,
+          ).att = 1;
         }
         return h;
       },
@@ -1011,7 +1110,7 @@
         box(f, cx, cy, w, d, h, 0, "dz lit " + curRoof, pick(CR), DAY);
         return h;
       },
-            nc(f, cx, cy, s, p) {
+      nc(f, cx, cy, s, p) {
         const w = p,
           d = p,
           n = rng() < 0.5 ? 5 : 4,
@@ -1020,19 +1119,65 @@
         // tầng trệt be đậm (cửa vòm tối)
         box(f, cx, cy, w, d, ph, 0, "dz lit nb", "#e2cfa3", "day:#4a3f36");
         // các tầng trên: kem, cửa kính tối
-        box(f, cx, cy, w, d, h - ph, ph, "dz lit nc", "#f1e8d2", "day:#3f4d6b").lv = 1;
+        box(
+          f,
+          cx,
+          cy,
+          w,
+          d,
+          h - ph,
+          ph,
+          "dz lit nc",
+          "#f1e8d2",
+          "day:#3f4d6b",
+        ).lv = 1;
         // dải ban công đen nhô nhẹ (ở tầng 3)
         const bz = ph + fl(1.5);
         box(f, cx, cy, w + 0.3, d + 0.3, 0.4, bz, "dz ds", null, null).lv = 2;
         f[f.length - 1].att = 1;
         // gờ mái kem
-        box(f, cx, cy, w + 0.3, d + 0.3, 0.5, h, "dz nc", "#f1e8d2", null).lv = 2;
+        box(f, cx, cy, w + 0.3, d + 0.3, 0.5, h, "dz nc", "#f1e8d2", null).lv =
+          2;
         f[f.length - 1].att = 1;
         // mái mansard xanh than, 2 bậc
-        box(f, cx, cy, w * 0.94, d * 0.94, 1.0, h + 0.5, "dz mf", "#39425e", null).lv = 3;
-        box(f, cx, cy, w * 0.66, d * 0.66, 0.9, h + 1.5, "dz mf", "#39425e", null).lv = 4;
+        box(
+          f,
+          cx,
+          cy,
+          w * 0.94,
+          d * 0.94,
+          1.0,
+          h + 0.5,
+          "dz mf",
+          "#39425e",
+          null,
+        ).lv = 3;
+        box(
+          f,
+          cx,
+          cy,
+          w * 0.66,
+          d * 0.66,
+          0.9,
+          h + 1.5,
+          "dz mf",
+          "#39425e",
+          null,
+        ).lv = 4;
         // cửa mái (dormer) ở mặt trước
-        box(f, cx, cy + d * 0.41, w * 0.22, d * 0.1, 0.9, h + 1.5, "dz nc", "#f1e8d2", null, 1).lv = 4;
+        box(
+          f,
+          cx,
+          cy + d * 0.41,
+          w * 0.22,
+          d * 0.1,
+          0.9,
+          h + 1.5,
+          "dz nc",
+          "#f1e8d2",
+          null,
+          1,
+        ).lv = 4;
         return h + 2.4;
       },
       villa(f, cx, cy, s, p) {
@@ -1350,7 +1495,7 @@
       keep(majors);
       keep(minors);
     }
-        /* Sân bay Tân Sơn Nhất 3D (nằm gọn trong AIR_RECT 91 x 59):
+    /* Sân bay Tân Sơn Nhất 3D (nằm gọn trong AIR_RECT 91 x 59):
        nhà ga mái xám + 2 cánh, đài chỉ huy 3 tầng kính, bãi đỗ, bãi cỏ + cây, 3 máy bay ở sân đỗ.
        Toạ độ viết theo hệ cục bộ (0,0 = góc trên trái của bệ). */
     function airport() {
@@ -1432,7 +1577,18 @@
         [-1, 1].forEach((s) => {
           // dải [x trong, x ngoài] -> hộp có x nhỏ nhất ở bên trái
           const bw = (a, c, y0, y1, h, z, cls, lv) =>
-            b(s < 0 ? cx - c : cx + a, cy + y0, c - a, y1 - y0, h, z, cls, null, lv, 1);
+            b(
+              s < 0 ? cx - c : cx + a,
+              cy + y0,
+              c - a,
+              y1 - y0,
+              h,
+              z,
+              cls,
+              null,
+              lv,
+              1,
+            );
           L.push(
             bw(0.9, 2.5, -1.2, 1.8, 0.3, 0.45, "dz cp", 0), // cánh: gốc
             bw(2.5, 4.1, -2.2, 0.6, 0.3, 0.45, "dz cp", 0), // cánh: giữa (cụp ra sau)
@@ -1871,21 +2027,47 @@
 
     /* ----- VẼ SẴN: mặt phẳng, bóng đổ, nhà thấp (chi tiết mái), cây ----- */
     const ROOF = [
-      ["tl", "#c8602f"], ["sl", "#2f7f8f"], ["gr", "#5b9f6c"], ["fg", "#cfd0cc"],
-      ["wh", "#c3c8d2"], ["gl2", "#aee9e4"], ["gl3", "#bcd0ee"], ["rf", "#c9ced9"],
-      ["ct", null], ["st", "#cdbf9f"], ["cp", "#e4e2dc"],
+      ["tl", "#c8602f"],
+      ["sl", "#2f7f8f"],
+      ["gr", "#5b9f6c"],
+      ["fg", "#cfd0cc"],
+      ["wh", "#c3c8d2"],
+      ["gl2", "#aee9e4"],
+      ["gl3", "#bcd0ee"],
+      ["rf", "#c9ced9"],
+      ["ct", null],
+      ["st", "#cdbf9f"],
+      ["cp", "#e4e2dc"],
     ];
     const roofCol = (m) => {
       const t = m.cls.split(" ");
-      for (const [k, col] of ROOF) if (t.includes(k)) return col || m.b || "#b4533c";
+      for (const [k, col] of ROOF)
+        if (t.includes(k)) return col || m.b || "#b4533c";
       return "#dcdad3";
     };
-        /* vẽ cây nhiều loại lên canvas mặt đất. Loại cây băm từ vị trí => cố định mỗi lần mở app */
+    /* vẽ cây nhiều loại lên canvas mặt đất. Loại cây băm từ vị trí => cố định mỗi lần mở app */
     function paintTrees(g, T) {
       const TAU = Math.PI * 2;
       const kindOf = (h) =>
-        h < 0.4 ? "round" : h < 0.55 ? "pine" : h < 0.68 ? "palm" : h < 0.8 ? "cherry" : h < 0.9 ? "bush" : "willow";
-      const SIZE = { round: 1, pine: 0.9, palm: 1.1, cherry: 1, bush: 0.6, willow: 1.15 };
+        h < 0.4
+          ? "round"
+          : h < 0.55
+            ? "pine"
+            : h < 0.68
+              ? "palm"
+              : h < 0.8
+                ? "cherry"
+                : h < 0.9
+                  ? "bush"
+                  : "willow";
+      const SIZE = {
+        round: 1,
+        pine: 0.9,
+        palm: 1.1,
+        cherry: 1,
+        bush: 0.6,
+        willow: 1.15,
+      };
       const dot = (x, y, r, col) => {
         g.fillStyle = col;
         g.beginPath();
@@ -1910,7 +2092,11 @@
 
       for (const { x, y, r, k, v } of list) {
         if (k === "round") {
-          const c = [["#2f8f3b", "#52b556"], ["#36963f", "#58bb5c"], ["#40a04a", "#68c568"]][Math.floor(v * 3)];
+          const c = [
+            ["#2f8f3b", "#52b556"],
+            ["#36963f", "#58bb5c"],
+            ["#40a04a", "#68c568"],
+          ][Math.floor(v * 3)];
           dot(x, y, r, c[0]);
           dot(x - r * 0.2, y - r * 0.25, r * 0.7, c[1]);
           dot(x - r * 0.4, y - r * 0.45, r * 0.28, "rgba(230,255,200,.5)");
@@ -2207,8 +2393,30 @@
           [xb, yb] = pt(u, tb);
         out.push(
           u.h
-            ? { k: "b", x: xa, y: ya + off - hw, w: xb - xa, d: 2 * hw, h, z, cls, lv, gid: "BR" }
-            : { k: "b", x: xa + off - hw, y: ya, w: 2 * hw, d: yb - ya, h, z, cls, lv, gid: "BR" },
+            ? {
+                k: "b",
+                x: xa,
+                y: ya + off - hw,
+                w: xb - xa,
+                d: 2 * hw,
+                h,
+                z,
+                cls,
+                lv,
+                gid: "BR",
+              }
+            : {
+                k: "b",
+                x: xa + off - hw,
+                y: ya,
+                w: 2 * hw,
+                d: yb - ya,
+                h,
+                z,
+                cls,
+                lv,
+                gid: "BR",
+              },
         );
       };
 
@@ -2239,7 +2447,17 @@
 
         if (L > 12)
           // 1 trụ giữa, chỉ cầu dài mới cần
-          add(u, b.t0 + L / 2 - 0.6, b.t0 + L / 2 + 0.6, 0, hw - 0.5, DECK_Z, 0, "pr", 0);
+          add(
+            u,
+            b.t0 + L / 2 - 0.6,
+            b.t0 + L / 2 + 0.6,
+            0,
+            hw - 0.5,
+            DECK_Z,
+            0,
+            "pr",
+            0,
+          );
 
         [-1, 1].forEach((s) =>
           // lan can hai bên: nằm trên mặt cầu => tầng 2
@@ -2280,7 +2498,10 @@
         top = (o) => o.z + o.h,
         issues = [];
       const over = (a, b) =>
-        a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.d && a.y + a.d > b.y;
+        a.x < b.x + b.w &&
+        a.x + a.w > b.x &&
+        a.y < b.y + b.d &&
+        a.y + a.d > b.y;
 
       all.forEach((o) => {
         if (!(o.z > 0) || o.att || / br /.test(" " + o.cls + " ")) return;
@@ -2300,8 +2521,16 @@
       all
         .filter((o) => !(o.z > 0))
         .forEach((o) => {
-          for (let i = Math.floor(o.x / 16); i <= Math.floor((o.x + o.w) / 16); i++)
-            for (let j = Math.floor(o.y / 16); j <= Math.floor((o.y + o.d) / 16); j++) {
+          for (
+            let i = Math.floor(o.x / 16);
+            i <= Math.floor((o.x + o.w) / 16);
+            i++
+          )
+            for (
+              let j = Math.floor(o.y / 16);
+              j <= Math.floor((o.y + o.d) / 16);
+              j++
+            ) {
               const k = i * 4096 + j,
                 a = grid.get(k) || grid.set(k, []).get(k);
               for (const b of a)

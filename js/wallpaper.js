@@ -12,19 +12,44 @@ document.addEventListener("DOMContentLoaded", () => {
   /* dark: true/false = tự khai báo (chắc chắn nhất, nhất là khi mở file trực tiếp).
      Bỏ dark đi thì ảnh sẽ được đo độ sáng tự động (chỉ chạy khi có server). */
   const WALLPAPERS = [
-    { name: "Wall 1",   img: "assets/wallpapers/wall_1.jpg.webp", dark: true },
-    { name: "Wall 2",   img: "assets/wallpapers/wall_2.jpg.webp", dark: true },
-    { name: "Wall 3",   img: "assets/wallpapers/wall_3.webp", pos: "center 40%", dark: true },
-    { name: "Wall 4",   img: "assets/wallpapers/wall_4.webp" },
-    { name: "Lavender", bg: "linear-gradient(135deg,#c9c3ff,#a8d0ff 45%,#f3c6ff)", dark: false },
-    { name: "Sunset",   bg: "linear-gradient(135deg,#ffd1a8,#ff9fb8 50%,#9d8cff)", dark: false },
-    { name: "Ocean",    bg: "linear-gradient(135deg,#9be3ff,#5aa2ff 50%,#6c5cff)", dark: false },
-    { name: "Mint",     bg: "linear-gradient(135deg,#c9ffe0,#8fe3d6 50%,#8fb8ff)", dark: false },
-    { name: "Night",    bg: "linear-gradient(135deg,#1b1740,#3a2a78 50%,#0f3a6d)", dark: true }
+    { name: "Wall 1", img: "assets/wallpapers/wall_1.jpg.webp", dark: true },
+    { name: "Wall 2", img: "assets/wallpapers/wall_2.jpg.webp", dark: true },
+    {
+      name: "Wall 3",
+      img: "assets/wallpapers/wall_3.webp",
+      pos: "center 40%",
+      dark: true,
+    },
+    { name: "Wall 4", img: "assets/wallpapers/wall_4.webp" },
+    {
+      name: "Lavender",
+      bg: "linear-gradient(135deg,#c9c3ff,#a8d0ff 45%,#f3c6ff)",
+      dark: false,
+    },
+    {
+      name: "Sunset",
+      bg: "linear-gradient(135deg,#ffd1a8,#ff9fb8 50%,#9d8cff)",
+      dark: false,
+    },
+    {
+      name: "Ocean",
+      bg: "linear-gradient(135deg,#9be3ff,#5aa2ff 50%,#6c5cff)",
+      dark: false,
+    },
+    {
+      name: "Mint",
+      bg: "linear-gradient(135deg,#c9ffe0,#8fe3d6 50%,#8fb8ff)",
+      dark: false,
+    },
+    {
+      name: "Night",
+      bg: "linear-gradient(135deg,#1b1740,#3a2a78 50%,#0f3a6d)",
+      dark: true,
+    },
   ];
 
   const KEY = "portfolio-wallpaper";
-    const DEFAULT_WALLPAPER = 2;   // 0 = Wall 1, 1 = Wall 2, 2 = Wall 3, ...
+  const DEFAULT_WALLPAPER = 2; // 0 = Wall 1, 1 = Wall 2, 2 = Wall 3, ...
   const TRIGGERS = '#menubar .logo, .dock-icon[data-label="Settings"]';
   const desktop = document.querySelector("#desktop");
   if (!desktop) return;
@@ -66,7 +91,10 @@ document.addEventListener("DOMContentLoaded", () => {
   let cur = 0;
   let active = -1;
 
-  const css = (w) => (w.img ? `url("${w.img}") ${w.pos || "center"} / ${w.size || "cover"} no-repeat` : w.bg);
+  const css = (w) =>
+    w.img
+      ? `url("${w.img}") ${w.pos || "center"} / ${w.size || "cover"} no-repeat`
+      : w.bg;
   const setDark = (on) => document.body.classList.toggle("wp-dark", on);
   const setBarDark = (on) => document.body.classList.toggle("bar-dark", on);
 
@@ -85,10 +113,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
         const p = x.getImageData(0, 0, 16, 16).data;
         let sum = 0;
-        for (let i = 0; i < p.length; i += 4) sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
+        for (let i = 0; i < p.length; i += 4)
+          sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
         done(sum / (p.length / 4) < 140);
       } catch {
-        done(false);                                  // file:// chặn đọc pixel -> khai báo dark tay
+        done(false); // file:// chặn đọc pixel -> khai báo dark tay
       }
     };
     im.onerror = () => done(false);
@@ -108,14 +137,25 @@ document.addEventListener("DOMContentLoaded", () => {
         c.width = 32;
         c.height = 4;
         const x = c.getContext("2d", { willReadFrequently: true });
-        x.drawImage(im, 0, 0, im.naturalWidth, im.naturalHeight * 0.06, 0, 0, 32, 4);
+        x.drawImage(
+          im,
+          0,
+          0,
+          im.naturalWidth,
+          im.naturalHeight * 0.06,
+          0,
+          0,
+          32,
+          4,
+        );
 
         const p = x.getImageData(0, 0, 32, 4).data;
         let sum = 0;
-        for (let i = 0; i < p.length; i += 4) sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
+        for (let i = 0; i < p.length; i += 4)
+          sum += 0.2126 * p[i] + 0.7152 * p[i + 1] + 0.0722 * p[i + 2];
         done(sum / (p.length / 4) < 140);
       } catch {
-        done(w.dark === true);                        // file:// chặn đọc pixel -> dùng cờ dark đã khai báo
+        done(w.dark === true); // file:// chặn đọc pixel -> dùng cờ dark đã khai báo
       }
     };
     im.onerror = () => done(w.dark === true);
@@ -137,7 +177,8 @@ document.addEventListener("DOMContentLoaded", () => {
       cur = 1 - cur;
     };
 
-    if (w.img) {                                      // đợi ảnh tải xong rồi mới chuyển
+    if (w.img) {
+      // đợi ảnh tải xong rồi mới chuyển
       const im = new Image();
       im.onload = show;
       im.onerror = show;
@@ -146,8 +187,12 @@ document.addEventListener("DOMContentLoaded", () => {
       show();
     }
 
-    try { localStorage.setItem(KEY, String(i)); } catch {}
-    document.querySelectorAll(".wp-thumb").forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
+    try {
+      localStorage.setItem(KEY, String(i));
+    } catch {}
+    document
+      .querySelectorAll(".wp-thumb")
+      .forEach((b, n) => b.setAttribute("aria-pressed", String(n === i)));
   }
 
   /* ---------- Bảng chọn ---------- */
@@ -166,7 +211,8 @@ document.addEventListener("DOMContentLoaded", () => {
     picker.className = "wp-picker";
     picker.setAttribute("role", "dialog");
     picker.setAttribute("aria-label", "Wallpaper");
-    picker.innerHTML = '<h2 class="wp-title">Wallpaper</h2><div class="wp-grid"></div>';
+    picker.innerHTML =
+      '<h2 class="wp-title">Wallpaper</h2><div class="wp-grid"></div>';
 
     const grid = picker.querySelector(".wp-grid");
 
@@ -194,14 +240,20 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   desktop.addEventListener("contextmenu", (e) => {
-    if (e.target.closest(".desk-icon, .sticky-note, .group-overlay, .widgets, .spotlight")) return;
+    if (
+      e.target.closest(
+        ".desk-icon, .sticky-note, .group-overlay, .widgets, .spotlight",
+      )
+    )
+      return;
     e.preventDefault();
     closeMenu();
 
     menu = document.createElement("div");
     menu.className = "wp-menu";
     menu.setAttribute("role", "menu");
-    menu.innerHTML = '<button type="button" role="menuitem">Change Wallpaper…</button>';
+    menu.innerHTML =
+      '<button type="button" role="menuitem">Change Wallpaper…</button>';
     menu.querySelector("button").addEventListener("click", openPicker);
     document.body.append(menu);
 
@@ -212,7 +264,10 @@ document.addEventListener("DOMContentLoaded", () => {
   /* ---------- Logo menubar / icon Settings (nếu có) ---------- */
   document.querySelectorAll(TRIGGERS).forEach((el) => {
     el.style.cursor = "pointer";
-    el.addEventListener("click", (e) => { e.stopPropagation(); openPicker(); });
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openPicker();
+    });
   });
 
   /* ---------- Đóng khi bấm ra ngoài / Esc ---------- */

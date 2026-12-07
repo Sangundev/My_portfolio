@@ -11,7 +11,15 @@
 (() => {
   "use strict";
 
-  const S = { title: "Spotify", artist: "", cover: "", playing: false, current: 0, duration: 0, index: 0 };
+  const S = {
+    title: "Spotify",
+    artist: "",
+    cover: "",
+    playing: false,
+    current: 0,
+    duration: 0,
+    index: 0,
+  };
   let state = "hidden"; // hidden | mini | full
   let listOpen = false;
 
@@ -19,16 +27,21 @@
     prev: '<svg viewBox="0 0 24 24"><path d="M11 6.5v11L3.5 12 11 6.5zM20.5 6.5v11L13 12l7.5-5.5z"/></svg>',
     next: '<svg viewBox="0 0 24 24"><path d="M13 6.5v11l7.5-5.5L13 6.5zM3.5 6.5v11L11 12 3.5 6.5z"/></svg>',
     play: '<svg class="ic-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5L7 4.5z"/></svg>',
-    pause: '<svg class="ic-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>',
+    pause:
+      '<svg class="ic-pause" viewBox="0 0 24 24"><rect x="6" y="4.5" width="4.2" height="15" rx="1.2"/><rect x="13.8" y="4.5" width="4.2" height="15" rx="1.2"/></svg>',
     list: '<svg viewBox="0 0 24 24"><rect x="3" y="5.8" width="2.6" height="2.4" rx=".7"/><rect x="8" y="5.8" width="13" height="2.4" rx="1.2"/><rect x="3" y="10.8" width="2.6" height="2.4" rx=".7"/><rect x="8" y="10.8" width="13" height="2.4" rx="1.2"/><rect x="3" y="15.8" width="2.6" height="2.4" rx=".7"/><rect x="8" y="15.8" width="13" height="2.4" rx="1.2"/></svg>',
-    close: '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6m0-6L3 9"/></svg>',
+    close:
+      '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l6 6m0-6L3 9"/></svg>',
     more: '<svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>',
-    spotify: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><g fill="none" stroke="#161616" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 9.3c3.6-1 7.6-.6 10.6 1.2"/><path d="M7.2 12.6c3-.8 6.3-.4 8.8 1.1"/><path d="M8 15.6c2.4-.6 4.7-.3 6.6.9"/></g></svg>',
+    spotify:
+      '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><g fill="none" stroke="#161616" stroke-width="1.8" stroke-linecap="round"><path d="M6.5 9.3c3.6-1 7.6-.6 10.6 1.2"/><path d="M7.2 12.6c3-.8 6.3-.4 8.8 1.1"/><path d="M8 15.6c2.4-.6 4.7-.3 6.6.9"/></g></svg>',
     plus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>',
-    share: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="M8.2 10.9l7.1-3.8M8.2 13.1l7.1 3.8"/></svg>'
+    share:
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17.5" cy="6" r="2.4"/><circle cx="17.5" cy="18" r="2.4"/><path d="M8.2 10.9l7.1-3.8M8.2 13.1l7.1 3.8"/></svg>',
   };
   const WAVE = "<span class='isl-wave'><i></i><i></i><i></i><i></i></span>";
-  const ART = '<span class="isl-art"><img alt="" draggable="false" hidden></span>';
+  const ART =
+    '<span class="isl-art"><img alt="" draggable="false" hidden></span>';
 
   /* ---------- Island ---------- */
   const root = document.createElement("div");
@@ -71,7 +84,9 @@
   document.body.append(tab);
 
   const $ = (s) => root.querySelector(s);
-  const imgs = root.querySelectorAll(".isl-mini .isl-art img, .isl-top .isl-art img");
+  const imgs = root.querySelectorAll(
+    ".isl-mini .isl-art img, .isl-top .isl-art img",
+  );
   const tabImg = tab.querySelector(".isl-art img");
   const tabTitle = tab.querySelector(".it-t");
   const elTitle = $(".isl-title");
@@ -89,8 +104,13 @@
   };
 
   const setImg = (im, src) => {
-    if (src) { if (im.getAttribute("src") !== src) im.src = src; im.hidden = false; }
-    else { im.removeAttribute("src"); im.hidden = true; }
+    if (src) {
+      if (im.getAttribute("src") !== src) im.src = src;
+      im.hidden = false;
+    } else {
+      im.removeAttribute("src");
+      im.hidden = true;
+    }
   };
 
   function render() {
@@ -130,9 +150,15 @@
   }
 
   function markCurrent(scroll) {
-    [...elTracks.children].forEach((li, i) => li.classList.toggle("on", i === S.index));
+    [...elTracks.children].forEach((li, i) =>
+      li.classList.toggle("on", i === S.index),
+    );
     const cur = elTracks.children[S.index];
-    if (scroll && cur) elTracks.scrollTo({ top: Math.max(0, cur.offsetTop - 6), behavior: "smooth" });
+    if (scroll && cur)
+      elTracks.scrollTo({
+        top: Math.max(0, cur.offsetTop - 6),
+        behavior: "smooth",
+      });
   }
 
   function setList(on) {
@@ -153,10 +179,13 @@
     send("select", { index: +li.dataset.i });
   });
 
-  document.addEventListener("island:list", () => { if (listOpen) renderList(); });
+  document.addEventListener("island:list", () => {
+    if (listOpen) renderList();
+  });
 
   /* ---------- Chấm "đang chạy" ở dock ---------- */
-  const dockIcon = () => document.querySelector('#dock .dock-icon[data-open="spotify"]');
+  const dockIcon = () =>
+    document.querySelector('#dock .dock-icon[data-open="spotify"]');
   const syncDot = () => {
     const ic = dockIcon();
     if (ic) ic.classList.toggle("running", state !== "hidden");
@@ -166,8 +195,13 @@
   if (dockEl) {
     new MutationObserver(() => {
       const ic = dockIcon();
-      if (ic && state !== "hidden" && !ic.classList.contains("running")) ic.classList.add("running");
-    }).observe(dockEl, { subtree: true, attributes: true, attributeFilter: ["class"] });
+      if (ic && state !== "hidden" && !ic.classList.contains("running"))
+        ic.classList.add("running");
+    }).observe(dockEl, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ["class"],
+    });
   }
 
   /* ---------- Mission Control: island biến thành tab có ✕ ---------- */
@@ -177,12 +211,18 @@
     tab.classList.toggle("on", on);
     if (on && state === "full") setState("mini");
   }
-  new MutationObserver(syncMc).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  new MutationObserver(syncMc).observe(document.body, {
+    attributes: true,
+    attributeFilter: ["class"],
+  });
 
   tab.addEventListener("click", (e) => {
     e.stopPropagation();
-    if (e.target.closest(".it-x")) { hide(); return; }
-    window.WM?.overview();      // thoát Mission Control
+    if (e.target.closest(".it-x")) {
+      hide();
+      return;
+    }
+    window.WM?.overview(); // thoát Mission Control
     setState("full");
   });
 
@@ -192,7 +232,10 @@
     state = next;
     root.dataset.state = next;
     root.setAttribute("aria-expanded", String(next === "full"));
-    if (next !== "full") { setList(false); setMore(false); }
+    if (next !== "full") {
+      setList(false);
+      setMore(false);
+    }
     syncDot();
     syncMc();
   }
@@ -228,7 +271,9 @@
 
   /* ---------- Điều khiển ---------- */
   const send = (action, extra) =>
-    document.dispatchEvent(new CustomEvent("island:control", { detail: { action, ...extra } }));
+    document.dispatchEvent(
+      new CustomEvent("island:control", { detail: { action, ...extra } }),
+    );
 
   root.querySelectorAll(".isl-ctrl button").forEach((b) =>
     b.addEventListener("click", (e) => {
@@ -236,14 +281,15 @@
       if (b.dataset.act === "list") setList(!listOpen);
       else if (b.dataset.act === "more") setMore(true);
       else send(b.dataset.act);
-    })
+    }),
   );
 
   elBar.addEventListener("click", (e) => {
     e.stopPropagation();
     if (!S.duration) return;
     const r = elBar.getBoundingClientRect();
-    const t = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * S.duration;
+    const t =
+      Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * S.duration;
     S.current = t;
     renderTime();
     send("seek", { time: t });
@@ -256,25 +302,32 @@
 
   /* Chặn click vào icon Spotify (dock, Spotlight, phím Enter) ở pha capture,
      nên window-manager.js không còn mở cửa sổ cũ trên desktop */
-  document.addEventListener("click", (e) => {
-    if (!e.target.closest || !e.target.closest('[data-open="spotify"]')) return;
-    if (matchMedia("(max-width: 1024px)").matches) return;   // mobile / tablet vẫn dùng cửa sổ cũ
-    e.preventDefault();
-    e.stopPropagation();
-    if (inMc()) window.WM?.overview();
-    toggle();
-  }, true);
+  document.addEventListener(
+    "click",
+    (e) => {
+      if (!e.target.closest || !e.target.closest('[data-open="spotify"]'))
+        return;
+      if (matchMedia("(max-width: 1024px)").matches) return; // mobile / tablet vẫn dùng cửa sổ cũ
+      e.preventDefault();
+      e.stopPropagation();
+      if (inMc()) window.WM?.overview();
+      toggle();
+    },
+    true,
+  );
 
   /* ---------- Bấm ra ngoài / Esc -> thu nhỏ ---------- */
   document.addEventListener("pointerdown", (e) => {
-    if (e.target.closest('.dock-icon[data-open="spotify"]')) return;   // để bấm dock tắt hẳn island
+    if (e.target.closest('.dock-icon[data-open="spotify"]')) return; // để bấm dock tắt hẳn island
     if (state === "full" && !root.contains(e.target)) setState("mini");
   });
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && state === "full") setState("mini");
   });
 
-  root.querySelectorAll('[data-act="prev"],[data-act="next"]').forEach((b) => { b.disabled = !!(window.SpotifyData && window.SpotifyData.SINGLE); });
+  root.querySelectorAll('[data-act="prev"],[data-act="next"]').forEach((b) => {
+    b.disabled = !!(window.SpotifyData && window.SpotifyData.SINGLE);
+  });
   /* ---------- Menu ⋯ (Play / Save / Copy link) ---------- */
   const more = $(".isl-more");
   function setMore(on) {
@@ -284,8 +337,11 @@
   function currentUrl() {
     const D = window.SpotifyData;
     const it = D && D.ITEMS && D.ITEMS[S.index];
-    if (it && it.uri && it.uri.startsWith("spotify:track:")) return "https://open.spotify.com/track/" + it.uri.split(":")[2];
-    return D && D.PLAYLIST ? "https://open.spotify.com/playlist/" + D.PLAYLIST.id : "https://open.spotify.com";
+    if (it && it.uri && it.uri.startsWith("spotify:track:"))
+      return "https://open.spotify.com/track/" + it.uri.split(":")[2];
+    return D && D.PLAYLIST
+      ? "https://open.spotify.com/playlist/" + D.PLAYLIST.id
+      : "https://open.spotify.com";
   }
   more.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -293,31 +349,49 @@
     if (!b) return;
     const act = b.dataset.more;
     if (act === "close") setMore(false);
-    else if (act === "play" || act === "save") { window.open(currentUrl(), "_blank", "noopener"); setMore(false); }
-    else if (act === "copy") {
+    else if (act === "play" || act === "save") {
+      window.open(currentUrl(), "_blank", "noopener");
+      setMore(false);
+    } else if (act === "copy") {
       const url = currentUrl();
       const ok = () => {
-        const sp = b.querySelector("span"), old = sp.textContent;
+        const sp = b.querySelector("span"),
+          old = sp.textContent;
         sp.textContent = "Copied!";
-        setTimeout(() => { sp.textContent = old; setMore(false); }, 800);
+        setTimeout(() => {
+          sp.textContent = old;
+          setMore(false);
+        }, 800);
       };
       const fallback = () => {
         const ta = document.createElement("textarea");
-        ta.value = url; ta.style.position = "fixed"; ta.style.opacity = "0";
-        document.body.append(ta); ta.select();
-        try { document.execCommand("copy"); ok(); } catch {}
+        ta.value = url;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.append(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          ok();
+        } catch {}
         ta.remove();
       };
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(ok, fallback);
+      if (navigator.clipboard && navigator.clipboard.writeText)
+        navigator.clipboard.writeText(url).then(ok, fallback);
       else fallback();
     }
   });
 
   window.Island = {
     toggle,
-    open: () => { if (state === "hidden") toggle(); },   // đã mở rồi thì không làm gì
-    close: () => { if (state !== "hidden") hide(); },    // tắt hẳn + tạm dừng nhạc
-    set: (d) => document.dispatchEvent(new CustomEvent("island:media", { detail: d }))
+    open: () => {
+      if (state === "hidden") toggle();
+    }, // đã mở rồi thì không làm gì
+    close: () => {
+      if (state !== "hidden") hide();
+    }, // tắt hẳn + tạm dừng nhạc
+    set: (d) =>
+      document.dispatchEvent(new CustomEvent("island:media", { detail: d })),
   };
   render();
 })();

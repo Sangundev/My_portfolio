@@ -1,76 +1,93 @@
-
 (() => {
   /* ---------- DỮ LIỆU MẪU (sửa ở đây) ---------- */
-  const KEY = 'ngocsang-notes-v2';
+  const KEY = "ngocsang-notes-v2";
   const DAY = 864e5;
   const HOUR = 36e5;
   const T0 = Date.now();
   const ago = (d, h = 0) => T0 - d * DAY - h * HOUR;
-  const at = (m, d, h, min = 0) => new Date(2026, m - 1, d, h, min).getTime();   // ngày cố định: tháng, ngày, giờ, phút
+  const at = (m, d, h, min = 0) => new Date(2026, m - 1, d, h, min).getTime(); // ngày cố định: tháng, ngày, giờ, phút
 
   // [id, tên thư mục]
   // quick: true = hiện trong Quick Notes | pinned: true = ghim lên đầu danh sách
   const SEED = {
-    folders: [['about', 'About Me'], ['perspective', 'Design Perspective'], ['journey', 'My Design Journey']],
+    folders: [
+      ["about", "About Me"],
+      ["perspective", "Design Perspective"],
+      ["journey", "My Design Journey"],
+    ],
     notes: [
       /* ===== 01. ABOUT ME ===== */
       {
-        id: 'n1', folder: 'about', date: at(11, 14, 9, 30),
+        id: "n1",
+        folder: "about",
+        date: at(11, 14, 9, 30),
         html: `<div>What kind of designer am I?</div>
           <div>I am a product designer and UX/UI designer with a software engineering background. I enjoy combining logical thinking with aesthetics to build digital products with simple, intuitive and easy-to-use experiences.</div>
           <div><br></div>
           <div>I care not only about how an interface looks, but also about how users interact with it, take in information and reach their goals through the product.</div>
-          <div><br></div><div>#about-me #product-design</div>`
+          <div><br></div><div>#about-me #product-design</div>`,
       },
       {
-        id: 'n2', folder: 'about', date: at(11, 13, 10, 15),
+        id: "n2",
+        folder: "about",
+        date: at(11, 13, 10, 15),
         html: `<div>What problems can I solve?</div>
           <div>I can take in and analyse requirements, and turn unclear ideas into concrete structures and design solutions.</div>
           <div><br></div>
           <div>The problems I usually focus on:</div>
           <ul><li>Unclear content structure that makes it hard for users to find information.</li><li>Complex, inconsistent interfaces that are hard to use.</li><li>Experiences that are not optimised for different screen sizes.</li><li>Business ideas that have not been turned into concrete product experiences.</li><li>A lack of alignment between design and real-world implementation.</li></ul>
-          <div><br></div><div>#about-me #problem-solving</div>`
+          <div><br></div><div>#about-me #problem-solving</div>`,
       },
       {
-        id: 'n3', folder: 'about', date: at(11, 12, 16, 40),
+        id: "n3",
+        folder: "about",
+        date: at(11, 12, 16, 40),
         html: `<div>What makes me different?</div>
           <div>I combine a design mindset with a solid foundation in software development.</div>
           <div><br></div>
           <div>This lets me look at problems from the user experience side while also considering how feasible a solution is to build.</div>
           <div><br></div>
           <div>My experience building many kinds of websites across different industries also makes me flexible: I can adapt to each product and look for the right solution instead of applying a fixed template.</div>
-          <div><br></div><div>#about-me #what-sets-me-apart</div>`
+          <div><br></div><div>#about-me #what-sets-me-apart</div>`,
       },
       {
-        id: 'n4', folder: 'about', date: at(11, 11, 8, 50),
+        id: "n4",
+        folder: "about",
+        date: at(11, 11, 8, 50),
         html: `<div>What kind of work environment am I looking for?</div>
           <div>I want to work in a professional, open environment that values collaboration.</div>
           <div><br></div>
           <div>I appreciate teams with a clear way of working, who are ready to exchange ideas, challenge each other and share knowledge between members.</div>
           <div><br></div>
           <div>Above all, I want to be involved more deeply in product development, from understanding the problem and building the solution to evaluating and improving the real experience.</div>
-          <div><br></div><div>#about-me #work-environment</div>`
+          <div><br></div><div>#about-me #work-environment</div>`,
       },
 
       /* ===== 02. DESIGN PERSPECTIVE ===== */
       {
-        id: 'n5', folder: 'perspective', date: at(11, 10, 14, 20),
+        id: "n5",
+        folder: "perspective",
+        date: at(11, 10, 14, 20),
         html: `<div>Limitations I often see in today's products</div>
           <div>Having designed many products across different fields, I notice a few problems that appear again and again:</div>
           <ul><li><b>Too focused on appearance:</b> Eye-catching effects and visuals are prioritised, while usability gets little real attention.</li><li><b>Weak content structure:</b> Information is spread out with no hierarchy, so users struggle to tell what matters.</li><li><b>Unclear navigation:</b> Categories and features are not organised sensibly, which makes information hard to find.</li><li><b>Lack of consistency:</b> Colours, typography, spacing and interface components are not aligned.</li><li><b>Not optimised for mobile:</b> The phone experience is sometimes just a shrunken version of the desktop interface.</li><li><b>Over-reliance on AI:</b> Artificial intelligence can help shorten the production process, but it cannot replace the role of a designer.</li></ul>
           <div>In my view, an effective product needs more than a strong first impression or a beautiful look. It must help users quickly find information and reach their goals.</div>
-          <div><br></div><div>#perspective #products</div>`
+          <div><br></div><div>#perspective #products</div>`,
       },
       {
-        id: 'n6', folder: 'perspective', date: at(11, 9, 11, 5),
+        id: "n6",
+        folder: "perspective",
+        date: at(11, 9, 11, 5),
         html: `<div>What I consider before I start designing</div>
           <div>Before opening Figma and building the interface, I usually spend time understanding the core elements of the product:</div>
           <ol><li><b>Business goals:</b> What need is the product built to meet, and what result is it aiming for?</li><li><b>Target users:</b> Who will use the product, and what are their needs and behaviours?</li><li><b>Content and features:</b> Which information and features are truly necessary?</li><li><b>Experience structure:</b> In what order will users move through and interact with the product?</li><li><b>Feasibility:</b> Does the design solution fit the available resources and what can realistically be built?</li></ol>
           <div>I believe understanding the problem correctly from the start keeps the design process on track and avoids unnecessary changes later.</div>
-          <div><br></div><div>#perspective #process</div>`
+          <div><br></div><div>#perspective #process</div>`,
       },
       {
-        id: 'n7', folder: 'perspective', date: at(11, 8, 17, 30),
+        id: "n7",
+        folder: "perspective",
+        date: at(11, 8, 17, 30),
         html: `<div>5 things I think should be avoided in design</div>
           <h3>01. Designing only to look good</h3>
           <div>A beautiful interface that is hard to use cannot deliver a good experience. Form should serve function, not become the only goal.</div>
@@ -82,18 +99,22 @@
           <div>Not every effect or design trend suits every product. Use them only when they genuinely improve interaction or help communicate information.</div>
           <h3>05. Designing without thinking about implementation</h3>
           <div>A solution that looks great in the design file but is not feasible makes life hard for the development team. Technical constraints should be considered while building the solution.</div>
-          <div><br></div><div>#perspective #avoid</div>`
+          <div><br></div><div>#perspective #avoid</div>`,
       },
       {
-        id: 'n8', folder: 'perspective', date: at(11, 7, 9, 45),
+        id: "n8",
+        folder: "perspective",
+        date: at(11, 7, 9, 45),
         html: `<div>Principles I always value</div>
           <ul><li><b>Clarity:</b> Users need to understand where they are and what they can do next.</li><li><b>Simplicity:</b> Remove unnecessary elements to focus on the core value.</li><li><b>Consistency:</b> Keep a unified design language across screens and features.</li><li><b>User-centred:</b> Every design decision should come from the user's needs and context of use.</li><li><b>Feasibility:</b> Design needs to balance experience, business goals and development capability.</li></ul>
-          <div><br></div><div>#perspective #principles</div>`
+          <div><br></div><div>#perspective #principles</div>`,
       },
 
       /* ===== 03. MY DESIGN JOURNEY ===== */
       {
-        id: 'n9', folder: 'journey', date: at(11, 6, 15, 10),
+        id: "n9",
+        folder: "journey",
+        date: at(11, 6, 15, 10),
         html: `<div>What I learned from each work environment</div>
           <h3>From website design</h3>
           <div>I learned how to approach many different business fields, analyse client requirements and turn content into a suitable interface structure.</div>
@@ -105,58 +126,78 @@
           <div>In particular, joining digital transformation events to trial the product and collect customer feedback showed me how much real-world experience matters, compared with judging a product only through design files.</div>
           <h3>From working with clients and development teams</h3>
           <div>I learned to listen, clarify vague requirements, present my design thinking and work with developers so that ideas are implemented properly.</div>
-          <div><br></div><div>#journey #experience</div>`
+          <div><br></div><div>#journey #experience</div>`,
       },
       {
-        id: 'n10', folder: 'journey', date: at(11, 5, 10, 20),
+        id: "n10",
+        folder: "journey",
+        date: at(11, 5, 10, 20),
         html: `<div>Challenges and how I grew</div>
           <div>One of my biggest challenges is handling requirements that are unclear at the start, especially when the client cannot yet picture the final product.</div>
           <div><br></div>
           <div>Instead of waiting for complete requirements, I learned to take the initiative: discuss, analyse the goals, propose rough options and refine step by step through feedback.</div>
           <div><br></div>
           <div>Through this I realised that design is not only about creating interfaces. It is also about asking questions, making assumptions and looking for the right solution.</div>
-          <div><br></div><div>#journey #growth</div>`
+          <div><br></div><div>#journey #growth</div>`,
       },
       {
-        id: 'n11', folder: 'journey', date: at(11, 4, 18, 0),
+        id: "n11",
+        folder: "journey",
+        date: at(11, 4, 18, 0),
         html: `<div>Experience working with different roles and teams</div>
           <div>At work, I have had the chance to collaborate with many roles, such as clients, project managers, the sales team and developers.</div>
           <div><br></div>
           <div>I understand that every role has its own perspective and goals. That is why communicating ideas clearly, agreeing on requirements and receiving feedback are key to a good project outcome.</div>
           <div><br></div>
           <div>I always try to put myself in the shoes of everyone on the project, so we can find common ground between user experience, business goals and technical capability.</div>
-          <div><br></div><div>#journey #teamwork</div>`
+          <div><br></div><div>#journey #teamwork</div>`,
       },
       {
-        id: 'n12', folder: 'journey', quick: true, date: at(11, 3, 9, 15),
+        id: "n12",
+        folder: "journey",
+        quick: true,
+        date: at(11, 3, 9, 15),
         html: `<div>Which direction do I want to grow in?</div>
           <div>In the coming time, I want to go deeper into Product Design, step by step expanding from interface design to problem-solving and building products.</div>
           <div><br></div>
           <div>I want to improve my skills in user research, data analysis and experience evaluation, and take a deeper part in product development.</div>
           <div><br></div>
           <div>My goal is not only to create beautiful, easy-to-use interfaces, but also to help build digital products that are truly useful and bring lasting value to users and businesses.</div>
-          <div><br></div><div>#journey #direction</div>`
-      }
-    ]
+          <div><br></div><div>#journey #direction</div>`,
+      },
+    ],
   };
 
   const TAGS_RE = /#[\p{L}\d_-]+/gu;
   const VI = {
-    get back()    { return Lang.t('Back', 'Quay lại'); },
-    get folders() { return Lang.t('Folders', 'Thư mục'); },
-    get search()  { return Lang.t('Search', 'Tìm kiếm'); }
+    get back() {
+      return Lang.t("Back", "Quay lại");
+    },
+    get folders() {
+      return Lang.t("Folders", "Thư mục");
+    },
+    get search() {
+      return Lang.t("Search", "Tìm kiếm");
+    },
   };
-  const loc = () => (Lang.get() === 'vi' ? 'vi-VN' : 'en-GB');
+  const loc = () => (Lang.get() === "vi" ? "vi-VN" : "en-GB");
 
-  const FOLDER_VI = { about: 'Về tôi', perspective: 'Góc nhìn thiết kế', journey: 'Hành trình thiết kế' };
-  const fname = (id, en) => (Lang.get() === 'vi' && FOLDER_VI[id]) || en;
+  const FOLDER_VI = {
+    about: "Về tôi",
+    perspective: "Góc nhìn thiết kế",
+    journey: "Hành trình thiết kế",
+  };
+  const fname = (id, en) => (Lang.get() === "vi" && FOLDER_VI[id]) || en;
 
   const GROUP_VI = {
-    Pinned: 'Đã ghim', Today: 'Hôm nay', Yesterday: 'Hôm qua',
-    'Previous 7 Days': '7 ngày trước', 'Previous 30 Days': '30 ngày trước',
-    'Recently Deleted': 'Đã xóa gần đây'
+    Pinned: "Đã ghim",
+    Today: "Hôm nay",
+    Yesterday: "Hôm qua",
+    "Previous 7 Days": "7 ngày trước",
+    "Previous 30 Days": "30 ngày trước",
+    "Recently Deleted": "Đã xóa gần đây",
   };
-  const gname = g => (Lang.get() === 'vi' && GROUP_VI[g]) || g;
+  const gname = (g) => (Lang.get() === "vi" && GROUP_VI[g]) || g;
 
   // Bản tiếng Việt của 12 ghi chú mẫu (tag giữ nguyên để lọc tag không bị lệch)
   const NOTES_VI = {
@@ -242,36 +283,69 @@
       <div>Mình muốn nâng cao kỹ năng nghiên cứu người dùng, phân tích dữ liệu và đánh giá trải nghiệm, đồng thời tham gia sâu hơn vào quá trình phát triển sản phẩm.</div>
       <div><br></div>
       <div>Mục tiêu của mình không chỉ là tạo ra những giao diện đẹp, dễ dùng, mà còn góp phần xây dựng những sản phẩm số thật sự hữu ích, mang lại giá trị lâu dài cho người dùng và doanh nghiệp.</div>
-      <div><br></div><div>#journey #direction</div>`
+      <div><br></div><div>#journey #direction</div>`,
   };
   // ghi chú mẫu chưa bị người dùng sửa thì hiện theo ngôn ngữ đang chọn
-  const htmlOf = n => (Lang.get() === 'vi' && !n.edited && NOTES_VI[n.id]) || n.html;
+  const htmlOf = (n) =>
+    (Lang.get() === "vi" && !n.edited && NOTES_VI[n.id]) || n.html;
 
   /* ---------- ICON (SVG) ---------- */
-  const svg = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+  const svg = (p) => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
   const I = {
-    all:     svg('<rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>'),
-    quick:   svg('<path d="M13 3.5L6 13.5h5l-1 7 7-10h-5z"/>'),
-    shared:  svg('<path d="M3.5 8A2 2 0 015.5 6h4l2 2h7a2 2 0 012 2v7.5a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><circle cx="12" cy="11.8" r="1.5"/><path d="M9.2 17c.4-1.5 1.5-2.2 2.8-2.2s2.4.7 2.8 2.2"/>'),
-    folder:  svg('<path d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/>'),
-    trash:   svg('<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.2 10.5v6M13.8 10.5v6"/>'),
-    sidebar: svg('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/>'),
-    list:    svg('<path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01" stroke-width="2.6"/>'),
-    grid:    svg('<rect x="4.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.2"/>'),
-    compose: svg('<path d="M12 5H6.5A1.5 1.5 0 005 6.5v11A1.5 1.5 0 006.5 19h11a1.5 1.5 0 001.5-1.5V12M17.5 4.5l2 2L11 15l-3 1 1-3z"/>'),
-    check:   svg('<circle cx="12" cy="12" r="7.5"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/>'),
-    table:   svg('<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/>'),
-    pin:     svg('<path d="M9 4.5h6l-1 5 3 3.2H7l3-3.2zM12 12.7V20"/>'),
-    share:   svg('<path d="M12 4v10M8.5 7.5L12 4l3.5 3.5M7 11H6a1 1 0 00-1 1v7a1 1 0 001 1h12a1 1 0 001-1v-7a1 1 0 00-1-1h-1"/>'),
-    search:  svg('<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/>'),
-    back:    svg('<path d="M14.5 6l-6 6 6 6"/>'),
-    plus:    svg('<path d="M12 5v14M5 12h14"/>'),
-    bold:    svg('<path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/>'),
-    italic:  svg('<path d="M10 5h7M7 19h7M14.5 5l-5 14"/>'),
-    under:   svg('<path d="M7 5v6a5 5 0 0010 0V5M5.5 20h13"/>'),
-    strike:  svg('<path d="M5 12h14M16.5 7.5A4 4 0 0012 6c-2.5 0-4 1.2-4 3 0 3.5 8 2 8 6 0 1.8-1.7 3-4 3a4.5 4.5 0 01-4.5-2"/>'),
-    ul:      svg('<path d="M10 7h9M10 12h9M10 17h9M5.5 7h.01M5.5 12h.01M5.5 17h.01" stroke-width="2.8"/>'),
-    ol:      svg('<path d="M11 7h8M11 12h8M11 17h8M5 6l1-.7V9M4.8 13.5c.4-.8 1.8-.8 1.8.2 0 .9-1.8 1.4-1.8 2.3h1.9"/>')
+    all: svg(
+      '<rect x="5" y="4" width="14" height="16" rx="2.5"/><path d="M8.5 9h7M8.5 12.5h7M8.5 16h4"/>',
+    ),
+    quick: svg('<path d="M13 3.5L6 13.5h5l-1 7 7-10h-5z"/>'),
+    shared: svg(
+      '<path d="M3.5 8A2 2 0 015.5 6h4l2 2h7a2 2 0 012 2v7.5a2 2 0 01-2 2h-13a2 2 0 01-2-2z"/><circle cx="12" cy="11.8" r="1.5"/><path d="M9.2 17c.4-1.5 1.5-2.2 2.8-2.2s2.4.7 2.8 2.2"/>',
+    ),
+    folder: svg(
+      '<path d="M4 7.5A1.5 1.5 0 015.5 6h4l2 2h7A1.5 1.5 0 0120 9.5v8a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 17.5z"/>',
+    ),
+    trash: svg(
+      '<path d="M5 7h14M10 7V5h4v2M7 7l.8 12h8.4L17 7M10.2 10.5v6M13.8 10.5v6"/>',
+    ),
+    sidebar: svg(
+      '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/>',
+    ),
+    list: svg(
+      '<path d="M9 7h10M9 12h10M9 17h10M5 7h.01M5 12h.01M5 17h.01" stroke-width="2.6"/>',
+    ),
+    grid: svg(
+      '<rect x="4.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.2"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.2"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.2"/>',
+    ),
+    compose: svg(
+      '<path d="M12 5H6.5A1.5 1.5 0 005 6.5v11A1.5 1.5 0 006.5 19h11a1.5 1.5 0 001.5-1.5V12M17.5 4.5l2 2L11 15l-3 1 1-3z"/>',
+    ),
+    check: svg(
+      '<circle cx="12" cy="12" r="7.5"/><path d="M8.8 12.2l2.2 2.2 4.2-4.6"/>',
+    ),
+    table: svg(
+      '<rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M4 14.5h16M10 5v14"/>',
+    ),
+    pin: svg('<path d="M9 4.5h6l-1 5 3 3.2H7l3-3.2zM12 12.7V20"/>'),
+    share: svg(
+      '<path d="M12 4v10M8.5 7.5L12 4l3.5 3.5M7 11H6a1 1 0 00-1 1v7a1 1 0 001 1h12a1 1 0 001-1v-7a1 1 0 00-1-1h-1"/>',
+    ),
+    search: svg(
+      '<circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l4.5 4.5"/>',
+    ),
+    back: svg('<path d="M14.5 6l-6 6 6 6"/>'),
+    plus: svg('<path d="M12 5v14M5 12h14"/>'),
+    bold: svg(
+      '<path d="M7 5h6a3.5 3.5 0 010 7H7zM7 12h7a3.5 3.5 0 010 7H7z"/>',
+    ),
+    italic: svg('<path d="M10 5h7M7 19h7M14.5 5l-5 14"/>'),
+    under: svg('<path d="M7 5v6a5 5 0 0010 0V5M5.5 20h13"/>'),
+    strike: svg(
+      '<path d="M5 12h14M16.5 7.5A4 4 0 0012 6c-2.5 0-4 1.2-4 3 0 3.5 8 2 8 6 0 1.8-1.7 3-4 3a4.5 4.5 0 01-4.5-2"/>',
+    ),
+    ul: svg(
+      '<path d="M10 7h9M10 12h9M10 17h9M5.5 7h.01M5.5 12h.01M5.5 17h.01" stroke-width="2.8"/>',
+    ),
+    ol: svg(
+      '<path d="M11 7h8M11 12h8M11 17h8M5 6l1-.7V9M4.8 13.5c.4-.8 1.8-.8 1.8.2 0 .9-1.8 1.4-1.8 2.3h1.9"/>',
+    ),
   };
 
   /* ---------- HÀM PHỤ ---------- */
@@ -283,206 +357,271 @@
   };
 
   const icon = (name, cls) => {
-    const s = h('span', cls || 'nt-ico');
+    const s = h("span", cls || "nt-ico");
     s.innerHTML = I[name];
     return s;
   };
 
   const btn = (label, ic, cls) => {
-    const b = h('button', 'nt-btn' + (cls ? ' ' + cls : ''));
-    b.type = 'button';
-    b.setAttribute('aria-label', label);
+    const b = h("button", "nt-btn" + (cls ? " " + cls : ""));
+    b.type = "button";
+    b.setAttribute("aria-label", label);
     b.title = label;
     b.innerHTML = ic;
-    b.addEventListener('mousedown', e => e.preventDefault());   // không cướp focus của vùng soạn thảo
+    b.addEventListener("mousedown", (e) => e.preventDefault()); // không cướp focus của vùng soạn thảo
     return b;
   };
 
   const pill = (...kids) => {
-    const p = h('div', 'nt-pill');
+    const p = h("div", "nt-pill");
     p.append(...kids);
     return p;
   };
 
-  const day0 = d => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-  const dayDiff = ms => Math.round((day0(new Date()) - day0(new Date(ms))) / DAY);
-  const pad = n => String(n).padStart(2, '0');
-  const hhmm = ms => { const d = new Date(ms); return pad(d.getHours()) + ':' + pad(d.getMinutes()); };
+  const day0 = (d) =>
+    new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+  const dayDiff = (ms) =>
+    Math.round((day0(new Date()) - day0(new Date(ms))) / DAY);
+  const pad = (n) => String(n).padStart(2, "0");
+  const hhmm = (ms) => {
+    const d = new Date(ms);
+    return pad(d.getHours()) + ":" + pad(d.getMinutes());
+  };
 
   // Tiêu đề nhóm trong danh sách (giống Notes: Today, Previous 7 Days, tháng...)
-  const groupOf = n => {
-    if (n.pinned) return 'Pinned';
+  const groupOf = (n) => {
+    if (n.pinned) return "Pinned";
     const d = dayDiff(n.date);
-    if (d <= 0) return 'Today';
-    if (d === 1) return 'Yesterday';
-    if (d <= 7) return 'Previous 7 Days';
-    if (d <= 30) return 'Previous 30 Days';
+    if (d <= 0) return "Today";
+    if (d === 1) return "Yesterday";
+    if (d <= 7) return "Previous 7 Days";
+    if (d <= 30) return "Previous 30 Days";
     const dt = new Date(n.date);
     return dt.getFullYear() === new Date().getFullYear()
-      ? dt.toLocaleDateString(loc(), { month: 'long' })
+      ? dt.toLocaleDateString(loc(), { month: "long" })
       : String(dt.getFullYear());
   };
 
   // Ngày hiện ở dòng phụ của mỗi ghi chú
-  const shortDate = ms => {
+  const shortDate = (ms) => {
     const d = dayDiff(ms);
     if (d <= 0) return hhmm(ms);
-    if (d === 1) return Lang.t('Yesterday', 'Hôm qua');
-    if (d <= 7) return new Date(ms).toLocaleDateString(loc(), { weekday: 'long' });
+    if (d === 1) return Lang.t("Yesterday", "Hôm qua");
+    if (d <= 7)
+      return new Date(ms).toLocaleDateString(loc(), { weekday: "long" });
     return new Date(ms).toLocaleDateString(loc());
   };
 
-  const longDate = ms => new Date(ms).toLocaleDateString(loc(), { day: 'numeric', month: 'long', year: 'numeric' }) + Lang.t(' at ', ' lúc ') + hhmm(ms);
+  const longDate = (ms) =>
+    new Date(ms).toLocaleDateString(loc(), {
+      day: "numeric",
+      month: "long",
+      year: "numeric",
+    }) +
+    Lang.t(" at ", " lúc ") +
+    hhmm(ms);
 
   // Tách HTML thành các dòng chữ để lấy tiêu đề / xem trước / tag
-  const linesOf = html => {
-    const t = document.createElement('div');
-    t.innerHTML = html.replace(/<\/(div|p|h[1-6]|li|pre|tr)>|<br\s*\/?>/gi, '$&\n');
-    return t.textContent.split('\n').map(s => s.trim()).filter(Boolean);
+  const linesOf = (html) => {
+    const t = document.createElement("div");
+    t.innerHTML = html.replace(
+      /<\/(div|p|h[1-6]|li|pre|tr)>|<br\s*\/?>/gi,
+      "$&\n",
+    );
+    return t.textContent
+      .split("\n")
+      .map((s) => s.trim())
+      .filter(Boolean);
   };
 
   /* ---------- BUILD ---------- */
   function build(body, _title, api) {
     const { isMobile } = api;
-    body.classList.add('flush', 'nt-body');
+    body.classList.add("flush", "nt-body");
 
-    const small = () => window.matchMedia('(max-width:1100px)').matches || isMobile();
+    const small = () =>
+      window.matchMedia("(max-width:1100px)").matches || isMobile();
 
     /* --- Dữ liệu --- */
     let data;
-    try { data = JSON.parse(localStorage.getItem(KEY)); } catch { data = null; }
-    if (!data || !Array.isArray(data.notes) || !Array.isArray(data.folders)) data = JSON.parse(JSON.stringify(SEED));
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(data)); } catch { /* bỏ qua */ } };
+    try {
+      data = JSON.parse(localStorage.getItem(KEY));
+    } catch {
+      data = null;
+    }
+    if (!data || !Array.isArray(data.notes) || !Array.isArray(data.folders))
+      data = JSON.parse(JSON.stringify(SEED));
+    const save = () => {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(data));
+      } catch {
+        /* bỏ qua */
+      }
+    };
 
-    const byId = id => data.notes.find(n => n.id === id);
-    const info = n => {
+    const byId = (id) => data.notes.find((n) => n.id === id);
+    const info = (n) => {
       const ls = linesOf(htmlOf(n));
       return {
-        title: ls[0] || Lang.t('New Note', 'Ghi chú mới'),
-        preview: ls[1] || Lang.t('No additional text', 'Không có văn bản bổ sung'),
-        tags: [...new Set(ls.join(' ').match(TAGS_RE) || [])]
+        title: ls[0] || Lang.t("New Note", "Ghi chú mới"),
+        preview:
+          ls[1] || Lang.t("No additional text", "Không có văn bản bổ sung"),
+        tags: [...new Set(ls.join(" ").match(TAGS_RE) || [])],
       };
     };
 
     const SMART = [
-      ['all',    { en: 'All Notes', vi: 'Tất cả ghi chú' },     'all',    n => !n.deleted],
-      ['quick',  { en: 'Quick Notes', vi: 'Ghi chú nhanh' },    'quick',  n => !n.deleted && n.quick],
-      ['shared', { en: 'Shared', vi: 'Được chia sẻ' },          'shared', () => false]
+      [
+        "all",
+        { en: "All Notes", vi: "Tất cả ghi chú" },
+        "all",
+        (n) => !n.deleted,
+      ],
+      [
+        "quick",
+        { en: "Quick Notes", vi: "Ghi chú nhanh" },
+        "quick",
+        (n) => !n.deleted && n.quick,
+      ],
+      ["shared", { en: "Shared", vi: "Được chia sẻ" }, "shared", () => false],
     ];
 
-    const viewDef = id => {
-      const s = SMART.find(x => x[0] === id);
+    const viewDef = (id) => {
+      const s = SMART.find((x) => x[0] === id);
       if (s) return { label: Lang.pick(s[1]), icon: s[2], f: s[3] };
-      if (id === 'trash') return { label: Lang.t('Recently Deleted', 'Đã xóa gần đây'), icon: 'trash', f: n => !!n.deleted };
-      const fo = data.folders.find(x => x[0] === id);
-      return { label: fo ? fname(fo[0], fo[1]) : Lang.t('Notes', 'Ghi chú'), icon: 'folder', f: n => !n.deleted && n.folder === id };
+      if (id === "trash")
+        return {
+          label: Lang.t("Recently Deleted", "Đã xóa gần đây"),
+          icon: "trash",
+          f: (n) => !!n.deleted,
+        };
+      const fo = data.folders.find((x) => x[0] === id);
+      return {
+        label: fo ? fname(fo[0], fo[1]) : Lang.t("Notes", "Ghi chú"),
+        icon: "folder",
+        f: (n) => !n.deleted && n.folder === id,
+      };
     };
 
     /* --- Trạng thái --- */
-    let view = 'all';
+    let view = "all";
     let tagF = null;
     let curId = null;
-    let q = '';
+    let q = "";
     let gallery = false;
-    let screen = 'folders';       // [MOBILE] folders | list | edit
+    let screen = "folders"; // [MOBILE] folders | list | edit
 
     /* --- Khung --- */
-    const root = h('div', 'nt');
-    const side = h('nav', 'nt-side');
-    side.setAttribute('aria-label', 'Folders');
+    const root = h("div", "nt");
+    const side = h("nav", "nt-side");
+    side.setAttribute("aria-label", "Folders");
 
-    const listPane = h('section', 'nt-listpane');
-    const listBar = h('div', 'nt-bar nt-lbar win-drag');
-    const searchBox = h('label', 'nt-search');
-    const sInput = h('input');
-    sInput.type = 'search';
-    sInput.placeholder = Lang.t('Search', 'Tìm kiếm');
-    sInput.setAttribute('aria-label', 'Search');
-    sInput.autocomplete = 'off';
+    const listPane = h("section", "nt-listpane");
+    const listBar = h("div", "nt-bar nt-lbar win-drag");
+    const searchBox = h("label", "nt-search");
+    const sInput = h("input");
+    sInput.type = "search";
+    sInput.placeholder = Lang.t("Search", "Tìm kiếm");
+    sInput.setAttribute("aria-label", "Search");
+    sInput.autocomplete = "off";
     sInput.spellcheck = false;
-    searchBox.append(icon('search', 'nt-sico'), sInput);
-    const list = h('div', 'nt-list');
+    searchBox.append(icon("search", "nt-sico"), sInput);
+    const list = h("div", "nt-list");
 
-    const edit = h('section', 'nt-edit');
-    const eBar = h('div', 'nt-bar nt-ebar win-drag');
-    const scroller = h('div', 'nt-scroll');
-    const dateEl = h('div', 'nt-date');
-    const paper = h('article', 'nt-paper');
-    paper.contentEditable = 'true';
+    const edit = h("section", "nt-edit");
+    const eBar = h("div", "nt-bar nt-ebar win-drag");
+    const scroller = h("div", "nt-scroll");
+    const dateEl = h("div", "nt-date");
+    const paper = h("article", "nt-paper");
+    paper.contentEditable = "true";
     paper.spellcheck = false;
-    paper.setAttribute('aria-label', 'Note');
-    const empty = h('div', 'nt-none', Lang.t('No Note Selected', 'Chưa chọn ghi chú'));
+    paper.setAttribute("aria-label", "Note");
+    const empty = h(
+      "div",
+      "nt-none",
+      Lang.t("No Note Selected", "Chưa chọn ghi chú"),
+    );
     scroller.append(dateEl, paper);
     edit.append(eBar, scroller, empty);
 
     /* --- Thanh trên của danh sách: nút sidebar + chế độ xem --- */
-    const sbBtn = btn('Toggle Sidebar', I.sidebar);
-    sbBtn.addEventListener('click', () => root.classList.toggle('no-side'));
+    const sbBtn = btn("Toggle Sidebar", I.sidebar);
+    sbBtn.addEventListener("click", () => root.classList.toggle("no-side"));
 
-    const vList = btn('As List', I.list, 'on');
-    const vGal = btn('As Gallery', I.grid);
-    const setGallery = g => {
+    const vList = btn("As List", I.list, "on");
+    const vGal = btn("As Gallery", I.grid);
+    const setGallery = (g) => {
       gallery = g;
-      vList.classList.toggle('on', !g);
-      vGal.classList.toggle('on', g);
-      list.classList.toggle('gal', g);
+      vList.classList.toggle("on", !g);
+      vGal.classList.toggle("on", g);
+      list.classList.toggle("gal", g);
     };
-    vList.addEventListener('click', () => setGallery(false));
-    vGal.addEventListener('click', () => setGallery(true));
+    vList.addEventListener("click", () => setGallery(false));
+    vGal.addEventListener("click", () => setGallery(true));
 
-    const listTitle = h('div', 'nt-ltitle');
-    listBar.append(pill(sbBtn), h('div', 'nt-sp'), pill(vList, vGal));
+    const listTitle = h("div", "nt-ltitle");
+    listBar.append(pill(sbBtn), h("div", "nt-sp"), pill(vList, vGal));
     listPane.append(listBar, searchBox, list);
 
     /* --- Thanh trên của khung soạn thảo --- */
-    const bDel = btn('Delete', I.trash);
-    const bNew = btn('New Note', I.compose);
-    const bAa = btn('Format', '<span class="nt-aa">Aa</span>');
-    const bChk = btn('Checklist', I.check);
-    const bTbl = btn('Table', I.table);
-    const bPin = btn('Pin Note', I.pin);
-    const bShare = btn('Share', I.share);
-    eBar.append(pill(bDel, bNew), h('div', 'nt-sp'), pill(bAa, bChk, bTbl), h('div', 'nt-sp'), pill(bPin, bShare));
+    const bDel = btn("Delete", I.trash);
+    const bNew = btn("New Note", I.compose);
+    const bAa = btn("Format", '<span class="nt-aa">Aa</span>');
+    const bChk = btn("Checklist", I.check);
+    const bTbl = btn("Table", I.table);
+    const bPin = btn("Pin Note", I.pin);
+    const bShare = btn("Share", I.share);
+    eBar.append(
+      pill(bDel, bNew),
+      h("div", "nt-sp"),
+      pill(bAa, bChk, bTbl),
+      h("div", "nt-sp"),
+      pill(bPin, bShare),
+    );
 
     /* --- [MOBILE] Header + nút tròn nổi --- */
-    const mBack = h('button', 'nm-circle');
-    mBack.type = 'button';
-    mBack.setAttribute('aria-label', VI.back);
+    const mBack = h("button", "nm-circle");
+    mBack.type = "button";
+    mBack.setAttribute("aria-label", VI.back);
     mBack.innerHTML = I.back;
-    const mTitle = h('div', 'nm-title');
-    const mAct = h('button', 'nm-circle');
-    mAct.type = 'button';
-    mAct.setAttribute('aria-label', 'Delete');
+    const mTitle = h("div", "nm-title");
+    const mAct = h("button", "nm-circle");
+    mAct.type = "button";
+    mAct.setAttribute("aria-label", "Delete");
     mAct.innerHTML = I.trash;
-    const mHead = h('div', 'nm-head');
+    const mHead = h("div", "nm-head");
     mHead.append(mBack, mTitle, mAct);
 
-    const mFab = h('button', 'nm-fab');
-    mFab.type = 'button';
-    mFab.setAttribute('aria-label', 'New Note');
+    const mFab = h("button", "nm-fab");
+    mFab.type = "button";
+    mFab.setAttribute("aria-label", "New Note");
     mFab.innerHTML = I.compose;
 
     root.append(side, listPane, edit, mHead, mFab);
     body.append(root);
 
     /* --- Popover định dạng (Aa) --- */
-    const pop = h('div', 'nt-pop');
+    const pop = h("div", "nt-pop");
     pop.hidden = true;
     root.append(pop);
 
-    const toastEl = h('div', 'nt-toast');
+    const toastEl = h("div", "nt-toast");
     toastEl.hidden = true;
     root.append(toastEl);
     let tt;
-    const toast = m => {
+    const toast = (m) => {
       toastEl.textContent = m;
       toastEl.hidden = false;
       clearTimeout(tt);
-      tt = setTimeout(() => { toastEl.hidden = true; }, 1600);
+      tt = setTimeout(() => {
+        toastEl.hidden = true;
+      }, 1600);
     };
 
     /* --- Soạn thảo --- */
-    const focusEd = () => { if (document.activeElement !== paper) paper.focus(); };
+    const focusEd = () => {
+      if (document.activeElement !== paper) paper.focus();
+    };
 
     const exec = (cmd, val) => {
       focusEd();
@@ -490,100 +629,134 @@
       onInput();
     };
 
-    const closePop = () => { pop.hidden = true; };
+    const closePop = () => {
+      pop.hidden = true;
+    };
 
     function buildPop() {
       pop.replaceChildren();
-      const blocks = [[Lang.t('Title', 'Tiêu đề'), 'h1'], [Lang.t('Heading', 'Đề mục'), 'h2'], [Lang.t('Subheading', 'Đề mục phụ'), 'h3'], [Lang.t('Body', 'Nội dung'), 'p'], [Lang.t('Monospaced', 'Đơn cách'), 'pre']];
+      const blocks = [
+        [Lang.t("Title", "Tiêu đề"), "h1"],
+        [Lang.t("Heading", "Đề mục"), "h2"],
+        [Lang.t("Subheading", "Đề mục phụ"), "h3"],
+        [Lang.t("Body", "Nội dung"), "p"],
+        [Lang.t("Monospaced", "Đơn cách"), "pre"],
+      ];
       blocks.forEach(([l, tag]) => {
-        const b = h('button', 'nt-mi nt-mi-' + tag, l);
-        b.type = 'button';
-        b.addEventListener('mousedown', e => e.preventDefault());
-        b.addEventListener('click', () => { closePop(); exec('formatBlock', tag); });
+        const b = h("button", "nt-mi nt-mi-" + tag, l);
+        b.type = "button";
+        b.addEventListener("mousedown", (e) => e.preventDefault());
+        b.addEventListener("click", () => {
+          closePop();
+          exec("formatBlock", tag);
+        });
         pop.append(b);
       });
-      pop.append(h('div', 'nt-sep'));
+      pop.append(h("div", "nt-sep"));
       const row = (items) => {
-        const r = h('div', 'nt-prow');
+        const r = h("div", "nt-prow");
         items.forEach(([l, ic, fn]) => {
           const b = btn(l, ic);
-          b.addEventListener('click', () => { closePop(); fn(); });
+          b.addEventListener("click", () => {
+            closePop();
+            fn();
+          });
           r.append(b);
         });
         return r;
       };
       pop.append(
         row([
-          ['Bold', I.bold, () => exec('bold')],
-          ['Italic', I.italic, () => exec('italic')],
-          ['Underline', I.under, () => exec('underline')],
-          ['Strikethrough', I.strike, () => exec('strikeThrough')]
+          ["Bold", I.bold, () => exec("bold")],
+          ["Italic", I.italic, () => exec("italic")],
+          ["Underline", I.under, () => exec("underline")],
+          ["Strikethrough", I.strike, () => exec("strikeThrough")],
         ]),
         row([
-          ['Bulleted List', I.ul, () => exec('insertUnorderedList')],
-          ['Numbered List', I.ol, () => exec('insertOrderedList')],
-          ['Checklist', I.check, () => checklist()]
-        ])
+          ["Bulleted List", I.ul, () => exec("insertUnorderedList")],
+          ["Numbered List", I.ol, () => exec("insertOrderedList")],
+          ["Checklist", I.check, () => checklist()],
+        ]),
       );
     }
     buildPop();
 
-    bAa.addEventListener('click', () => {
-      if (!pop.hidden) { closePop(); return; }
+    bAa.addEventListener("click", () => {
+      if (!pop.hidden) {
+        closePop();
+        return;
+      }
       pop.hidden = false;
       const rr = root.getBoundingClientRect();
       const ar = bAa.getBoundingClientRect();
-      pop.style.left = Math.max(8, Math.min(ar.left - rr.left, rr.width - pop.offsetWidth - 8)) + 'px';
-      pop.style.top = (ar.bottom - rr.top + 8) + 'px';
+      pop.style.left =
+        Math.max(
+          8,
+          Math.min(ar.left - rr.left, rr.width - pop.offsetWidth - 8),
+        ) + "px";
+      pop.style.top = ar.bottom - rr.top + 8 + "px";
     });
 
-    const away = e => {
-      if (!root.isConnected) { document.removeEventListener('pointerdown', away); return; }
-      if (!pop.hidden && !pop.contains(e.target) && !bAa.contains(e.target)) closePop();
+    const away = (e) => {
+      if (!root.isConnected) {
+        document.removeEventListener("pointerdown", away);
+        return;
+      }
+      if (!pop.hidden && !pop.contains(e.target) && !bAa.contains(e.target))
+        closePop();
     };
-    document.addEventListener('pointerdown', away);
+    document.addEventListener("pointerdown", away);
 
     // Checklist: danh sách có vòng tròn, bấm vào vòng để tick
     function checklist() {
       focusEd();
-      document.execCommand('insertUnorderedList', false);
+      document.execCommand("insertUnorderedList", false);
       const sel = document.getSelection();
       let node = sel && sel.anchorNode;
-      while (node && node !== paper && !(node.nodeName === 'UL')) node = node.parentNode;
-      if (node && node.nodeName === 'UL') node.classList.toggle('nt-check');
+      while (node && node !== paper && !(node.nodeName === "UL"))
+        node = node.parentNode;
+      if (node && node.nodeName === "UL") node.classList.toggle("nt-check");
       onInput();
     }
-    bChk.addEventListener('click', checklist);
+    bChk.addEventListener("click", checklist);
 
-    bTbl.addEventListener('click', () => {
-      const cell = '<td><br></td>';
-      exec('insertHTML', `<table class="nt-table"><tbody><tr>${cell}${cell}</tr><tr>${cell}${cell}</tr></tbody></table><div><br></div>`);
+    bTbl.addEventListener("click", () => {
+      const cell = "<td><br></td>";
+      exec(
+        "insertHTML",
+        `<table class="nt-table"><tbody><tr>${cell}${cell}</tr><tr>${cell}${cell}</tr></tbody></table><div><br></div>`,
+      );
     });
 
-    paper.addEventListener('click', e => {
-      const li = e.target.closest && e.target.closest('ul.nt-check > li');
+    paper.addEventListener("click", (e) => {
+      const li = e.target.closest && e.target.closest("ul.nt-check > li");
       if (!li || !paper.contains(li)) return;
       const r = li.getBoundingClientRect();
       if (e.clientX - r.left < 26) {
-        li.classList.toggle('done');
+        li.classList.toggle("done");
         onInput();
       }
     });
 
-    paper.addEventListener('keydown', e => {
+    paper.addEventListener("keydown", (e) => {
       if (!(e.metaKey || e.ctrlKey)) return;
-      const map = { b: 'bold', i: 'italic', u: 'underline' };
+      const map = { b: "bold", i: "italic", u: "underline" };
       const c = map[e.key.toLowerCase()];
-      if (c) { e.preventDefault(); exec(c); }
+      if (c) {
+        e.preventDefault();
+        exec(c);
+      }
     });
 
-    paper.addEventListener('paste', e => {
+    paper.addEventListener("paste", (e) => {
       e.preventDefault();
-      const txt = (e.clipboardData || window.clipboardData).getData('text/plain');
-      document.execCommand('insertText', false, txt);
+      const txt = (e.clipboardData || window.clipboardData).getData(
+        "text/plain",
+      );
+      document.execCommand("insertText", false, txt);
     });
 
-    paper.addEventListener('input', () => onInput());
+    paper.addEventListener("input", () => onInput());
 
     let rt;
     function onInput() {
@@ -595,63 +768,83 @@
       dateEl.textContent = longDate(n.date);
       save();
       clearTimeout(rt);
-      rt = setTimeout(() => { renderList(true); renderSide(); }, 350);
+      rt = setTimeout(() => {
+        renderList(true);
+        renderSide();
+      }, 350);
     }
 
     /* --- Sidebar --- */
     function renderSide() {
-      side.replaceChildren(h('div', 'win-drag nt-side-drag'));
+      side.replaceChildren(h("div", "win-drag nt-side-drag"));
 
-      const count = f => data.notes.filter(f).length;
+      const count = (f) => data.notes.filter(f).length;
       const add = (id, label, ic) => {
-        const r = h('div', 'nt-row' + (id === view && !tagF ? ' on' : ''));
-        r.setAttribute('role', 'button');
+        const r = h("div", "nt-row" + (id === view && !tagF ? " on" : ""));
+        r.setAttribute("role", "button");
         r.tabIndex = 0;
-        r.append(icon(ic), h('span', 'nt-row-t', label), h('span', 'nt-cnt', String(count(viewDef(id).f) || '')));
+        r.append(
+          icon(ic),
+          h("span", "nt-row-t", label),
+          h("span", "nt-cnt", String(count(viewDef(id).f) || "")),
+        );
         const go = () => selectView(id);
-        r.addEventListener('click', go);
-        r.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+        r.addEventListener("click", go);
+        r.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            go();
+          }
+        });
         side.append(r);
       };
 
-      side.append(h('div', 'nt-head', 'iCloud'));
+      side.append(h("div", "nt-head", "iCloud"));
       SMART.forEach(([id, l, ic]) => add(id, Lang.pick(l), ic));
-      side.append(h('div', 'nt-head gap', Lang.t('Folders', 'Thư mục')));
-      data.folders.forEach(([id, l]) => add(id, fname(id, l), 'folder'));
-      add('trash', Lang.t('Recently Deleted', 'Đã xóa gần đây'), 'trash');
+      side.append(h("div", "nt-head gap", Lang.t("Folders", "Thư mục")));
+      data.folders.forEach(([id, l]) => add(id, fname(id, l), "folder"));
+      add("trash", Lang.t("Recently Deleted", "Đã xóa gần đây"), "trash");
 
       // Tags: lấy từ các từ bắt đầu bằng # trong ghi chú
       const all = new Set();
-      data.notes.filter(n => !n.deleted).forEach(n => info(n).tags.forEach(t => all.add(t)));
-      const tags = h('div', 'nt-tags');
+      data.notes
+        .filter((n) => !n.deleted)
+        .forEach((n) => info(n).tags.forEach((t) => all.add(t)));
+      const tags = h("div", "nt-tags");
       if (all.size) {
-        tags.append(h('div', 'nt-head', Lang.t('Tags', 'Thẻ')));
-        const wrap = h('div', 'nt-chips');
+        tags.append(h("div", "nt-head", Lang.t("Tags", "Thẻ")));
+        const wrap = h("div", "nt-chips");
         const chip = (label, val) => {
-          const c = h('button', 'nt-chip' + (tagF === val ? ' on' : ''), label);
-          c.type = 'button';
-          c.addEventListener('click', () => {
+          const c = h("button", "nt-chip" + (tagF === val ? " on" : ""), label);
+          c.type = "button";
+          c.addEventListener("click", () => {
             tagF = val;
             pickFirst();
             renderSide();
             renderList();
             loadEditor();
-            if (small()) setScreen('list');
+            if (small()) setScreen("list");
           });
           wrap.append(c);
         };
-        chip(Lang.t('All Tags', 'Tất cả thẻ'), null);
-        [...all].sort().forEach(t => chip(t, t));
+        chip(Lang.t("All Tags", "Tất cả thẻ"), null);
+        [...all].sort().forEach((t) => chip(t, t));
         tags.append(wrap);
       }
       side.append(tags);
 
-      const nf = h('button', 'nt-newf');
-      nf.type = 'button';
-      nf.append(icon('plus'), h('span', null, Lang.t('New Folder', 'Thư mục mới')));
-      nf.addEventListener('click', () => {
-        const id = 'f' + Date.now().toString(36);
-        data.folders.push([id, Lang.t('New Folder ', 'Thư mục mới ') + data.folders.length]);
+      const nf = h("button", "nt-newf");
+      nf.type = "button";
+      nf.append(
+        icon("plus"),
+        h("span", null, Lang.t("New Folder", "Thư mục mới")),
+      );
+      nf.addEventListener("click", () => {
+        const id = "f" + Date.now().toString(36);
+        data.folders.push([
+          id,
+          Lang.t("New Folder ", "Thư mục mới ") + data.folders.length,
+        ]);
         save();
         selectView(id);
       });
@@ -664,9 +857,13 @@
       const s = q.trim().toLowerCase();
       return data.notes
         .filter(f)
-        .filter(n => !tagF || info(n).tags.includes(tagF))
-        .filter(n => !s || linesOf(htmlOf(n)).join(' ').toLowerCase().includes(s))
-        .sort((a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date - a.date);
+        .filter((n) => !tagF || info(n).tags.includes(tagF))
+        .filter(
+          (n) => !s || linesOf(htmlOf(n)).join(" ").toLowerCase().includes(s),
+        )
+        .sort(
+          (a, b) => (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || b.date - a.date,
+        );
     };
 
     function renderList(keepScroll) {
@@ -675,23 +872,32 @@
       const notes = visible();
 
       if (!notes.length) {
-        list.append(h('p', 'nt-empty', q ? Lang.t('No Results', 'Không có kết quả') : Lang.t('No Notes', 'Chưa có ghi chú')));
+        list.append(
+          h(
+            "p",
+            "nt-empty",
+            q
+              ? Lang.t("No Results", "Không có kết quả")
+              : Lang.t("No Notes", "Chưa có ghi chú"),
+          ),
+        );
         return;
       }
 
       const groups = new Map();
-      notes.forEach(n => {
-        const g = viewDef(view).icon === 'trash' ? 'Recently Deleted' : groupOf(n);
+      notes.forEach((n) => {
+        const g =
+          viewDef(view).icon === "trash" ? "Recently Deleted" : groupOf(n);
         if (!groups.has(g)) groups.set(g, []);
         groups.get(g).push(n);
       });
 
       groups.forEach((ns, g) => {
-        const head = h('div', 'nt-gh');
-        if (g === 'Pinned') head.append(icon('pin', 'nt-gh-i'));
-        head.append(h('span', null, gname(g)));
-        const box = h('div', 'nt-gbox');
-        ns.forEach(n => box.append(noteRow(n)));
+        const head = h("div", "nt-gh");
+        if (g === "Pinned") head.append(icon("pin", "nt-gh-i"));
+        head.append(h("span", null, gname(g)));
+        const box = h("div", "nt-gbox");
+        ns.forEach((n) => box.append(noteRow(n)));
         list.append(head, box);
       });
 
@@ -700,50 +906,66 @@
 
     function noteRow(n) {
       const { title, preview } = info(n);
-      const r = h('div', 'nt-note' + (n.id === curId ? ' sel' : ''));
-      r.setAttribute('role', 'button');
+      const r = h("div", "nt-note" + (n.id === curId ? " sel" : ""));
+      r.setAttribute("role", "button");
       r.tabIndex = 0;
       r.dataset.id = n.id;
 
-      const t = h('div', 'nt-n-t', title);
-      const s = h('div', 'nt-n-s');
-      s.append(h('b', null, shortDate(n.date)), h('span', null, preview));
+      const t = h("div", "nt-n-t", title);
+      const s = h("div", "nt-n-s");
+      s.append(h("b", null, shortDate(n.date)), h("span", null, preview));
       r.append(t, s);
 
-      if (view === 'all' || tagF || q) {
-        const f = h('div', 'nt-n-f');
-        const fo = data.folders.find(x => x[0] === n.folder);
-        f.append(icon('folder', 'nt-n-fi'), h('span', null, fo ? fname(fo[0], fo[1]) : Lang.t('Notes', 'Ghi chú')));
+      if (view === "all" || tagF || q) {
+        const f = h("div", "nt-n-f");
+        const fo = data.folders.find((x) => x[0] === n.folder);
+        f.append(
+          icon("folder", "nt-n-fi"),
+          h(
+            "span",
+            null,
+            fo ? fname(fo[0], fo[1]) : Lang.t("Notes", "Ghi chú"),
+          ),
+        );
         r.append(f);
       }
 
       const go = () => openNote(n.id);
-      r.addEventListener('click', go);
-      r.addEventListener('keydown', e => { if (e.key === 'Enter') go(); });
+      r.addEventListener("click", go);
+      r.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") go();
+      });
       return r;
     }
 
     /* --- Mở ghi chú --- */
     function loadEditor() {
       const n = byId(curId);
-      root.classList.toggle('has-note', !!n);
+      root.classList.toggle("has-note", !!n);
       empty.hidden = !!n;
       scroller.hidden = !n;
-      eBar.classList.toggle('off', !n);
-      if (!n) { paper.innerHTML = ''; dateEl.textContent = ''; updateHead(); return; }
+      eBar.classList.toggle("off", !n);
+      if (!n) {
+        paper.innerHTML = "";
+        dateEl.textContent = "";
+        updateHead();
+        return;
+      }
       paper.innerHTML = htmlOf(n);
-      paper.contentEditable = n.deleted ? 'false' : 'true';
+      paper.contentEditable = n.deleted ? "false" : "true";
       dateEl.textContent = longDate(n.date);
-      bPin.classList.toggle('on', !!n.pinned);
+      bPin.classList.toggle("on", !!n.pinned);
       scroller.scrollTop = 0;
       updateHead();
     }
 
     function openNote(id) {
       curId = id;
-      list.querySelectorAll('.nt-note').forEach(r => r.classList.toggle('sel', r.dataset.id === id));
+      list
+        .querySelectorAll(".nt-note")
+        .forEach((r) => r.classList.toggle("sel", r.dataset.id === id));
       loadEditor();
-      if (small()) setScreen('edit');
+      if (small()) setScreen("edit");
     }
 
     const pickFirst = () => {
@@ -754,72 +976,95 @@
     function selectView(id) {
       view = id;
       tagF = null;
-      q = '';
-      sInput.value = '';
+      q = "";
+      sInput.value = "";
       closePop();
-      if (!small()) pickFirst(); else curId = null;
+      if (!small()) pickFirst();
+      else curId = null;
       renderSide();
       renderList();
       loadEditor();
-      if (small()) setScreen('list');
+      if (small()) setScreen("list");
     }
 
     /* --- Thao tác --- */
     function newNote() {
-      let folder = 'notes';
-      if (data.folders.some(f => f[0] === view)) folder = view;
-      const n = { id: 'n' + Date.now().toString(36), folder, date: Date.now(), html: '<div><br></div>' };
+      let folder = "notes";
+      if (data.folders.some((f) => f[0] === view)) folder = view;
+      const n = {
+        id: "n" + Date.now().toString(36),
+        folder,
+        date: Date.now(),
+        html: "<div><br></div>",
+      };
       data.notes.unshift(n);
-      if (view === 'trash' || view === 'shared') view = 'all';
+      if (view === "trash" || view === "shared") view = "all";
       tagF = null;
-      q = '';
-      sInput.value = '';
+      q = "";
+      sInput.value = "";
       save();
       curId = n.id;
       renderSide();
       renderList();
       loadEditor();
-      if (small()) setScreen('edit');
-      setTimeout(() => { paper.focus(); }, 30);
+      if (small()) setScreen("edit");
+      setTimeout(() => {
+        paper.focus();
+      }, 30);
     }
 
     function removeNote() {
       const n = byId(curId);
       if (!n) return;
       const v = visible();
-      const i = v.findIndex(x => x.id === n.id);
-      if (n.deleted) data.notes = data.notes.filter(x => x !== n);
-      else { n.deleted = true; n.pinned = false; }
+      const i = v.findIndex((x) => x.id === n.id);
+      if (n.deleted) data.notes = data.notes.filter((x) => x !== n);
+      else {
+        n.deleted = true;
+        n.pinned = false;
+      }
       save();
       const rest = visible();
-      curId = small() ? null : (rest[Math.min(i, rest.length - 1)] || {}).id || null;
+      curId = small()
+        ? null
+        : (rest[Math.min(i, rest.length - 1)] || {}).id || null;
       renderSide();
       renderList();
       loadEditor();
-      toast(n.deleted ? Lang.t('Moved to Recently Deleted', 'Đã chuyển vào Đã xóa gần đây') : Lang.t('Note deleted', 'Đã xóa ghi chú'));
-      if (small()) setScreen('list');
+      toast(
+        n.deleted
+          ? Lang.t("Moved to Recently Deleted", "Đã chuyển vào Đã xóa gần đây")
+          : Lang.t("Note deleted", "Đã xóa ghi chú"),
+      );
+      if (small()) setScreen("list");
     }
 
-    bNew.addEventListener('click', newNote);
-    mFab.addEventListener('click', newNote);
-    bDel.addEventListener('click', removeNote);
-    mAct.addEventListener('click', removeNote);
+    bNew.addEventListener("click", newNote);
+    mFab.addEventListener("click", newNote);
+    bDel.addEventListener("click", removeNote);
+    mAct.addEventListener("click", removeNote);
 
-    bPin.addEventListener('click', () => {
+    bPin.addEventListener("click", () => {
       const n = byId(curId);
       if (!n || n.deleted) return;
       n.pinned = !n.pinned;
-      bPin.classList.toggle('on', n.pinned);
+      bPin.classList.toggle("on", n.pinned);
       save();
       renderList(true);
     });
 
-    bShare.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(location.href.split('#')[0] + '#' + (curId || '')); toast(Lang.t('Link copied', 'Đã sao chép liên kết')); }
-      catch { toast(Lang.t('Could not copy link', 'Không sao chép được liên kết')); }
+    bShare.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(
+          location.href.split("#")[0] + "#" + (curId || ""),
+        );
+        toast(Lang.t("Link copied", "Đã sao chép liên kết"));
+      } catch {
+        toast(Lang.t("Could not copy link", "Không sao chép được liên kết"));
+      }
     });
 
-    sInput.addEventListener('input', () => {
+    sInput.addEventListener("input", () => {
       q = sInput.value;
       renderList();
     });
@@ -827,9 +1072,14 @@
     /* --- [MOBILE] Điều hướng 3 màn hình --- */
     function updateHead() {
       const n = byId(curId);
-      mBack.style.visibility = screen === 'folders' ? 'hidden' : 'visible';
-      mAct.style.visibility = screen === 'edit' && n ? 'visible' : 'hidden';
-      mTitle.textContent = screen === 'folders' ? VI.folders : (screen === 'list' ? viewDef(view).label : '');
+      mBack.style.visibility = screen === "folders" ? "hidden" : "visible";
+      mAct.style.visibility = screen === "edit" && n ? "visible" : "hidden";
+      mTitle.textContent =
+        screen === "folders"
+          ? VI.folders
+          : screen === "list"
+            ? viewDef(view).label
+            : "";
     }
 
     function setScreen(s) {
@@ -838,36 +1088,45 @@
       updateHead();
     }
 
-    mBack.addEventListener('click', () => {
-      if (screen === 'edit') { setScreen('list'); renderList(true); }
-      else if (screen === 'list') setScreen('folders');
+    mBack.addEventListener("click", () => {
+      if (screen === "edit") {
+        setScreen("list");
+        renderList(true);
+      } else if (screen === "list") setScreen("folders");
     });
 
-    const mq = window.matchMedia('(max-width:1100px)');
+    const mq = window.matchMedia("(max-width:1100px)");
     const onMq = () => {
-      if (!root.isConnected) { mq.removeEventListener('change', onMq); return; }
-      if (!small() && !curId) { pickFirst(); renderList(); loadEditor(); }
-      setScreen(small() ? 'folders' : 'list');
+      if (!root.isConnected) {
+        mq.removeEventListener("change", onMq);
+        return;
+      }
+      if (!small() && !curId) {
+        pickFirst();
+        renderList();
+        loadEditor();
+      }
+      setScreen(small() ? "folders" : "list");
     };
-    mq.addEventListener('change', onMq);
+    mq.addEventListener("change", onMq);
 
     /* --- Khởi động --- */
     renderSide();
     if (small()) {
       renderList();
       loadEditor();
-      setScreen('folders');
+      setScreen("folders");
     } else {
       pickFirst();
       renderList();
       loadEditor();
-      setScreen('list');
+      setScreen("list");
     }
 
     Lang.watch(root, () => {
-      sInput.placeholder = Lang.t('Search', 'Tìm kiếm');
-      empty.textContent = Lang.t('No Note Selected', 'Chưa chọn ghi chú');
-      mBack.setAttribute('aria-label', VI.back);
+      sInput.placeholder = Lang.t("Search", "Tìm kiếm");
+      empty.textContent = Lang.t("No Note Selected", "Chưa chọn ghi chú");
+      mBack.setAttribute("aria-label", VI.back);
       buildPop();
       renderSide();
       renderList(true);
@@ -877,10 +1136,10 @@
 
   /* ---------- ĐĂNG KÝ APP ---------- */
   (window.WMApps = window.WMApps || {}).notes = {
-    title: 'Notes',
+    title: "Notes",
     w: 1000,
     h: 640,
-    cls: 'is-notes',          // class thêm vào cửa sổ (notes.css dùng để ẩn thanh tiêu đề trên máy tính)
-    build
+    cls: "is-notes", // class thêm vào cửa sổ (notes.css dùng để ẩn thanh tiêu đề trên máy tính)
+    build,
   };
 })();

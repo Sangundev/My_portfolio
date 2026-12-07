@@ -11,18 +11,26 @@
   const D = window.SpotifyData;
   if (!D) return;
   const { PLAYLIST, ITEMS, SINGLE } = D;
-  const USE_QUEUE = true;   // false = dùng lại khung playlist gốc của Spotify; true = danh sách + ⏮ ⏭ tự quản
+  const USE_QUEUE = true; // false = dùng lại khung playlist gốc của Spotify; true = danh sách + ⏮ ⏭ tự quản
   const QUEUE = USE_QUEUE && !SINGLE;
   const mq = matchMedia("(max-width: 1024px)");
   const END_GAP = 400;
 
-  const TRACK_COVER = false;   // chỉ dùng cho chế độ A: false = luôn dùng ảnh bìa playlist
+  const TRACK_COVER = false; // chỉ dùng cho chế độ A: false = luôn dùng ảnh bìa playlist
 
-  let ctrl = null, loading = false, wantPlay = false, started = false;
-  let idx = 0, ended = false, lastTrack = "", cover = "", metaLoaded = false;
+  let ctrl = null,
+    loading = false,
+    wantPlay = false,
+    started = false;
+  let idx = 0,
+    ended = false,
+    lastTrack = "",
+    cover = "",
+    metaLoaded = false;
   const cache = {};
 
-  const emit = (d) => document.dispatchEvent(new CustomEvent("island:media", { detail: d }));
+  const emit = (d) =>
+    document.dispatchEvent(new CustomEvent("island:media", { detail: d }));
   const cur = () => ITEMS[idx];
 
   /* Spotify oEmbed (tên bài, ảnh bìa; nếu có thì cả author_name) */
@@ -30,7 +38,9 @@
     const key = kind + ":" + id;
     if (!cache[key]) {
       const url = "https://open.spotify.com/" + kind + "/" + id;
-      const r = await fetch("https://open.spotify.com/oembed?url=" + encodeURIComponent(url));
+      const r = await fetch(
+        "https://open.spotify.com/oembed?url=" + encodeURIComponent(url),
+      );
       cache[key] = await r.json();
     }
     return cache[key];
@@ -38,7 +48,13 @@
 
   /* ---------- Chế độ A: embed playlist ---------- */
   const showPlaylist = () =>
-    emit({ title: PLAYLIST.name, artist: PLAYLIST.owner, cover, current: 0, duration: 0 });
+    emit({
+      title: PLAYLIST.name,
+      artist: PLAYLIST.owner,
+      cover,
+      current: 0,
+      duration: 0,
+    });
 
   async function loadCover() {
     try {
@@ -54,12 +70,19 @@
     if (!uri || uri === lastTrack || !uri.includes(":track:")) return;
     lastTrack = uri;
     let m;
-    try { m = await oembed("track", uri.split(":")[2]); } catch { return; }
-    if (uri !== lastTrack) return;   // đã sang bài khác trong lúc chờ
+    try {
+      m = await oembed("track", uri.split(":")[2]);
+    } catch {
+      return;
+    }
+    if (uri !== lastTrack) return; // đã sang bài khác trong lúc chờ
     emit({
       title: m.title || PLAYLIST.name,
-      artist: (ITEMS.find((i) => i.uri === uri) || {}).realArtist || m.author_name || "",
-      cover: TRACK_COVER ? (m.thumbnail_url || cover) : cover
+      artist:
+        (ITEMS.find((i) => i.uri === uri) || {}).realArtist ||
+        m.author_name ||
+        "",
+      cover: TRACK_COVER ? m.thumbnail_url || cover : cover,
     });
   }
 
@@ -92,32 +115,47 @@
       artist: it.realArtist || "",
       cover: it.cover,
       index: idx,
-      ...(resetTime ? { current: 0, duration: 0 } : {})
+      ...(resetTime ? { current: 0, duration: 0 } : {}),
     });
   }
 
   function go(n, autoplay = true) {
-    idx = (n + ITEMS.length) % ITEMS.length;   // vòng lại đầu / cuối như tab Spotify cũ
+    idx = (n + ITEMS.length) % ITEMS.length; // vòng lại đầu / cuối như tab Spotify cũ
     ended = false;
     emitItem(true);
-    if (!ctrl) { wantPlay = autoplay; start(); return; }
+    if (!ctrl) {
+      wantPlay = autoplay;
+      start();
+      return;
+    }
     ctrl.loadUri(cur().uri);
-    if (autoplay) { ctrl.play(); started = true; }
+    if (autoplay) {
+      ctrl.play();
+      started = true;
+    }
   }
 
   /* ---------- Nạp Spotify iFrame API ---------- */
-  let api = null, apiLoading = false;
+  let api = null,
+    apiLoading = false;
   const queue = [];
   function withApi(cb) {
     if (api) return cb(api);
     queue.push(cb);
     if (apiLoading) return;
     apiLoading = true;
-    window.onSpotifyIframeApiReady = (a) => { api = a; queue.splice(0).forEach((f) => f(a)); };
+    window.onSpotifyIframeApiReady = (a) => {
+      api = a;
+      queue.splice(0).forEach((f) => f(a));
+    };
     const s = document.createElement("script");
     s.src = "https://open.spotify.com/embed/iframe-api/v1";
     s.async = true;
-    s.onerror = () => { apiLoading = false; queue.length = 0; s.remove(); };
+    s.onerror = () => {
+      apiLoading = false;
+      queue.length = 0;
+      s.remove();
+    };
     document.head.append(s);
   }
 
@@ -126,12 +164,19 @@
     // Chế độ B: bỏ qua sự kiện trễ của bài cũ ngay sau khi chuyển bài
     if (QUEUE && d.playingURI && d.playingURI !== cur().uri) return;
     emit({ playing: !d.isPaused && !d.isBuffering });
-    if (d.duration > 0) emit({ current: d.position / 1000, duration: d.duration / 1000 });
-    if (!QUEUE) { onTrack(d.playingURI); return; }
+    if (d.duration > 0)
+      emit({ current: d.position / 1000, duration: d.duration / 1000 });
+    if (!QUEUE) {
+      onTrack(d.playingURI);
+      return;
+    }
     if (!(d.duration > 0)) return;
     // Hết bài -> tự sang bài kế
     if (d.position < d.duration - 1500) ended = false;
-    else if (!ended && d.position >= d.duration - END_GAP) { ended = true; go(idx + 1, true); }
+    else if (!ended && d.position >= d.duration - END_GAP) {
+      ended = true;
+      go(idx + 1, true);
+    }
   }
 
   function start() {
@@ -151,9 +196,15 @@
         ctrl = c;
         loading = false;
         c.addListener("playback_update", onPlayback);
-        if (!QUEUE) c.addListener("playback_started", (e) => onTrack(e.data && e.data.playingURI));
-        if (QUEUE && startIdx !== idx) c.loadUri(cur().uri);   // người dùng đã bấm chuyển bài khi controller chưa sẵn sàng
-        if (wantPlay) { c.play(); started = true; }
+        if (!QUEUE)
+          c.addListener("playback_started", (e) =>
+            onTrack(e.data && e.data.playingURI),
+          );
+        if (QUEUE && startIdx !== idx) c.loadUri(cur().uri); // người dùng đã bấm chuyển bài khi controller chưa sẵn sàng
+        if (wantPlay) {
+          c.play();
+          started = true;
+        }
       });
     });
   }
@@ -165,11 +216,16 @@
     isl?.classList.toggle("queue", QUEUE);
     isl?.classList.toggle("no-skip", !QUEUE);
     if (ctrl) {
-      (started && ctrl.resume ? ctrl.resume() : ctrl.play());
+      started && ctrl.resume ? ctrl.resume() : ctrl.play();
       started = true;
     } else {
-      if (QUEUE) { emitItem(true); loadAllMeta(); }
-      else { showPlaylist(); loadCover(); }
+      if (QUEUE) {
+        emitItem(true);
+        loadAllMeta();
+      } else {
+        showPlaylist();
+        loadCover();
+      }
       start();
     }
   });
@@ -183,13 +239,19 @@
     const { action, time, index } = e.detail || {};
     if (action === "toggle") {
       if (ctrl) ctrl.togglePlay();
-      else { wantPlay = true; start(); }
+      else {
+        wantPlay = true;
+        start();
+      }
     } else if (action === "seek") ctrl?.seek(time);
     else if (QUEUE && action === "prev") go(idx - 1, true);
     else if (QUEUE && action === "next") go(idx + 1, true);
-    else if (QUEUE && action === "select" && Number.isInteger(index)) go(index, true);
+    else if (QUEUE && action === "select" && Number.isInteger(index))
+      go(index, true);
   });
 
   // Thu nhỏ trình duyệt xuống tablet / điện thoại: island ẩn nên dừng nhạc
-  mq.addEventListener("change", (e) => { if (e.matches) ctrl?.pause(); });
+  mq.addEventListener("change", (e) => {
+    if (e.matches) ctrl?.pause();
+  });
 })();

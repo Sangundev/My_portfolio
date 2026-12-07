@@ -11,21 +11,67 @@
 ========================================================= */
 (() => {
   /* ---------- DỮ LIỆU (sửa ở đây) ---------- */
-  const BASE = "assets/photos";            // khớp đúng tên thư mục thật (Linux/GitHub Pages phân biệt hoa thường)
-  const USE_THUMBS = true;                 // lưới dùng <folder>/thumbs/<n>.webp, lightbox dùng ảnh gốc
-  const EXT = 'jpg';
-  const EXTS = ['jpg', 'jpeg', 'png', 'webp'];        // các đuôi sẽ thử lần lượt
+  const BASE = "assets/photos"; // khớp đúng tên thư mục thật (Linux/GitHub Pages phân biệt hoa thường)
+  const USE_THUMBS = true; // lưới dùng <folder>/thumbs/<n>.webp, lightbox dùng ảnh gốc
+  const EXT = "jpg";
+  const EXTS = ["jpg", "jpeg", "png", "webp"]; // các đuôi sẽ thử lần lượt
   const ALBUMS = [
-    { id: 'travel', en: 'Travel', vi: 'Du lịch',  get name() { return Lang.t(this.en, this.vi); }, folder: 'travels', hue: 160 },
-    { id: 'saigon', en: 'Saigon', vi: 'Sài Gòn',  get name() { return Lang.t(this.en, this.vi); }, folder: 'Saigon',  hue: 20  },
-    { id: 'pets',   en: 'Pets',   vi: 'Thú cưng', get name() { return Lang.t(this.en, this.vi); }, folder: 'pets',    hue: 30  }
+    {
+      id: "travel",
+      en: "Travel",
+      vi: "Du lịch",
+      get name() {
+        return Lang.t(this.en, this.vi);
+      },
+      folder: "travels",
+      hue: 160,
+    },
+    {
+      id: "saigon",
+      en: "Saigon",
+      vi: "Sài Gòn",
+      get name() {
+        return Lang.t(this.en, this.vi);
+      },
+      folder: "Saigon",
+      hue: 20,
+    },
+    {
+      id: "pets",
+      en: "Pets",
+      vi: "Thú cưng",
+      get name() {
+        return Lang.t(this.en, this.vi);
+      },
+      folder: "pets",
+      hue: 30,
+    },
   ];
 
   // Các mục ghim ở sidebar, mỗi mục một thư mục riêng
   const SETS = {
-    favorites: { get name() { return Lang.t('Favorites', 'Yêu thích'); }, folder: "favorites", hue: 340 },
-    videos:    { get name() { return Lang.t('Videos', 'Video'); }, folder: "video", hue: 280, video: true },
-    feedback:  { get name() { return Lang.t('Feedback', 'Phản hồi khách hàng'); }, folder: "feedback", hue: 120 },
+    favorites: {
+      get name() {
+        return Lang.t("Favorites", "Yêu thích");
+      },
+      folder: "favorites",
+      hue: 340,
+    },
+    videos: {
+      get name() {
+        return Lang.t("Videos", "Video");
+      },
+      folder: "video",
+      hue: 280,
+      video: true,
+    },
+    feedback: {
+      get name() {
+        return Lang.t("Feedback", "Phản hồi khách hàng");
+      },
+      folder: "feedback",
+      hue: 120,
+    },
   };
 
   const ALL = [];
@@ -35,11 +81,15 @@
   const makePhoto = (key, g, n, ext = EXT) => {
     const src = `${BASE}/${g.folder}/${n}.${ext}`;
     const p = {
-      id: `${key}-${n}`, album: g, get title() { return `${g.name} ${n}`; },
+      id: `${key}-${n}`,
+      album: g,
+      get title() {
+        return `${g.name} ${n}`;
+      },
       src,
       thumb: USE_THUMBS ? `${BASE}/${g.folder}/thumbs/${n}.webp` : src,
       hue: (g.hue + n * 11) % 360,
-      video: !!g.video
+      video: !!g.video,
     };
     BY[p.id] = p;
     return p;
@@ -70,19 +120,24 @@
   const manifestP = fetch(`${BASE}/manifest.json`)
     .then((r) => (r.ok ? r.json() : null))
     .catch(() => null)
-    .then((m) => { MANIFEST = m; });
+    .then((m) => {
+      MANIFEST = m;
+    });
 
   async function load(key, g) {
     g.photos = [];
     const list = MANIFEST && MANIFEST[g.folder];
-    if (list) {                                      // có danh sách: không phải dò từng ảnh
+    if (list) {
+      // có danh sách: không phải dò từng ảnh
       list.forEach((f) => {
         const m = /^(\d+)\.(\w+)$/.exec(f);
-        if (m && (m[2] === "mp4") === !!g.video) g.photos.push(makePhoto(key, g, +m[1], m[2]));
+        if (m && (m[2] === "mp4") === !!g.video)
+          g.photos.push(makePhoto(key, g, +m[1], m[2]));
       });
       return;
     }
-    if (g.video) {                                   // thư mục video: 1.mp4, 2.mp4, ...
+    if (g.video) {
+      // thư mục video: 1.mp4, 2.mp4, ...
       for (let n = 1; n <= MAX; n++) {
         if (!(await existsVideo(`${BASE}/${g.folder}/${n}.mp4`))) break;
         g.photos.push(makePhoto(key, g, n, "mp4"));
@@ -91,13 +146,15 @@
     }
     let ext = EXTS[0];
     for (let n = 1; n <= MAX; n++) {
-      const order = [ext, ...EXTS.filter((e) => e !== ext)];     // thử đuôi vừa tìm được trước
+      const order = [ext, ...EXTS.filter((e) => e !== ext)]; // thử đuôi vừa tìm được trước
       const found = await Promise.any(
         order.map((e) =>
-          exists(`${BASE}/${g.folder}/${n}.${e}`).then((ok) => (ok ? e : Promise.reject())),
+          exists(`${BASE}/${g.folder}/${n}.${e}`).then((ok) =>
+            ok ? e : Promise.reject(),
+          ),
         ),
       ).catch(() => null);
-      if (!found) break;                                         // không có đuôi nào -> hết ảnh
+      if (!found) break; // không có đuôi nào -> hết ảnh
       ext = found;
       g.photos.push(makePhoto(key, g, n, found));
     }
@@ -114,18 +171,24 @@
 
   // Chữ tiếng Việt cho giao diện điện thoại / tablet
   const VI = {
-    get search() { return Lang.t("Search", "Tìm kiếm"); },
-    get back()   { return Lang.t("Back", "Quay lại"); },
-    get more()   { return Lang.t("More", "Thêm"); },
+    get search() {
+      return Lang.t("Search", "Tìm kiếm");
+    },
+    get back() {
+      return Lang.t("Back", "Quay lại");
+    },
+    get more() {
+      return Lang.t("More", "Thêm");
+    },
   };
   const VI_TITLE = {
-    library:     { en: "Library", vi: "Thư viện" },
+    library: { en: "Library", vi: "Thư viện" },
     collections: { en: "Collections", vi: "Album" },
-    albums:      { en: "All Albums", vi: "Album" },
-    favorites:   { en: "Favorites", vi: "Yêu thích" },
-    videos:      { en: "Videos", vi: "Video" },
-    feedback:    { en: "Customer Feedback", vi: "Feedback khách hàng" },
-    shared:      { en: "Shared Albums", vi: "Album chia sẻ" },
+    albums: { en: "All Albums", vi: "Album" },
+    favorites: { en: "Favorites", vi: "Yêu thích" },
+    videos: { en: "Videos", vi: "Video" },
+    feedback: { en: "Customer Feedback", vi: "Feedback khách hàng" },
+    shared: { en: "Shared Albums", vi: "Album chia sẻ" },
   };
   // icon, tiêu đề (EN), tiêu đề (VI), mô tả (EN), mô tả (VI)
   const EMPTY = {
@@ -183,7 +246,12 @@
       head: { en: "Albums", vi: "Album" },
       rows: [
         ["albums", { en: "All Albums", vi: "Tất cả album" }, "album"],
-        ...ALBUMS.map((a) => ["album:" + a.id, { en: a.en, vi: a.vi }, null, a]),
+        ...ALBUMS.map((a) => [
+          "album:" + a.id,
+          { en: a.en, vi: a.vi },
+          null,
+          a,
+        ]),
       ],
     },
   ];
@@ -288,7 +356,7 @@
       "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none";
     v.addEventListener("loadeddata", () => el.classList.add("ld"));
     v.addEventListener("error", () => v.remove());
-    v.src = p.src + "#t=0.1";                    // #t=0.1 để trình duyệt vẽ khung hình đầu (tránh khung đen)
+    v.src = p.src + "#t=0.1"; // #t=0.1 để trình duyệt vẽ khung hình đầu (tránh khung đen)
     el.prepend(v);
   };
 
@@ -297,7 +365,7 @@
     el.classList.add("ph-g");
     el.style.setProperty("--hue", p.hue);
     const first = p.thumb || p.src;
-    if (!first) return el;                       // không có ảnh: giữ gradient
+    if (!first) return el; // không có ảnh: giữ gradient
     const im = new Image();
     im.alt = "";
     im.decoding = "async";
@@ -307,8 +375,12 @@
     im.addEventListener("load", () => el.classList.add("ld"));
     im.addEventListener("error", () => {
       im.remove();
-      if (p.video) { paintVideo(el, p); return; }            // video: dùng khung hình đầu
-      if (!fell && p.src) {                                  // ảnh: thiếu thumbnail thì dùng ảnh gốc
+      if (p.video) {
+        paintVideo(el, p);
+        return;
+      } // video: dùng khung hình đầu
+      if (!fell && p.src) {
+        // ảnh: thiếu thumbnail thì dùng ảnh gốc
         fell = true;
         const im2 = im.cloneNode();
         im2.addEventListener("load", () => el.classList.add("ld"));
@@ -318,7 +390,7 @@
       }
     });
     im.src = first;
-    el.prepend(im);                              // prepend để ảnh luôn nằm dưới nhãn / tim
+    el.prepend(im); // prepend để ảnh luôn nằm dưới nhãn / tim
     return el;
   };
 
@@ -359,15 +431,23 @@
     const tileMap = new Map(); // id ảnh -> ô đang hiển thị
 
     /* --- Sidebar --- */
-    const sideTxt = [];   // [phần tử, {en, vi}]
+    const sideTxt = []; // [phần tử, {en, vi}]
     SIDE.forEach((g, gi) => {
       if (g.head) {
-        const hd = h("div", "ph-head" + (gi > 1 ? " gap" : ""), Lang.pick(g.head));
+        const hd = h(
+          "div",
+          "ph-head" + (gi > 1 ? " gap" : ""),
+          Lang.pick(g.head),
+        );
         sideTxt.push([hd, g.head]);
         side.append(hd);
       }
       g.rows.forEach(([id, label, icon, album]) => {
-        entries[id] = { get label() { return Lang.pick(label); } };
+        entries[id] = {
+          get label() {
+            return Lang.pick(label);
+          },
+        };
         const row = h("div", "ph-row");
         row.setAttribute("role", "button");
         row.tabIndex = 0;
@@ -397,8 +477,8 @@
     const zIn = btn("Zoom in", I.plus);
     const zoomPill = pill(zOut, h("i", "ph-div"), zIn);
 
-    const vGrid = btn('Grid view', I.grid);
-    const v3d = btn('3D view', I.cube, 'on');
+    const vGrid = btn("Grid view", I.grid);
+    const v3d = btn("3D view", I.cube, "on");
     const viewPill = pill(vGrid, v3d);
     const setView = (m) => {
       if (vmode === m) return;
@@ -652,7 +732,11 @@
       return e;
     };
 
-    const nores = emptyV("search", T("No Results", "Không có kết quả"), T("Try a different search.", "Hãy thử từ khóa khác."));
+    const nores = emptyV(
+      "search",
+      T("No Results", "Không có kết quả"),
+      T("Try a different search.", "Hãy thử từ khóa khác."),
+    );
     nores.hidden = true;
     const footB = h("b");
     const foot = h("div", "ph-foot");
@@ -893,7 +977,8 @@
           { duration: 300, easing: "cubic-bezier(.22,.8,.24,1)" },
         );
       }
-      [L.list[L.i + 1], L.list[L.i - 1]].forEach((x) => {   // nạp trước ảnh kế và ảnh trước
+      [L.list[L.i + 1], L.list[L.i - 1]].forEach((x) => {
+        // nạp trước ảnh kế và ảnh trước
         if (x && !x.video) new Image().src = x.src;
       });
     }
@@ -978,7 +1063,9 @@
 
     function slideshow() {
       const vis = [...canvas.querySelectorAll(".ph-ph, .ph-cf-item")]
-        .filter((n) => !n.hidden && BY[n.dataset.key] && !BY[n.dataset.key].video)
+        .filter(
+          (n) => !n.hidden && BY[n.dataset.key] && !BY[n.dataset.key].video,
+        )
         .map((n) => BY[n.dataset.key]);
       if (!vis.length) return;
       openLB(vis, 0, null);
@@ -1078,8 +1165,10 @@
       if (!c) return;
       const lo = Math.max(0, Math.floor(c.pos - 6));
       const hi = Math.min(c.vis.length - 1, Math.ceil(c.pos + 6));
-      for (let i = c.lo; i <= c.hi; i++)           // ẩn ảnh vừa trượt ra khỏi cửa sổ
-        if ((i < lo || i > hi) && c.vis[i]) c.vis[i].style.visibility = "hidden";
+      for (let i = c.lo; i <= c.hi; i++)
+        // ẩn ảnh vừa trượt ra khỏi cửa sổ
+        if ((i < lo || i > hi) && c.vis[i])
+          c.vis[i].style.visibility = "hidden";
       for (let i = lo; i <= hi; i++) {
         const it = c.vis[i],
           d = i - c.pos,
@@ -1088,7 +1177,8 @@
           it.style.visibility = "hidden";
           continue;
         }
-        if (!it._on) {                             // chỉ tải ảnh khi lần đầu vào tầm nhìn
+        if (!it._on) {
+          // chỉ tải ảnh khi lần đầu vào tầm nhìn
           it._on = true;
           paint(it, it._p);
         }
@@ -1208,7 +1298,7 @@
         );
         el.dataset.label = name;
         el.setAttribute("aria-label", name);
-        el._p = isAlbum ? cover(it) : it;   // ảnh được tải lười trong cfDraw
+        el._p = isAlbum ? cover(it) : it; // ảnh được tải lười trong cfDraw
         el.classList.add("ph-g");
         el.style.setProperty("--hue", el._p.hue);
         if (isAlbum) el.append(h("span", "ph-all", name));
@@ -1387,7 +1477,11 @@
 
     moBtn.addEventListener("click", () =>
       menu(moBtn, [
-        { label: Lang.t("Slideshow", "Trình chiếu"), off: !canPlay(), run: slideshow },
+        {
+          label: Lang.t("Slideshow", "Trình chiếu"),
+          off: !canPlay(),
+          run: slideshow,
+        },
         {
           label: Lang.t("Open", "Mở"),
           off: !sel,
@@ -1404,10 +1498,18 @@
     mMore.addEventListener("click", () =>
       menu(mMore, [
         { head: Lang.t("View as", "Xem dạng") },
-        { label: Lang.t("Grid", "Lưới"), on: vmode === "grid", run: () => setView("grid") },
+        {
+          label: Lang.t("Grid", "Lưới"),
+          on: vmode === "grid",
+          run: () => setView("grid"),
+        },
         { label: "3D", on: vmode === "3d", run: () => setView("3d") },
         { sep: true },
-        { label: Lang.t("Slideshow", "Trình chiếu"), off: !canPlay(), run: slideshow },
+        {
+          label: Lang.t("Slideshow", "Trình chiếu"),
+          off: !canPlay(),
+          run: slideshow,
+        },
         { sep: true },
         ...sortItems(),
       ]),
@@ -1429,16 +1531,22 @@
 
     // Đổi ngôn ngữ: cập nhật sidebar, ô tìm kiếm, thanh tab rồi vẽ lại màn hiện tại
     Lang.watch(root, () => {
-      sideTxt.forEach(([n, l]) => { n.textContent = Lang.pick(l); });
+      sideTxt.forEach(([n, l]) => {
+        n.textContent = Lang.pick(l);
+      });
       input.placeholder = Lang.t("Search", "Tìm kiếm");
       mInput.placeholder = VI.search;
       mInput.setAttribute("aria-label", VI.search);
       mBack.setAttribute("aria-label", VI.back);
       mMore.setAttribute("aria-label", VI.more);
-      TABS.forEach(([, label], i) => { tabBtns[i][1].lastChild.textContent = Lang.pick(label); });
-      const ns = nores.querySelector("strong"), nd = nores.querySelector("span");
+      TABS.forEach(([, label], i) => {
+        tabBtns[i][1].lastChild.textContent = Lang.pick(label);
+      });
+      const ns = nores.querySelector("strong"),
+        nd = nores.querySelector("span");
       if (ns) ns.textContent = T("No Results", "Không có kết quả");
-      if (nd) nd.textContent = T("Try a different search.", "Hãy thử từ khóa khác.");
+      if (nd)
+        nd.textContent = T("Try a different search.", "Hãy thử từ khóa khác.");
       show(cur, false);
     });
   }
@@ -1456,10 +1564,12 @@
       body.append(ld);
       ready =
         ready ||
-        manifestP.then(() => Promise.all(GROUPS.map(([k, g]) => load(k, g)))).then(() => {
-          ALL.length = 0;
-          ALBUMS.forEach((a) => ALL.push(...a.photos));
-        });
+        manifestP
+          .then(() => Promise.all(GROUPS.map(([k, g]) => load(k, g))))
+          .then(() => {
+            ALL.length = 0;
+            ALBUMS.forEach((a) => ALL.push(...a.photos));
+          });
       ready.then(
         () => {
           ld.remove();

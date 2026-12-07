@@ -13,17 +13,22 @@
   const TIME = "9:41 AM";
   const ZALO = "03333 62 880";
 
-
   // Mỗi cuộc trò chuyện = 1 tab ở sidebar.
   // items: { q: câu hỏi, a: trả lời (\n để xuống dòng), sticker/pos: emoji ở góc, open: mở sẵn }
   const CONVOS = [
     {
       name: "Ngọc Sang",
       avatar: "assets/system/avata.webp",
-      preview: { en: "Tap a question to open it", vi: "Chạm vào một câu hỏi để mở" },
+      preview: {
+        en: "Tap a question to open it",
+        vi: "Chạm vào một câu hỏi để mở",
+      },
       items: [
         {
-          q: { en: "Where do you draw inspiration from when designing?", vi: "Bạn lấy cảm hứng thiết kế từ đâu?" },
+          q: {
+            en: "Where do you draw inspiration from when designing?",
+            vi: "Bạn lấy cảm hứng thiết kế từ đâu?",
+          },
           a: {
             en: "I usually study competitors in the same industry and browse Pinterest, Cosmos, Freepik... for ideas on layout, color and typography, then combine them with my own creative thinking.",
             vi: "Mình thường nghiên cứu đối thủ cùng ngành và lướt Pinterest, Cosmos, Freepik... để tìm ý tưởng về bố cục, màu sắc, typography, rồi kết hợp với tư duy sáng tạo của riêng mình.",
@@ -33,14 +38,20 @@
           open: true,
         },
         {
-          q: { en: "What roles and types of clients have you worked with?", vi: "Bạn đã làm việc với những vai trò và loại khách hàng nào?" },
+          q: {
+            en: "What roles and types of clients have you worked with?",
+            vi: "Bạn đã làm việc với những vai trò và loại khách hàng nào?",
+          },
           a: {
             en: "I've worked with a wide range of clients, from family-run businesses to chain enterprises, and collaborated closely with the Sales and Development teams to deliver products.",
             vi: "Mình đã làm việc với nhiều khách hàng, từ doanh nghiệp gia đình đến chuỗi doanh nghiệp, và phối hợp chặt chẽ với đội Sales và Development để bàn giao sản phẩm.",
           },
         },
         {
-          q: { en: "What's the hardest part of starting a design?", vi: "Khó nhất khi bắt đầu một thiết kế là gì?" },
+          q: {
+            en: "What's the hardest part of starting a design?",
+            vi: "Khó nhất khi bắt đầu một thiết kế là gì?",
+          },
           a: {
             en: "The hardest part is when clients haven't defined their needs clearly or keep changing direction. I usually present several visual options, shaped by the brand's own identity, so clients can picture them easily and choose the right direction.",
             vi: "Khó nhất là khi khách hàng chưa xác định rõ nhu cầu hoặc liên tục thay đổi hướng đi. Mình thường đưa ra vài phương án trực quan, dựa trên chính nhận diện thương hiệu, để khách dễ hình dung và chọn đúng hướng.",
@@ -49,14 +60,20 @@
           pos: "tl",
         },
         {
-          q: { en: "What's your favorite design topic?", vi: "Chủ đề thiết kế bạn yêu thích là gì?" },
+          q: {
+            en: "What's your favorite design topic?",
+            vi: "Chủ đề thiết kế bạn yêu thích là gì?",
+          },
           a: {
             en: "I love Web UI/UX Design, especially a minimalist, Apple-inspired style that feels modern and refined, focused on usability and a smooth user journey.",
             vi: "Mình yêu Web UI/UX Design, đặc biệt là phong cách tối giản lấy cảm hứng từ Apple, hiện đại và tinh tế, tập trung vào tính dễ dùng và hành trình người dùng mượt mà.",
           },
         },
         {
-          q: { en: "Where do you want to go in the future?", vi: "Bạn muốn đi tới đâu trong tương lai?" },
+          q: {
+            en: "Where do you want to go in the future?",
+            vi: "Bạn muốn đi tới đâu trong tương lai?",
+          },
           a: {
             en: "I want to grow deeper in Product Design and UI/UX Design, building simple, intuitive digital products that effectively meet real user needs.",
             vi: "Mình muốn đi sâu hơn vào Product Design và UI/UX Design, xây dựng những sản phẩm số đơn giản, trực quan, đáp ứng hiệu quả nhu cầu thực của người dùng.",
@@ -70,7 +87,7 @@
 
   const CONTACTS = [
     { title: "Email", sub: EMAIL, href: "mailto:" + EMAIL },
-    { title: "Zalo", sub: ZALO, href: "https://zalo.me/0333362880", },
+    { title: "Zalo", sub: ZALO, href: "https://zalo.me/0333362880" },
     {
       title: "Facebook",
       // sub: "linkedin.com/in/ngocsang",
@@ -139,7 +156,9 @@
       rr.append(h("time", null, TIME), chev);
       hd.append(h("strong", null, c.name), rr);
       const pv = h("p", null, Lang.pick(c.preview));
-      Lang.watch(app, () => { pv.textContent = Lang.pick(c.preview); });
+      Lang.watch(app, () => {
+        pv.textContent = Lang.pick(c.preview);
+      });
       t.append(hd, pv);
       r.append(h("span", "ct-dot"), avatar(c), t);
       r.addEventListener("click", () => {
@@ -155,7 +174,9 @@
     /* iOS: ô tìm kiếm + nút soạn tin nổi ở đáy */
     const bar = h("div", "ct-ios-bar");
     const search = h("label", "ct-ios-search");
-    search.innerHTML = svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>');
+    search.innerHTML = svg(
+      '<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+    );
     const sInput = h("input");
     sInput.type = "search";
     sInput.placeholder = "Search";
@@ -164,7 +185,9 @@
       const k = sInput.value.trim().toLowerCase();
       rows.forEach((r, i) => {
         const c = CONVOS[i];
-        r.hidden = !!k && !(c.name + " " + Lang.pick(c.preview)).toLowerCase().includes(k);
+        r.hidden =
+          !!k &&
+          !(c.name + " " + Lang.pick(c.preview)).toLowerCase().includes(k);
       });
     });
     search.append(sInput);
@@ -261,7 +284,11 @@
       updateBadge();
       mBack.style.visibility = chat ? "visible" : "hidden"; // màn danh sách: không có mũi tên
       mMore.style.visibility = chat ? "visible" : "hidden";
-      mTitle.textContent = d ? "Details" : chat ? CONVOS[cur].name : title || "Messages";
+      mTitle.textContent = d
+        ? "Details"
+        : chat
+          ? CONVOS[cur].name
+          : title || "Messages";
       mMore.classList.toggle("on", d);
     }
     mBack.addEventListener("click", () => {
@@ -369,7 +396,7 @@
         const bub = h("p", "ct-bubble", Lang.pick(f.a));
         inner.append(bub);
         Lang.watch(bub, () => {
-          pill.firstChild.nodeValue = Lang.pick(f.q);   // firstChild là chữ, sticker nằm phía sau nên không mất
+          pill.firstChild.nodeValue = Lang.pick(f.q); // firstChild là chữ, sticker nằm phía sau nên không mất
           bub.textContent = Lang.pick(f.a);
         });
         ans.append(inner);
@@ -410,7 +437,9 @@
         vi: "Vẫn còn tò mò? Cùng trò chuyện nhé — bấm vào đây để xem cách liên hệ.",
       };
       const endBtn = h("button", "ct-bubble ct-me", Lang.pick(INVITE));
-      Lang.watch(endBtn, () => { endBtn.textContent = Lang.pick(INVITE); });
+      Lang.watch(endBtn, () => {
+        endBtn.textContent = Lang.pick(INVITE);
+      });
       endBtn.type = "button";
       endBtn.addEventListener("click", () => toggleDetails(true));
       end.append(endBtn);
@@ -445,9 +474,14 @@
     plus.setAttribute("aria-hidden", "true");
     plus.innerHTML =
       '<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>';
-    const FIELD = { en: "Message · tap to contact me", vi: "Tin nhắn · chạm để liên hệ với mình" };
+    const FIELD = {
+      en: "Message · tap to contact me",
+      vi: "Tin nhắn · chạm để liên hệ với mình",
+    };
     const field = h("button", "ct-comp-field", Lang.pick(FIELD));
-    Lang.watch(field, () => { field.textContent = Lang.pick(FIELD); });
+    Lang.watch(field, () => {
+      field.textContent = Lang.pick(FIELD);
+    });
     field.type = "button";
     field.addEventListener("click", () => toggleDetails(true));
     comp.append(plus, field);

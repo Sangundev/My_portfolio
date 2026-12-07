@@ -1,329 +1,642 @@
 <!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Mac ios</title>
+    <meta
+      name="description"
+      content="Ngoc Sang's design portfolio: website, mobile and branding projects."
+    />
+    <meta name="theme-color" content="#f8f8f8" />
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Mac ios</title>
-  <meta name="description" content="Ngoc Sang's design portfolio: website, mobile and branding projects." />
-  <meta name="theme-color" content="#f8f8f8" />
+    <!-- Chia sẻ mạng xã hội -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="NgocSang Portfolio" />
+    <meta
+      property="og:description"
+      content="Design portfolio: website, mobile and branding projects."
+    />
+    <meta property="og:image" content="assets/menubar/Logo_dark.svg" />
 
-  <!-- Chia sẻ mạng xã hội -->
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="NgocSang Portfolio" />
-  <meta property="og:description" content="Design portfolio: website, mobile and branding projects." />
-  <meta property="og:image" content="assets/menubar/Logo_dark.svg" />
+    <link rel="icon" href="assets/menubar/Logo_dark.svg" type="image/svg+xml" />
 
-  <link rel="icon" href="assets/menubar/Logo_dark.svg" type="image/svg+xml" />
+    <!-- Nạp sớm ảnh nằm trên màn hình đầu tiên -->
+    <link rel="preload" as="image" href="assets/menubar/Logo_dark.svg" />
+    <link rel="preload" as="image" href="assets/folders/folder.webp" />
+    <link
+      rel="preload"
+      as="image"
+      href="assets/wallpapers/wall_3.webp"
+      fetchpriority="high"
+    />
 
-  <!-- Nạp sớm ảnh nằm trên màn hình đầu tiên -->
-  <link rel="preload" as="image" href="assets/menubar/Logo_dark.svg" />
-  <link rel="preload" as="image" href="assets/folders/folder.webp" />
-  <link rel="preload" as="image" href="assets/wallpapers/wall_3.webp" fetchpriority="high" />
+    <!-- Tải ngầm lúc rảnh các app nặng (bấm mở là có ngay, không làm chậm lúc vào trang) -->
+    <link rel="prefetch" as="script" href="js/apps/map-city.js" />
+    <link rel="prefetch" as="script" href="js/apps/map.js" />
+    <link rel="prefetch" as="script" href="js/apps/photos.js" />
+    <link rel="prefetch" as="script" href="js/apps/freeform.js" />
 
-  <!-- Tải ngầm lúc rảnh các app nặng (bấm mở là có ngay, không làm chậm lúc vào trang) -->
-  <link rel="prefetch" as="script" href="js/apps/map-city.js" />
-  <link rel="prefetch" as="script" href="js/apps/map.js" />
-  <link rel="prefetch" as="script" href="js/apps/photos.js" />
-  <link rel="prefetch" as="script" href="js/apps/freeform.js" />
+    <!-- CSS: style.css chứa reset, biến, style chung nên phải nạp đầu tiên -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/menubar.css" />
+    <link rel="stylesheet" href="css/dock.css" />
+    <link rel="stylesheet" href="css/windows.css" />
+    <link rel="stylesheet" href="css/desktop.css" />
+    <link rel="stylesheet" href="css/liquid-glass.css" />
+    <link rel="stylesheet" href="css/sticky-note.css" />
+    <link rel="stylesheet" href="css/app-mode.css" />
+    <link rel="stylesheet" href="css/apps/photos.css" />
+    <link rel="stylesheet" href="css/apps/doc.css" />
+    <link rel="stylesheet" href="css/apps/spotify.css" />
 
-  <!-- CSS: style.css chứa reset, biến, style chung nên phải nạp đầu tiên -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css" />
-  <link rel="stylesheet" href="css/menubar.css" />
-  <link rel="stylesheet" href="css/dock.css" />
-  <link rel="stylesheet" href="css/windows.css" />
-  <link rel="stylesheet" href="css/desktop.css" />
-  <link rel="stylesheet" href="css/liquid-glass.css" />
-  <link rel="stylesheet" href="css/sticky-note.css" />
-  <link rel="stylesheet" href="css/app-mode.css" />
-  <link rel="stylesheet" href="css/apps/photos.css" />
-  <link rel="stylesheet" href="css/apps/doc.css" />
-  <link rel="stylesheet" href="css/apps/spotify.css" />
+    <!-- CSS của từng app (nạp sau windows.css) -->
+    <link rel="stylesheet" href="css/apps/finder.css" />
+    <link rel="stylesheet" href="css/apps/folders.css" />
+    <link rel="stylesheet" href="css/apps/about.css" />
+    <link rel="stylesheet" href="css/apps/messages.css" />
+    <link rel="stylesheet" href="css/apps/contact.css" />
+    <link rel="stylesheet" href="css/apps/map.css" />
+    <link rel="stylesheet" href="css/apps/freeform.css" />
+    <link rel="stylesheet" href="css/apps/lang.css" />
+    <!-- <link rel="stylesheet" href="css/apps/trash.css" /> -->
 
-  <!-- CSS của từng app (nạp sau windows.css) -->
-  <link rel="stylesheet" href="css/apps/finder.css" />
-  <link rel="stylesheet" href="css/apps/folders.css" />
-  <link rel="stylesheet" href="css/apps/about.css" />
-  <link rel="stylesheet" href="css/apps/messages.css" />
-  <link rel="stylesheet" href="css/apps/contact.css" />
-  <link rel="stylesheet" href="css/apps/map.css" />
-  <link rel="stylesheet" href="css/apps/freeform.css" />
-  <link rel="stylesheet" href="css/apps/lang.css" />
-  <!-- <link rel="stylesheet" href="css/apps/trash.css" /> -->
-
-  <!-- responsive.css (đã gộp ios.css): nạp CUỐI CÙNG để ghi đè mọi file khác -->
+    <!-- responsive.css (đã gộp ios.css): nạp CUỐI CÙNG để ghi đè mọi file khác -->
     <link rel="stylesheet" href="css/spotlight.css" />
-  <link rel="stylesheet" href="css/dynamic-island.css" />
-  <link rel="stylesheet" href="css/responsive.css" />
+    <link rel="stylesheet" href="css/dynamic-island.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
 
-  <!-- JS: defer = tải song song, chạy đúng thứ tự sau khi parse xong DOM.
+    <!-- JS: defer = tải song song, chạy đúng thứ tự sau khi parse xong DOM.
        Các app đăng ký vào window.WMApps nên phải đứng TRƯỚC window-manager.js -->
-  <script src="js/apps/lang.js" defer></script>
-  <script src="js/clock.js" defer></script>
-  <script src="js/dock.js" defer></script>
-  <script src="js/genie.js" defer></script>
-  <!-- <script src="js/lang.js" defer></script> -->
+    <script src="js/apps/lang.js" defer></script>
+    <script src="js/clock.js" defer></script>
+    <script src="js/dock.js" defer></script>
+    <script src="js/genie.js" defer></script>
+    <!-- <script src="js/lang.js" defer></script> -->
 
-  <script src="js/apps/finder.js" defer></script>
-  <script src="js/apps/folders.js" defer></script>
-  <script src="js/apps/about.js" defer></script>
-  <script src="js/apps/messages.js" defer></script>
-  <script src="js/apps/contact.js" defer></script>
-  <script src="js/apps/doc.js" defer></script>
-  <script src="js/apps/spotify.js" defer></script>
-  <script src="js/apps/translate.js" defer></script>
-  <script src="js/apps/dock-color.js" defer></script>
+    <script src="js/apps/finder.js" defer></script>
+    <script src="js/apps/folders.js" defer></script>
+    <script src="js/apps/about.js" defer></script>
+    <script src="js/apps/messages.js" defer></script>
+    <script src="js/apps/contact.js" defer></script>
+    <script src="js/apps/doc.js" defer></script>
+    <script src="js/apps/spotify.js" defer></script>
+    <script src="js/apps/translate.js" defer></script>
+    <script src="js/apps/dock-color.js" defer></script>
 
+    <script src="js/window-manager.js" defer></script>
+    <script src="js/desktop.js" defer></script>
+    <script src="js/wallpaper.js" defer></script>
+    <script src="js/spotlight.js" defer></script>
+    <script src="js/dynamic-island.js" defer></script>
+    <script src="js/spotify-player.js" defer></script>
+    <!-- <script src="js/apps/tool/build-map-data.mjs" defer></script> -->
+  </head>
 
-  <script src="js/window-manager.js" defer></script>
-  <script src="js/desktop.js" defer></script>
-  <script src="js/wallpaper.js" defer></script>
-  <script src="js/spotlight.js" defer></script>
-  <script src="js/dynamic-island.js" defer></script>
-  <script src="js/spotify-player.js" defer></script>
-  <!-- <script src="js/apps/tool/build-map-data.mjs" defer></script> -->
+  <body>
+    <!-- MENU BAR -->
+    <header id="menubar">
+      <nav class="menubar-left" aria-label="Menu bar">
+        <img
+          src="assets/menubar/Logo_dark.svg"
+          class="logo"
+          alt="Logo"
+          width="32"
+          height="32"
+        />
+        <span class="menu-item active">NgocSang Portfolio</span>
+        <a
+          class="menu-item"
+          href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color: inherit; text-decoration: none"
+          >NgocSang_CV.pdf</a
+        >
+        <span
+          class="menu-item"
+          data-open="contact"
+          role="button"
+          tabindex="0"
+          data-i18n="contact"
+          >Contact</span
+        >
+        <a
+          class="menu-item"
+          href="portfolio.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color: inherit; text-decoration: none"
+          >Portfolio</a
+        >
+        <!-- <span class="menu-item" data-lang-switch role="button" tabindex="0">EN / VI</span> -->
+      </nav>
 
+      <div class="menubar-right">
+        <span
+          class="sb sb-lang"
+          role="button"
+          tabindex="0"
+          data-lang-toggle
+          title="Translate"
+          aria-label="Translate"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="16"
+            height="16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.6"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <path
+              d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M12 5c-.5 3-3 6-7.5 8"
+            />
+            <path d="M12.5 20l4-9 4 9M14 17h5" />
+          </svg>
+        </span>
+        <div class="status-icons" aria-hidden="true">
+          <!-- Battery -->
+          <span class="sb sb-battery">
+            <svg viewBox="0 0 28 13" width="26" height="12">
+              <rect
+                x="0.5"
+                y="0.5"
+                width="24"
+                height="12"
+                rx="4"
+                fill="none"
+                stroke="currentColor"
+                stroke-opacity=".4"
+              />
+              <rect
+                x="2"
+                y="2"
+                width="21"
+                height="9"
+                rx="2.6"
+                fill="currentColor"
+              />
+              <path
+                d="M26 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1S26.9 4.7 26 4.4z"
+                fill="currentColor"
+                fill-opacity=".45"
+              />
+            </svg>
+          </span>
+          <!-- Wi-Fi -->
+          <span class="sb sb-wifi">
+            <svg
+              viewBox="0 0 20 15"
+              width="18"
+              height="14"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.2"
+              stroke-linecap="round"
+            >
+              <path d="M2.22 5.72A11 11 0 0 1 17.78 5.72" />
+              <path d="M5.05 8.55A7 7 0 0 1 14.95 8.55" />
+              <path
+                d="M10 13.5L7.88 11.38A3 3 0 0 1 12.12 11.38Z"
+                fill="currentColor"
+                stroke-width="1"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <!-- Spotlight -->
+          <span class="sb sb-search">
+            <svg
+              viewBox="0 0 18 18"
+              width="15"
+              height="15"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.1"
+              stroke-linecap="round"
+            >
+              <circle cx="7.6" cy="7.6" r="5.3" />
+              <path d="M11.6 11.6l4.6 4.6" />
+            </svg>
+          </span>
+          <!-- Control Center -->
+          <span class="sb sb-cc">
+            <svg
+              viewBox="0 0 18 15"
+              width="16"
+              height="13"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.4"
+            >
+              <rect x="0.7" y="0.7" width="16.6" height="5.8" rx="2.9" />
+              <circle
+                cx="14.4"
+                cy="3.6"
+                r="1.9"
+                fill="currentColor"
+                stroke="none"
+              />
+              <rect x="0.7" y="8.5" width="16.6" height="5.8" rx="2.9" />
+              <circle
+                cx="3.6"
+                cy="11.4"
+                r="1.9"
+                fill="currentColor"
+                stroke="none"
+              />
+            </svg>
+          </span>
+          <!-- Siri -->
+          <span class="sb sb-siri">
+            <svg viewBox="0 0 20 20" width="16" height="16">
+              <defs>
+                <clipPath id="siriClip">
+                  <circle cx="10" cy="10" r="9" />
+                </clipPath>
+                <filter
+                  id="siriBlur"
+                  x="-50%"
+                  y="-50%"
+                  width="200%"
+                  height="200%"
+                >
+                  <feGaussianBlur stdDeviation="1.6" />
+                </filter>
+                <radialGradient id="siriBase" cx=".5" cy=".5" r=".6">
+                  <stop offset="0" stop-color="#2b1b6b" />
+                  <stop offset="1" stop-color="#0b0620" />
+                </radialGradient>
+                <radialGradient id="siriGloss" cx=".35" cy=".25" r=".7">
+                  <stop offset="0" stop-color="#fff" stop-opacity=".55" />
+                  <stop offset="1" stop-color="#fff" stop-opacity="0" />
+                </radialGradient>
+              </defs>
+              <g clip-path="url(#siriClip)">
+                <circle cx="10" cy="10" r="9" fill="url(#siriBase)" />
+                <g filter="url(#siriBlur)">
+                  <ellipse
+                    cx="6"
+                    cy="12"
+                    rx="6"
+                    ry="4"
+                    fill="#ff3ea5"
+                    transform="rotate(-30 6 12)"
+                  />
+                  <ellipse
+                    cx="14"
+                    cy="7"
+                    rx="6"
+                    ry="4"
+                    fill="#2fd0ff"
+                    transform="rotate(-30 14 7)"
+                  />
+                  <ellipse cx="13" cy="14" rx="4" ry="3" fill="#7a5cff" />
+                  <ellipse
+                    cx="10"
+                    cy="10"
+                    rx="4"
+                    ry="2"
+                    fill="#fff"
+                    opacity=".9"
+                    transform="rotate(-30 10 10)"
+                  />
+                </g>
+                <circle cx="10" cy="10" r="9" fill="url(#siriGloss)" />
+              </g>
+              <circle
+                cx="10"
+                cy="10"
+                r="8.7"
+                fill="none"
+                stroke="#fff"
+                stroke-opacity=".35"
+                stroke-width=".6"
+              />
+            </svg>
+          </span>
+        </div>
+        <time id="clock"></time>
+      </div>
+    </header>
 
-</head>
+    <!-- DESKTOP -->
+    <main id="desktop">
+      <!-- Welcome -->
+      <section class="welcome">
+        <p class="welcome-sub" data-i18n="welcome_sub">Welcome to</p>
+        <h1 class="welcome-title" data-i18n="welcome_title">My Space</h1>
 
-<body>
+        <!-- Spotlight: gõ tên dự án / app để mở nhanh -->
+        <div class="spotlight" role="search">
+          <label class="spotlight-bar">
+            <svg
+              viewBox="0 0 18 18"
+              width="16"
+              height="16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="7.6" cy="7.6" r="5.3" />
+              <path d="M11.6 11.6l4.6 4.6" />
+            </svg>
+            <input
+              id="spotlight-input"
+              type="text"
+              placeholder="Spotlight Search"
+              autocomplete="off"
+              spellcheck="false"
+              aria-label="Spotlight Search"
+            />
+          </label>
+          <ul
+            id="spotlight-results"
+            class="spotlight-results"
+            role="listbox"
+            hidden
+          ></ul>
+        </div>
+      </section>
 
-  <!-- MENU BAR -->
-  <header id="menubar">
-    <nav class="menubar-left" aria-label="Menu bar">
-      <img src="assets/menubar/Logo_dark.svg" class="logo" alt="Logo" width="32" height="32" />
-      <span class="menu-item active">NgocSang Portfolio</span>
-      <a class="menu-item" href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
-        target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">NgocSang_CV.pdf</a>
-      <span class="menu-item" data-open="contact" role="button" tabindex="0" data-i18n="contact">Contact</span>
-      <a class="menu-item" href="portfolio.html" target="_blank" rel="noopener noreferrer"
-        style="color:inherit;text-decoration:none;">Portfolio</a>
-      <!-- <span class="menu-item" data-lang-switch role="button" tabindex="0">EN / VI</span> -->
+      <!-- Sticky note -->
+      <aside class="sticky-note" aria-label="To do list">
+        <h2 data-i18n="todo_title">NGOC SANG — TO DO</h2>
+        <ul>
+          <li data-i18n="todo1">Become a better designer</li>
+          <li data-i18n="todo2">Get really good at Figma</li>
+          <li data-i18n="todo3">Speak English without overthinking</li>
+          <li data-i18n="todo4">Build something I'm proud of</li>
+          <li data-i18n="todo5">Work with people around the world</li>
+          <li data-i18n="todo6">Make a portfolio people remember</li>
+          <li class="done" data-i18n="todo7">Travel more</li>
+          <li data-i18n="todo8">Drink coffee ☕</li>
+          <li class="done" data-i18n="todo9">
+            Stop saying &ldquo;I'll do it tomorrow&rdquo;
+          </li>
+          <li class="done" data-i18n="todo10">
+            Become the designer I want to be
+          </li>
+        </ul>
+      </aside>
+      <!-- Widgets kính -->
+      <div class="widgets" aria-label="Widgets">
+        <div class="widget widget-clock">
+          <div class="wg-label">Ho Chi Minh City</div>
+          <div class="wg-time" id="wg-time">--:--</div>
+          <div class="wg-date" id="wg-date"></div>
+        </div>
+        <div class="widget widget-cal" id="wg-cal"></div>
+        <button class="widget widget-avail" type="button" data-open="contact">
+          <span class="wg-dot"></span>
+          <span><b>Available for work</b><small>Say hello →</small></span>
+        </button>
+      </div>
+      <!-- Desktop icons -->
+      <div class="desktop-icons">
+        <div
+          class="desk-icon"
+          data-open="website_project"
+          role="button"
+          tabindex="0"
+          style="top: 24px; right: 244px"
+        >
+          <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
+          <span class="label">Website_project</span>
+        </div>
+
+        <div
+          class="desk-icon"
+          data-open="mobile_project"
+          role="button"
+          tabindex="0"
+          style="top: 15%; right: 29%"
+        >
+          <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
+          <span class="label">Mobile_project</span>
+        </div>
+
+        <div
+          class="desk-icon"
+          data-open="branding_project"
+          role="button"
+          tabindex="0"
+          style="top: 50%; right: 18%"
+        >
+          <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
+          <span class="label">Branding_project</span>
+        </div>
+
+        <a
+          class="desk-icon"
+          href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="top: 58%; left: 25%; color: inherit; text-decoration: none"
+        >
+          <img
+            src="assets/folders/pdf.webp"
+            alt=""
+            width="60"
+            height="80"
+            loading="lazy"
+          />
+          <span class="label">NgocSang.pdf</span>
+        </a>
+
+        <div
+          class="desk-icon"
+          data-open="about"
+          role="button"
+          tabindex="0"
+          style="bottom: 160px; left: 140px"
+        >
+          <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
+          <span class="label" data-i18n="about">About Me</span>
+        </div>
+
+        <div
+          class="desk-icon"
+          data-open="trash"
+          role="button"
+          tabindex="0"
+          style="bottom: 160px; right: 140px"
+        >
+          <img
+            src="assets/dock/Trashn.webp"
+            alt=""
+            width="80"
+            height="80"
+            loading="lazy"
+          />
+          <span class="label" data-i18n="trash">Trash</span>
+        </div>
+      </div>
+    </main>
+    <!-- DOCK -->
+    <nav id="dock" aria-label="Dock">
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="finder"
+        title="Finder"
+      >
+        <img src="assets/dock/Finder.webp" alt="" decoding="async" />
+      </div>
+      <!-- <div class="dock-icon" role="button" tabindex="0" data-open="website_project" title="Website_project"><img
+        src="assets/dock/Folder.webp" alt="" decoding="async" /></div> -->
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="messages"
+        title="Messages"
+      >
+        <img src="assets/dock/Messages.webp" alt="" decoding="async" />
+      </div>
+      <!-- <div class="dock-icon" role="button" tabindex="0" title="Mail"><img src="assets/dock/Mail.webp" alt=""
+        decoding="async" /></div> -->
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="contact"
+        title="Contact"
+      >
+        <img src="assets/dock/contacts.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="map"
+        title="Maps"
+      >
+        <img src="assets/dock/Maps.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="photos"
+        title="Photos"
+      >
+        <img src="assets/dock/Photos.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="notes"
+        title="Notes"
+      >
+        <img src="assets/dock/Notes.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="freeform"
+        title="Freeform"
+      >
+        <img src="assets/dock/Freeform.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        title="Safari"
+        title="Illustrator"
+        data-href="portfolio.html"
+      >
+        <img src="assets/dock/Safari.webp" alt="" decoding="async" />
+      </div>
+
+      <div class="dock-sep" role="separator"></div>
+
+      <!-- <div class="dock-icon" role="button" tabindex="0" title="WPS Office"><img src="assets/dock/Wps.webp" alt=""
+        decoding="async" /></div> -->
+      <div class="dock-icon" role="button" tabindex="0" title="VS Code">
+        <img src="assets/dock/Vs.webp" alt="" decoding="async" />
+      </div>
+      <div class="dock-icon" role="button" tabindex="0" title="Framer">
+        <img src="assets/dock/Framer.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="branding_project"
+        title="Figma"
+      >
+        <img src="assets/dock/Figma.webp" alt="" decoding="async" />
+      </div>
+      <div class="dock-icon" role="button" tabindex="0" title="Illustrator">
+        <img src="assets/dock/aiAi.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        title="Photoshop"
+        data-href="https://sangundev.github.io/Showcase/home/other"
+      >
+        <img src="assets/dock/Ps.webp" alt="" decoding="async" />
+      </div>
+
+      <div class="dock-sep" role="separator"></div>
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-lang-toggle
+        title="Translate"
+      >
+        <img src="assets/dock/Translate.webp" alt="" decoding="async" />
+      </div>
+      <div
+        class="dock-icon"
+        role="button"
+        data-open="spotify"
+        tabindex="0"
+        title="Spotify"
+      >
+        <img src="assets/dock/Spotify.webp" alt="" decoding="async" />
+      </div>
+
+      <div
+        class="dock-icon"
+        role="button"
+        tabindex="0"
+        data-open="trash"
+        title="Trash"
+      >
+        <img src="assets/dock/Trash0.webp" alt="" decoding="async" />
+      </div>
     </nav>
 
-    <div class="menubar-right">
-      <span class="sb sb-lang" role="button" tabindex="0" data-lang-toggle title="Translate" aria-label="Translate">
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6"
-          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M4 5h9M8.5 3v2M6 5c.5 3 2.5 5.5 5.5 7M12 5c-.5 3-3 6-7.5 8" />
-          <path d="M12.5 20l4-9 4 9M14 17h5" />
-        </svg>
-      </span>
-      <div class="status-icons" aria-hidden="true">
-        <!-- Battery -->
-        <span class="sb sb-battery">
-          <svg viewBox="0 0 28 13" width="26" height="12">
-            <rect x="0.5" y="0.5" width="24" height="12" rx="4" fill="none" stroke="currentColor" stroke-opacity=".4" />
-            <rect x="2" y="2" width="21" height="9" rx="2.6" fill="currentColor" />
-            <path d="M26 4.4v4.2c.9-.3 1.5-1.1 1.5-2.1S26.9 4.7 26 4.4z" fill="currentColor" fill-opacity=".45" />
-          </svg>
-        </span>
-        <!-- Wi-Fi -->
-        <span class="sb sb-wifi">
-          <svg viewBox="0 0 20 15" width="18" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round">
-            <path d="M2.22 5.72A11 11 0 0 1 17.78 5.72" />
-            <path d="M5.05 8.55A7 7 0 0 1 14.95 8.55" />
-            <path d="M10 13.5L7.88 11.38A3 3 0 0 1 12.12 11.38Z" fill="currentColor" stroke-width="1"
-              stroke-linejoin="round" />
-          </svg>
-        </span>
-        <!-- Spotlight -->
-        <span class="sb sb-search">
-          <svg viewBox="0 0 18 18" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.1"
-            stroke-linecap="round">
-            <circle cx="7.6" cy="7.6" r="5.3" />
-            <path d="M11.6 11.6l4.6 4.6" />
-          </svg>
-        </span>
-        <!-- Control Center -->
-        <span class="sb sb-cc">
-          <svg viewBox="0 0 18 15" width="16" height="13" fill="none" stroke="currentColor" stroke-width="1.4">
-            <rect x="0.7" y="0.7" width="16.6" height="5.8" rx="2.9" />
-            <circle cx="14.4" cy="3.6" r="1.9" fill="currentColor" stroke="none" />
-            <rect x="0.7" y="8.5" width="16.6" height="5.8" rx="2.9" />
-            <circle cx="3.6" cy="11.4" r="1.9" fill="currentColor" stroke="none" />
-          </svg>
-        </span>
-        <!-- Siri -->
-        <span class="sb sb-siri">
-          <svg viewBox="0 0 20 20" width="16" height="16">
-            <defs>
-              <clipPath id="siriClip"><circle cx="10" cy="10" r="9" /></clipPath>
-              <filter id="siriBlur" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="1.6" />
-              </filter>
-              <radialGradient id="siriBase" cx=".5" cy=".5" r=".6">
-                <stop offset="0" stop-color="#2b1b6b" />
-                <stop offset="1" stop-color="#0b0620" />
-              </radialGradient>
-              <radialGradient id="siriGloss" cx=".35" cy=".25" r=".7">
-                <stop offset="0" stop-color="#fff" stop-opacity=".55" />
-                <stop offset="1" stop-color="#fff" stop-opacity="0" />
-              </radialGradient>
-            </defs>
-            <g clip-path="url(#siriClip)">
-              <circle cx="10" cy="10" r="9" fill="url(#siriBase)" />
-              <g filter="url(#siriBlur)">
-                <ellipse cx="6" cy="12" rx="6" ry="4" fill="#ff3ea5" transform="rotate(-30 6 12)" />
-                <ellipse cx="14" cy="7" rx="6" ry="4" fill="#2fd0ff" transform="rotate(-30 14 7)" />
-                <ellipse cx="13" cy="14" rx="4" ry="3" fill="#7a5cff" />
-                <ellipse cx="10" cy="10" rx="4" ry="2" fill="#fff" opacity=".9" transform="rotate(-30 10 10)" />
-              </g>
-              <circle cx="10" cy="10" r="9" fill="url(#siriGloss)" />
-            </g>
-            <circle cx="10" cy="10" r="8.7" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width=".6" />
-          </svg>
-        </span>
-      </div>
-      <time id="clock"></time>
-    </div>
-  </header>
+    <!-- WINDOWS: tạo động bởi js/window-manager.js -->
+    <div id="windows"></div>
 
-  <!-- DESKTOP -->
-  <main id="desktop">
-
-    <!-- Welcome -->
-    <section class="welcome">
-      <p class="welcome-sub" data-i18n="welcome_sub">Welcome to</p>
-      <h1 class="welcome-title" data-i18n="welcome_title">My Space</h1>
-
-      <!-- Spotlight: gõ tên dự án / app để mở nhanh -->
-      <div class="spotlight" role="search">
-        <label class="spotlight-bar">
-          <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" aria-hidden="true">
-            <circle cx="7.6" cy="7.6" r="5.3" />
-            <path d="M11.6 11.6l4.6 4.6" />
-          </svg>
-          <input id="spotlight-input" type="text" placeholder="Spotlight Search" autocomplete="off"
-            spellcheck="false" aria-label="Spotlight Search" />
-        </label>
-        <ul id="spotlight-results" class="spotlight-results" role="listbox" hidden></ul>
-      </div>
-    </section>
-
-    <!-- Sticky note -->
-    <aside class="sticky-note" aria-label="To do list">
-      <h2 data-i18n="todo_title">NGOC SANG — TO DO</h2>
-      <ul>
-        <li data-i18n="todo1">Become a better designer</li>
-        <li data-i18n="todo2">Get really good at Figma</li>
-        <li data-i18n="todo3">Speak English without overthinking</li>
-        <li data-i18n="todo4">Build something I'm proud of</li>
-        <li data-i18n="todo5">Work with people around the world</li>
-        <li data-i18n="todo6">Make a portfolio people remember</li>
-        <li class="done" data-i18n="todo7">Travel more</li>
-        <li data-i18n="todo8">Drink coffee ☕</li>
-        <li class="done" data-i18n="todo9">Stop saying &ldquo;I'll do it tomorrow&rdquo;</li>
-        <li class="done" data-i18n="todo10">Become the designer I want to be</li>
-      </ul>
-    </aside>
-        <!-- Widgets kính -->
-    <div class="widgets" aria-label="Widgets">
-      <div class="widget widget-clock">
-        <div class="wg-label">Ho Chi Minh City</div>
-        <div class="wg-time" id="wg-time">--:--</div>
-        <div class="wg-date" id="wg-date"></div>
-      </div>
-      <div class="widget widget-cal" id="wg-cal"></div>
-      <button class="widget widget-avail" type="button" data-open="contact">
-        <span class="wg-dot"></span>
-        <span><b>Available for work</b><small>Say hello →</small></span>
-      </button>
-    </div>
-    <!-- Desktop icons -->
-    <div class="desktop-icons">
-
-      <div class="desk-icon" data-open="website_project" role="button" tabindex="0" style="top:24px; right:244px;">
-        <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
-        <span class="label">Website_project</span>
-      </div>
-
-      <div class="desk-icon" data-open="mobile_project" role="button" tabindex="0" style="top:15%; right:29%;">
-        <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
-        <span class="label">Mobile_project</span>
-      </div>
-
-      <div class="desk-icon" data-open="branding_project" role="button" tabindex="0" style="top:50%; right:18%;">
-        <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
-        <span class="label">Branding_project</span>
-      </div>
-
-      <a class="desk-icon" href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
-        target="_blank" rel="noopener noreferrer" style="top:58%; left:25%; color:inherit; text-decoration:none;">
-        <img src="assets/folders/pdf.webp" alt="" width="60" height="80" loading="lazy" />
-        <span class="label">NgocSang.pdf</span>
-      </a>
-
-      <div class="desk-icon" data-open="about" role="button" tabindex="0" style="bottom:160px; left:140px;">
-        <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
-        <span class="label" data-i18n="about">About Me</span>
-      </div>
-
-      <div class="desk-icon" data-open="trash" role="button" tabindex="0" style="bottom:160px; right:140px;">
-        <img src="assets/dock/Trashn.webp" alt="" width="80" height="80" loading="lazy" />
-        <span class="label" data-i18n="trash">Trash</span>
-      </div>
-    </div>
-  </main>
-  <!-- DOCK -->
-  <nav id="dock" aria-label="Dock">
-    <div class="dock-icon" role="button" tabindex="0" data-open="finder" title="Finder"><img
-        src="assets/dock/Finder.webp" alt="" decoding="async" /></div>
-    <!-- <div class="dock-icon" role="button" tabindex="0" data-open="website_project" title="Website_project"><img
-        src="assets/dock/Folder.webp" alt="" decoding="async" /></div> -->
-    <div class="dock-icon" role="button" tabindex="0" data-open="messages" title="Messages"><img
-        src="assets/dock/Messages.webp" alt="" decoding="async" /></div>
-    <!-- <div class="dock-icon" role="button" tabindex="0" title="Mail"><img src="assets/dock/Mail.webp" alt=""
-        decoding="async" /></div> -->
-    <div class="dock-icon" role="button" tabindex="0" data-open="contact" title="Contact"><img
-        src="assets/dock/contacts.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" data-open="map" title="Maps"><img src="assets/dock/Maps.webp"
-        alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" data-open="photos" title="Photos"><img
-        src="assets/dock/Photos.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" data-open="notes" title="Notes"><img src="assets/dock/Notes.webp"
-        alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" data-open="freeform" title="Freeform"><img
-        src="assets/dock/Freeform.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Safari" title="Illustrator" data-href="portfolio.html"><img
-        src="assets/dock/Safari.webp" alt="" decoding="async" /></div>
-
-    <div class="dock-sep" role="separator"></div>
-
-    <!-- <div class="dock-icon" role="button" tabindex="0" title="WPS Office"><img src="assets/dock/Wps.webp" alt=""
-        decoding="async" /></div> -->
-    <div class="dock-icon" role="button" tabindex="0" title="VS Code"><img src="assets/dock/Vs.webp" alt=""
-        decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Framer"><img src="assets/dock/Framer.webp" alt=""
-        decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" data-open="branding_project" title="Figma"><img
-        src="assets/dock/Figma.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Illustrator"><img src="assets/dock/aiAi.webp" alt=""
-        decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Photoshop" data-href="https://sangundev.github.io/Showcase/home/other"><img src="assets/dock/Ps.webp" alt=""
-        decoding="async" /></div>
-
-    <div class="dock-sep" role="separator"></div>
-        <div class="dock-icon" role="button" tabindex="0" data-lang-toggle title="Translate"><img
-        src="assets/dock/Translate.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" data-open="spotify" tabindex="0" title="Spotify"><img
-        src="assets/dock/Spotify.webp" alt="" decoding="async" /></div>
-
-    <div class="dock-icon" role="button" tabindex="0" data-open="trash" title="Trash"><img src="assets/dock/Trash0.webp"
-        alt="" decoding="async" /></div>
-  </nav>
-
-  <!-- WINDOWS: tạo động bởi js/window-manager.js -->
-  <div id="windows"></div>
-
-
-
-  <noscript>Please enable JavaScript to open the folders and windows on this portfolio.</noscript>
-</body>
-
+    <noscript
+      >Please enable JavaScript to open the folders and windows on this
+      portfolio.</noscript
+    >
+  </body>
 </html>

@@ -12,11 +12,17 @@
   word-break: normal;
 }
 
-.desktop-icons.is-responsive.is-small { column-gap: 12px; }
+.desktop-icons.is-responsive.is-small {
+  column-gap: 12px;
+}
 
 /* 2. Điện thoại: chừa chỗ thanh home, Welcome nằm trong cột cuộn */
-#desktop.is-phone { --dock-space: calc(120px + env(safe-area-inset-bottom, 0px)); }
-#desktop.is-phone .welcome { position: relative; }
+#desktop.is-phone {
+  --dock-space: calc(120px + env(safe-area-inset-bottom, 0px));
+}
+#desktop.is-phone .welcome {
+  position: relative;
+}
 
 /* 3. Vùng an toàn (tai thỏ / thanh home) + chiều cao menubar khớp menubar.css */
 :root {
@@ -28,7 +34,8 @@
 @media (max-width: 480px) { :root { --menubar-h: 30px; } } */
 
 @media (max-width: 768px) {
-  html, body {
+  html,
+  body {
     height: 100%;
     overflow: hidden;
     overscroll-behavior: none;
@@ -40,88 +47,171 @@
     padding-top: var(--safe-top);
   }
 
-  #desktop { top: calc(var(--menubar-h) + var(--safe-top)); }
-  .group-overlay { inset: calc(var(--menubar-h) + var(--safe-top)) 0 0; }
+  #desktop {
+    top: calc(var(--menubar-h) + var(--safe-top));
+  }
+  .group-overlay {
+    inset: calc(var(--menubar-h) + var(--safe-top)) 0 0;
+  }
 
-  #dock { margin-bottom: var(--safe-bottom); }
+  #dock {
+    margin-bottom: var(--safe-bottom);
+  }
 
   /* Cửa sổ không bị thanh home của iPhone che */
-  .win { height: calc(100% - 12px - env(safe-area-inset-bottom, 0px)) !important; }
+  .win {
+    height: calc(100% - 12px - env(safe-area-inset-bottom, 0px)) !important;
+  }
 }
 
 /* 4. Cảm ứng (iPad / iPhone): vùng chạm to hơn */
 @media (pointer: coarse) {
-  .rs.n, .rs.s { height: 16px; }
-  .rs.e, .rs.w { width: 16px; }
-  .rs.ne, .rs.nw, .rs.se, .rs.sw { width: 28px; height: 28px; }
+  .rs.n,
+  .rs.s {
+    height: 16px;
+  }
+  .rs.e,
+  .rs.w {
+    width: 16px;
+  }
+  .rs.ne,
+  .rs.nw,
+  .rs.se,
+  .rs.sw {
+    width: 28px;
+    height: 28px;
+  }
 
-  .lights { gap: 10px; }
-  .light { position: relative; }
-  .light::before { content: ""; position: absolute; inset: -9px; }
+  .lights {
+    gap: 10px;
+  }
+  .light {
+    position: relative;
+  }
+  .light::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+  }
 }
 
 /* 5. Giao diện iOS cho tablet + điện thoại (trước đây là css/ios.css) */
 
-@media (max-width:1024px){
-  :root{ --mb-h:34px; --menubar-h:34px; }
+@media (max-width: 1024px) {
+  :root {
+    --mb-h: 34px;
+    --menubar-h: 34px;
+  }
 
   /* menu bar -> status bar iOS: giờ bên trái, icon bên phải */
-  #menubar{
-    background:transparent; border:0;
-    -webkit-backdrop-filter:none; backdrop-filter:none;
-    padding-left:26px; padding-right:26px;   /* không dùng "padding:0 26px" vì sẽ đè padding-top (vùng an toàn) */
-    color:#fff;
+  #menubar {
+    background: transparent;
+    border: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    padding-left: 26px;
+    padding-right: 26px; /* không dùng "padding:0 26px" vì sẽ đè padding-top (vùng an toàn) */
+    color: #fff;
   }
-  .menubar-left{ display:none; }
-
-  #menubar .menubar-right{
-    display:flex; width:100%;
-    justify-content:space-between; align-items:center;
-  }
-  #menubar .status-icons{
-    display:flex !important; align-items:center;
-    margin-left:auto; gap:4px;
+  .menubar-left {
+    display: none;
   }
 
-  #clock{ order:-1; color:#fff; font-size:15px; font-weight:600; padding:0; }
-  #clock:hover, .sb:hover{ background:none; }
-  .sb{ color:#fff; padding:0 4px; }
+  #menubar .menubar-right {
+    display: flex;
+    width: 100%;
+    justify-content: space-between;
+    align-items: center;
+  }
+  #menubar .status-icons {
+    display: flex !important;
+    align-items: center;
+    margin-left: auto;
+    gap: 4px;
+  }
+
+  #clock {
+    order: -1;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 600;
+    padding: 0;
+  }
+  #clock:hover,
+  .sb:hover {
+    background: none;
+  }
+  .sb {
+    color: #fff;
+    padding: 0 4px;
+  }
 
   /* chỉ giữ Wi-Fi + pin, ẩn mọi icon khác (Spotlight, Control Center, Siri, ...) */
-  #menubar .status-icons > :not(.sb-wifi):not(.sb-battery){ display:none !important; }
-  #menubar .menubar-right > :not(.status-icons):not(#clock){ display:none !important; }
+  #menubar .status-icons > :not(.sb-wifi):not(.sb-battery) {
+    display: none !important;
+  }
+  #menubar .menubar-right > :not(.status-icons):not(#clock) {
+    display: none !important;
+  }
 
-  #menubar .status-icons .sb-wifi{ order:1; }
-  #menubar .status-icons .sb-battery{ order:2; }
+  #menubar .status-icons .sb-wifi {
+    order: 1;
+  }
+  #menubar .status-icons .sb-battery {
+    order: 2;
+  }
 }
 
-@media (max-width:768px){
-  :root{ --mb-h:44px; --menubar-h:44px; }   /* đặt cả 2 biến để khớp với mục 3 ở trên */
-  #menubar{ padding-left:28px; padding-right:28px; }
+@media (max-width: 768px) {
+  :root {
+    --mb-h: 44px;
+    --menubar-h: 44px;
+  } /* đặt cả 2 biến để khớp với mục 3 ở trên */
+  #menubar {
+    padding-left: 28px;
+    padding-right: 28px;
+  }
 
   /* thanh home indicator */
-  body::after{
-    content:''; position:fixed; bottom:8px; left:50%; width:134px; height:5px; margin-left:-67px;
-    border-radius:3px; background:rgba(255,255,255,.85); z-index:300; pointer-events:none;
+  body::after {
+    content: "";
+    position: fixed;
+    bottom: 8px;
+    left: 50%;
+    width: 134px;
+    height: 5px;
+    margin-left: -67px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: 300;
+    pointer-events: none;
   }
 }
 
 /* Trả lại giao diện desktop khi kéo rộng cửa sổ (đè cả inline style do JS để lại) */
-@media (min-width:1025px){
-  :root{ --mb-h:24px !important; --menubar-h:24px !important; }
-  #menubar{
-    height:24px !important;
-    padding-top:0 !important;
-    padding-left:8px !important; padding-right:8px !important;
+@media (min-width: 1025px) {
+  :root {
+    --mb-h: 24px !important;
+    --menubar-h: 24px !important;
   }
-  #menubar .menubar-left{ display:flex !important; }
-  body::after{ content:none !important; }   /* tắt thanh home indicator */
+  #menubar {
+    height: 24px !important;
+    padding-top: 0 !important;
+    padding-left: 8px !important;
+    padding-right: 8px !important;
+  }
+  #menubar .menubar-left {
+    display: flex !important;
+  }
+  body::after {
+    content: none !important;
+  } /* tắt thanh home indicator */
 }
 @media (max-width: 1100px) {
   :root {
-    --home-bar-h: 5px;        /* cao thanh vuốt */
-    --home-bar-gap: 8px;      /* thanh vuốt cách đáy màn hình */
-    --dock-gap: 10px;         /* khoảng hở giữa dock và thanh vuốt */
+    --home-bar-h: 5px; /* cao thanh vuốt */
+    --home-bar-gap: 8px; /* thanh vuốt cách đáy màn hình */
+    --dock-gap: 10px; /* khoảng hở giữa dock và thanh vuốt */
   }
 
   /* thanh vuốt: ghim sát đáy, có chừa vùng an toàn */
@@ -132,6 +222,9 @@
 
   /* dock: nâng lên trên thanh vuốt một khoảng cố định */
   #dock {
-    bottom: calc(env(safe-area-inset-bottom, 0px) + var(--home-bar-gap) + var(--home-bar-h) + var(--dock-gap));
+    bottom: calc(
+      env(safe-area-inset-bottom, 0px) + var(--home-bar-gap) +
+        var(--home-bar-h) + var(--dock-gap)
+    );
   }
 }

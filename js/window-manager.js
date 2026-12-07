@@ -30,8 +30,6 @@
     cv: "https://drive.google.com/your-cv-link",
   };
 
-
-
   // App rất nhỏ có thể viết thẳng ở đây; còn lại để ở js/apps/*.js
   const APPS = {};
 
@@ -58,8 +56,13 @@
       Promise.resolve(),
     ));
 
-    // Các thư mục này không có cửa sổ riêng: mở Finder và đi thẳng vào thư mục
-   const FINDER_DIRS = ["website_project", "mobile_project", "branding_project", "trash"];
+  // Các thư mục này không có cửa sổ riêng: mở Finder và đi thẳng vào thư mục
+  const FINDER_DIRS = [
+    "website_project",
+    "mobile_project",
+    "branding_project",
+    "trash",
+  ];
 
   const SVG = (p) =>
     `<svg viewBox="0 0 12 12" fill="none" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
@@ -158,7 +161,9 @@
     // báo cho Dynamic Island biết app nào đang mở
     document.dispatchEvent(
       new CustomEvent("wm:change", {
-        detail: { open: [...wins.values()].flatMap((w) => w.tabs.map((t) => t.key)) },
+        detail: {
+          open: [...wins.values()].flatMap((w) => w.tabs.map((t) => t.key)),
+        },
       }),
     );
   };
@@ -496,7 +501,8 @@
     // Finder đang mở sẵn: bảo nó chuyển sang thư mục được yêu cầu
     if (w && arg) {
       const t0 = w.tabs.find((t) => t.key === key);
-      if (t0) t0.body.dispatchEvent(new CustomEvent("finder:goto", { detail: arg }));
+      if (t0)
+        t0.body.dispatchEvent(new CustomEvent("finder:goto", { detail: arg }));
     }
     if (w) {
       if (w.min) restore(w);
@@ -1207,7 +1213,11 @@
       return;
     }
     let open = false;
-    for (const w of wins.values()) if (!w.min) { open = true; break; }
+    for (const w of wins.values())
+      if (!w.min) {
+        open = true;
+        break;
+      }
     document.body.classList.toggle("app-open", open);
   };
   new MutationObserver(syncApp).observe(layer, {
@@ -1324,4 +1334,3 @@
     },
   };
 })();
-

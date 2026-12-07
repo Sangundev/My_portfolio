@@ -15,51 +15,66 @@
 
 /* ---------- 1. TOKENS (dock.css cũng dùng các biến này) ---------- */
 :root {
-  --lg-fill:
-    linear-gradient(135deg, rgba(255,255,255,.26), rgba(255,255,255,.07) 55%, rgba(255,255,255,.15));
-  --lg-edge: rgba(255,255,255,.4);                       /* giữ tên cũ cho dock.css */
-  --lg-shadow: 0 12px 32px rgba(0,0,0,.16), 0 2px 6px rgba(0,0,0,.08);
+  --lg-fill: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.26),
+    rgba(255, 255, 255, 0.07) 55%,
+    rgba(255, 255, 255, 0.15)
+  );
+  --lg-edge: rgba(255, 255, 255, 0.4); /* giữ tên cũ cho dock.css */
+  --lg-shadow: 0 12px 32px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.08);
   --lg-text: #fff;
-  --lg-text-shadow: 0 1px 4px rgba(0,0,0,.35);
+  --lg-text-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
 
   --lg-blur: blur(14px) saturate(180%) brightness(1.06);
   --lg-blur-sm: blur(10px) saturate(170%) brightness(1.05);
-  --lg-rim: linear-gradient(145deg,
-    rgba(255,255,255,.85) 0%,
-    rgba(255,255,255,.14) 28%,
-    rgba(255,255,255,.05) 55%,
-    rgba(255,255,255,.12) 78%,
-    rgba(255,255,255,.55) 100%);
+  --lg-rim: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.14) 28%,
+    rgba(255, 255, 255, 0.05) 55%,
+    rgba(255, 255, 255, 0.12) 78%,
+    rgba(255, 255, 255, 0.55) 100%
+  );
   --lg-spec:
-    inset 1px 1.5px 1px -0.5px rgba(255,255,255,.75),    /* điểm sáng góc trên-trái */
-    inset -1px -1px 1px -0.5px rgba(255,255,255,.35),    /* điểm sáng góc dưới-phải */
-    inset 0 -12px 24px -14px rgba(255,255,255,.28);      /* bóng trong ở đáy */
-  --lg-spring: cubic-bezier(.34, 1.56, .64, 1);
-  --lg-ease: cubic-bezier(.22, .8, .24, 1);
+    inset 1px 1.5px 1px -0.5px rgba(255, 255, 255, 0.75),
+    /* điểm sáng góc trên-trái */ inset -1px -1px 1px -0.5px
+      rgba(255, 255, 255, 0.35),
+    /* điểm sáng góc dưới-phải */ inset 0 -12px 24px -14px
+      rgba(255, 255, 255, 0.28); /* bóng trong ở đáy */
+  --lg-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --lg-ease: cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --lg-fill:
-      linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.04) 55%, rgba(255,255,255,.1));
-    --lg-edge: rgba(255,255,255,.25);
-    --lg-shadow: 0 12px 32px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.25);
-    --lg-blur: blur(16px) saturate(170%) brightness(.98);
+    --lg-fill: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18),
+      rgba(255, 255, 255, 0.04) 55%,
+      rgba(255, 255, 255, 0.1)
+    );
+    --lg-edge: rgba(255, 255, 255, 0.25);
+    --lg-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
+    --lg-blur: blur(16px) saturate(170%) brightness(0.98);
     --lg-spec:
-      inset 1px 1.5px 1px -0.5px rgba(255,255,255,.55),
-      inset -1px -1px 1px -0.5px rgba(255,255,255,.22),
-      inset 0 -12px 24px -14px rgba(255,255,255,.16);
+      inset 1px 1.5px 1px -0.5px rgba(255, 255, 255, 0.55),
+      inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.22),
+      inset 0 -12px 24px -14px rgba(255, 255, 255, 0.16);
   }
 }
 
 /* nền động (wallpaper.js gắn body.wp-dark): kính dịu hơn trên nền tối, bất kể chế độ hệ thống */
 body.wp-dark {
-  --lg-fill:
-    linear-gradient(135deg, rgba(255,255,255,.18), rgba(255,255,255,.04) 55%, rgba(255,255,255,.1));
-  --lg-shadow: 0 12px 32px rgba(0,0,0,.4), 0 2px 6px rgba(0,0,0,.25);
-  --lg-blur: blur(16px) saturate(170%) brightness(.98);
+  --lg-fill: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.18),
+    rgba(255, 255, 255, 0.04) 55%,
+    rgba(255, 255, 255, 0.1)
+  );
+  --lg-shadow: 0 12px 32px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.25);
+  --lg-blur: blur(16px) saturate(170%) brightness(0.98);
 }
-
 
 /* ---------- 2. OVERLAY: blur nằm ở ::before (tránh "backdrop root") ---------- */
 .group-overlay {
@@ -74,28 +89,29 @@ body.wp-dark {
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(20,22,34,.1);                         /* hơi tối đi như iOS khi mở thư mục */
+  background: rgba(20, 22, 34, 0.1); /* hơi tối đi như iOS khi mở thư mục */
   -webkit-backdrop-filter: blur(22px) saturate(125%);
   backdrop-filter: blur(22px) saturate(125%);
-  animation: fade-in .28s ease both;
-  transition: opacity .24s ease;
+  animation: fade-in 0.28s ease both;
+  transition: opacity 0.24s ease;
 }
 
-.group-overlay.is-closing::before { opacity: 0; }
-
+.group-overlay.is-closing::before {
+  opacity: 0;
+}
 
 /* ---------- 3. PANEL NHÓM ---------- */
 .group-panel {
   position: relative;
-  overflow: visible;                  /* để tên thư mục nằm phía trên panel */
+  overflow: visible; /* để tên thư mục nằm phía trên panel */
   padding-top: 26px;
   border-radius: 40px;
   background: var(--lg-fill);
-  border: 1px solid transparent;      /* chỗ cho viền gradient ở ::after, không làm lệch layout */
+  border: 1px solid transparent; /* chỗ cho viền gradient ở ::after, không làm lệch layout */
   box-shadow: var(--lg-spec), var(--lg-shadow);
   -webkit-backdrop-filter: var(--lg-blur);
   backdrop-filter: var(--lg-blur);
-  animation: lg-pop .46s var(--lg-spring) both;
+  animation: lg-pop 0.46s var(--lg-spring) both;
   transform-origin: 50% 60%;
 }
 
@@ -107,12 +123,19 @@ body.wp-dark {
   z-index: 0;
   border-radius: inherit;
   background:
-    radial-gradient(120% 70% at 18% 0%, rgba(255,255,255,.26), transparent 58%),
-    linear-gradient(180deg, rgba(255,255,255,.1), transparent 38%);
+    radial-gradient(
+      120% 70% at 18% 0%,
+      rgba(255, 255, 255, 0.26),
+      transparent 58%
+    ),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.1), transparent 38%);
   pointer-events: none;
 }
 
-.group-panel > * { position: relative; z-index: 1; }
+.group-panel > * {
+  position: relative;
+  z-index: 1;
+}
 
 .group-panel > input.group-title {
   position: absolute;
@@ -126,23 +149,36 @@ body.wp-dark {
   text-shadow: var(--lg-text-shadow);
 }
 
-.group-panel > input.group-title:hover { background: transparent; }
-.group-panel > input.group-title:focus { background: rgba(255,255,255,.18); }
+.group-panel > input.group-title:hover {
+  background: transparent;
+}
+.group-panel > input.group-title:focus {
+  background: rgba(255, 255, 255, 0.18);
+}
 
-.group-item .label { color: var(--lg-text); text-shadow: var(--lg-text-shadow); }
+.group-item .label {
+  color: var(--lg-text);
+  text-shadow: var(--lg-text-shadow);
+}
 
 @keyframes lg-pop {
-  from { opacity: 0; transform: scale(.86); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 /* ---------- 3b. CLASS KÍNH DÙNG CHUNG (widget, thanh Spotlight...) ---------- */
-.lg{
-  position:relative;
-  background:var(--lg-fill);
-  border:1px solid transparent;
-  box-shadow:var(--lg-spec),var(--lg-shadow);
-  -webkit-backdrop-filter:var(--lg-blur);
-  backdrop-filter:var(--lg-blur);
+.lg {
+  position: relative;
+  background: var(--lg-fill);
+  border: 1px solid transparent;
+  box-shadow: var(--lg-spec), var(--lg-shadow);
+  -webkit-backdrop-filter: var(--lg-blur);
+  backdrop-filter: var(--lg-blur);
 }
 
 /* ---------- 4. VIỀN SÁNG (specular rim) dùng chung ---------- */
@@ -156,13 +192,16 @@ body.wp-dark {
   padding: 1px;
   border-radius: inherit;
   background: var(--lg-rim);
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
-  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
   mask-composite: exclude;
   pointer-events: none;
 }
-
 
 /* ---------- 5. TILE NHÓM TRÊN DESKTOP + Ô GỘP ---------- */
 .desk-group .group-tile {
@@ -170,25 +209,30 @@ body.wp-dark {
   background: var(--lg-fill);
   border: 1px solid transparent;
   border-radius: 28%;
-  box-shadow: var(--lg-spec), 0 6px 16px rgba(0,0,0,.14);
+  box-shadow:
+    var(--lg-spec),
+    0 6px 16px rgba(0, 0, 0, 0.14);
   -webkit-backdrop-filter: var(--lg-blur-sm);
   backdrop-filter: var(--lg-blur-sm);
-  transition: transform .35s var(--lg-spring), box-shadow .25s ease;
+  transition:
+    transform 0.35s var(--lg-spring),
+    box-shadow 0.25s ease;
 }
 
 /* nhấn: lún xuống rồi bật lại kiểu lò xo */
-.desk-group:active .group-tile { transform: scale(.94); }
+.desk-group:active .group-tile {
+  transform: scale(0.94);
+}
 
 .desk-icon.merge-target::after {
-  background: rgba(255,255,255,.24);
+  background: rgba(255, 255, 255, 0.24);
   outline: 0;
-  border: 1px solid rgba(255,255,255,.6);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   border-radius: 28%;
   box-shadow: var(--lg-spec);
   -webkit-backdrop-filter: blur(8px) saturate(160%);
   backdrop-filter: blur(8px) saturate(160%);
 }
-
 
 /* ---------- 6. DẤU TRỪ KIỂU GLASS + NHÃN KHI KÉO ---------- */
 .desktop-edit-mode :is(.desk-icon, .group-item)::before {
@@ -199,15 +243,19 @@ body.wp-dark {
   height: 22px;
   font: 500 17px/20px var(--ui-font);
   color: #fff;
-  text-shadow: 0 1px 2px rgba(0,0,0,.35);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
   background:
-    radial-gradient(circle at 30% 20%, rgba(255,255,255,.5), transparent 55%),
-    linear-gradient(145deg, rgba(110,110,125,.5), rgba(40,40,55,.42));
-  border: 1px solid rgba(255,255,255,.55);
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(255, 255, 255, 0.5),
+      transparent 55%
+    ),
+    linear-gradient(145deg, rgba(110, 110, 125, 0.5), rgba(40, 40, 55, 0.42));
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    inset 1px 1.5px 1px -0.5px rgba(255,255,255,.8),
-    inset -1px -1px 1px -0.5px rgba(255,255,255,.3),
-    0 3px 8px rgba(0,0,0,.25);
+    inset 1px 1.5px 1px -0.5px rgba(255, 255, 255, 0.8),
+    inset -1px -1px 1px -0.5px rgba(255, 255, 255, 0.3),
+    0 3px 8px rgba(0, 0, 0, 0.25);
   -webkit-backdrop-filter: blur(8px) saturate(180%);
   backdrop-filter: blur(8px) saturate(180%);
 }
@@ -215,28 +263,34 @@ body.wp-dark {
 .desk-icon:focus-visible .label {
   padding: 1px 8px;
   border-radius: 999px;
-  background: rgba(255,255,255,.3);
+  background: rgba(255, 255, 255, 0.3);
   box-shadow: var(--lg-spec);
 }
 
-
 /* ---------- 7. NỀN TỐI: chữ icon + Welcome chuyển trắng (class do wallpaper.js gắn) ---------- */
 .desk-icon .label,
-.welcome { transition: color .5s ease; }
+.welcome {
+  transition: color 0.5s ease;
+}
 
 body.wp-dark .desk-icon .label,
 body.wp-dark .welcome {
   color: #fff;
-  text-shadow: 0 1px 3px rgba(0,0,0,.45);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
 }
-
 
 /* ---------- 8. MƯỢT ---------- */
 /* (đã bỏ backface-visibility: hidden: mục 10 vốn đặt lại visible nên rule này không có tác dụng) */
-.desk-icon { contain: layout style; }
+.desk-icon {
+  contain: layout style;
+}
 .desk-icon.dragging,
-.group-item.dragging { will-change: translate, scale; }
-.sticky-note.is-dragging { will-change: translate, scale, rotate; }
+.group-item.dragging {
+  will-change: translate, scale;
+}
+.sticky-note.is-dragging {
+  will-change: translate, scale, rotate;
+}
 
 .desk-icon.dragging > img {
   box-shadow: none;
@@ -247,15 +301,26 @@ body.wp-dark .welcome {
 .desk-icon.dragging > .group-tile {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: linear-gradient(135deg, rgba(255,255,255,.38), rgba(255,255,255,.18));
-  box-shadow: var(--lg-spec), 0 12px 22px rgba(0,0,0,.2);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.38),
+    rgba(255, 255, 255, 0.18)
+  );
+  box-shadow:
+    var(--lg-spec),
+    0 12px 22px rgba(0, 0, 0, 0.2);
 }
 
-
 /* ---------- 9. FALLBACK ---------- */
-@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .group-panel { background: rgba(110,110,125,.85); }
-  .desk-group .group-tile { background: rgba(140,140,170,.35); }
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .group-panel {
+    background: rgba(110, 110, 125, 0.85);
+  }
+  .desk-group .group-tile {
+    background: rgba(140, 140, 170, 0.35);
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -267,22 +332,38 @@ body.wp-dark .welcome {
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
-  .group-panel { background: rgba(110,110,125,.92); }
-  .desk-group .group-tile { background: rgba(120,120,140,.7); }
-  .desktop-edit-mode :is(.desk-icon, .group-item)::before { background: rgba(70,70,80,.85); }
+  .group-panel {
+    background: rgba(110, 110, 125, 0.92);
+  }
+  .desk-group .group-tile {
+    background: rgba(120, 120, 140, 0.7);
+  }
+  .desktop-edit-mode :is(.desk-icon, .group-item)::before {
+    background: rgba(70, 70, 80, 0.85);
+  }
 }
 
 @media (prefers-contrast: more) {
-  :root { --lg-rim: linear-gradient(145deg, #fff, rgba(255,255,255,.4) 50%, #fff); }
-  .group-panel { background: rgba(60,60,75,.7); }
+  :root {
+    --lg-rim: linear-gradient(145deg, #fff, rgba(255, 255, 255, 0.4) 50%, #fff);
+  }
+  .group-panel {
+    background: rgba(60, 60, 75, 0.7);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .group-overlay::before { animation: none; transition: none; }
-  .group-panel { animation: none; }
-  .desk-group .group-tile { transition: none; }
+  .group-overlay::before {
+    animation: none;
+    transition: none;
+  }
+  .group-panel {
+    animation: none;
+  }
+  .desk-group .group-tile {
+    transition: none;
+  }
 }
-
 
 /* =========================================================
    10. HOVER / NHẤN: chỉ giữ hiệu ứng nhấc + phóng to icon
@@ -295,12 +376,19 @@ body.wp-dark .welcome {
   border: 0;
   box-shadow: none;
   filter: none;
-  backface-visibility: visible;      /* bỏ lớp vẽ riêng gây khung vuông */
+  backface-visibility: visible; /* bỏ lớp vẽ riêng gây khung vuông */
 }
 
 /* chỉ tắt viền focus khi bấm chuột; bàn phím (:focus-visible) vẫn có dấu hiệu (nhãn nền kính ở mục 6) */
-.desktop-icons .desk-icon:focus:not(:focus-visible) { outline: none; }
-.desktop-icons .desk-icon:focus { background: none; border: 0; box-shadow: none; filter: none; }
+.desktop-icons .desk-icon:focus:not(:focus-visible) {
+  outline: none;
+}
+.desktop-icons .desk-icon:focus {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  filter: none;
+}
 
 /* !important vì rule hover trong desktop.css có độ ưu tiên rất cao */
 .desktop-icons .desk-icon > img,
@@ -313,8 +401,9 @@ body.wp-dark .welcome {
 }
 
 /* ::after chỉ dành cho ô gộp thư mục, còn lại tắt hết */
-.desktop-icons .desk-icon:not(.merge-target)::after { content: none; }
-
+.desktop-icons .desk-icon:not(.merge-target)::after {
+  content: none;
+}
 
 /* =========================================================
    11. (TUỲ CHỌN, CHỈ CHROMIUM) KHÚC XẠ NỀN
@@ -334,8 +423,12 @@ body.wp-dark .welcome {
 ========================================================= */
 @supports (backdrop-filter: url(#x)) {
   html.lg-refract .group-panel {
-    -webkit-backdrop-filter: url(#lg-refract) blur(10px) saturate(180%) brightness(1.06);
+    -webkit-backdrop-filter: url(#lg-refract) blur(10px) saturate(180%)
+      brightness(1.06);
     backdrop-filter: url(#lg-refract) blur(10px) saturate(180%) brightness(1.06);
   }
-  html.lg-refract .desk-icon.dragging > .group-tile { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  html.lg-refract .desk-icon.dragging > .group-tile {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
 }

@@ -11,48 +11,55 @@
    1. TOKEN (màu sáng mặc định; chế độ tối ghi đè bên dưới)
 ========================================================= */
 .win.is-messages {
-  --ct-blue: #2cfcea;                 /* nền bong bóng trả lời + hàng đang chọn (chế độ sáng) */
-  --ct-blue1: #007aff;                /* xanh iOS: link, nút Details */
+  --ct-blue: #2cfcea; /* nền bong bóng trả lời + hàng đang chọn (chế độ sáng) */
+  --ct-blue1: #007aff; /* xanh iOS: link, nút Details */
   --ct-line: #e3e3e6;
   --ct-gray: #8a8a8e;
-  --ct-font: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', system-ui, sans-serif;
+  --ct-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui,
+    sans-serif;
 
   --ct-bg: #fff;
   --ct-tx: #111;
-  --ct-side: rgba(244, 244, 246, .94);
-  --ct-head: rgba(250, 250, 251, .9);
-  --ct-panel: rgba(250, 250, 251, .97);
+  --ct-side: rgba(244, 244, 246, 0.94);
+  --ct-head: rgba(250, 250, 251, 0.9);
+  --ct-panel: rgba(250, 250, 251, 0.97);
   --ct-card: #fff;
   --ct-chip: #ededf0;
   --ct-chip-tx: #333;
-  --ct-hover: rgba(0, 0, 0, .04);
+  --ct-hover: rgba(0, 0, 0, 0.04);
 
-  --ct-pill: #1d1d1f;                 /* nền bong bóng câu hỏi (đen kiểu Apple) */
+  --ct-pill: #1d1d1f; /* nền bong bóng câu hỏi (đen kiểu Apple) */
   --ct-pill-tx: #fff;
-  --ct-reply: var(--ct-blue);         /* nền bong bóng trả lời */
-  --ct-reply-tx: #1d1d1f;             /* chữ trên bong bóng trả lời (nền sáng nên chữ tối) */
-  --ct-tab: var(--ct-blue);           /* nền hội thoại đang chọn ở sidebar */
+  --ct-reply: var(--ct-blue); /* nền bong bóng trả lời */
+  --ct-reply-tx: #1d1d1f; /* chữ trên bong bóng trả lời (nền sáng nên chữ tối) */
+  --ct-tab: var(--ct-blue); /* nền hội thoại đang chọn ở sidebar */
   --ct-tab-tx: #1d1d1f;
 
   /* màn danh sách kiểu iOS */
   --ios-list-bg: linear-gradient(#e8e8ec 0, #f6f6f8 140px, #fff 300px);
   --ios-tx: #000;
   --ios-gray: #8a8a8e;
-  --ios-sep: rgba(60, 60, 67, .2);
+  --ios-sep: rgba(60, 60, 67, 0.2);
   --ios-dot: #007aff;
 
   /* liquid glass */
-  --g-fill: var(--lg-fill, linear-gradient(160deg, rgba(255, 255, 255, .55), rgba(255, 255, 255, .3)));
-  --g-edge: rgba(255, 255, 255, .55);
-  --g-shine: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -2px 4px -2px rgba(255, 255, 255, .35);
-  --g-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+  --g-fill: var(
+    --lg-fill,
+    linear-gradient(160deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.3))
+  );
+  --g-edge: rgba(255, 255, 255, 0.55);
+  --g-shine:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -2px 4px -2px rgba(255, 255, 255, 0.35);
+  --g-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
   --g-blur: blur(22px) saturate(180%);
 
   /* nút kính phẳng (nút toggle sidebar + chip "To:") */
-  --ct-btn-bg: rgba(255, 255, 255, .62);
-  --ct-btn-edge: rgba(255, 255, 255, .7);
-  --ct-btn-hi: inset 0 1px 0 rgba(255, 255, 255, .8);
-  --ct-btn-drop: 0 2px 8px rgba(0, 0, 0, .1);
+  --ct-btn-bg: rgba(255, 255, 255, 0.62);
+  --ct-btn-edge: rgba(255, 255, 255, 0.7);
+  --ct-btn-hi: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  --ct-btn-drop: 0 2px 8px rgba(0, 0, 0, 0.1);
 
   /* thẻ "To:" kiểu #tag của Notes: xám trung tính phẳng */
   --ct-tag-bg: #e5e5ea;
@@ -65,45 +72,51 @@
   .win.is-messages {
     --ct-blue: #0a84ff;
     --ct-gray: #98989d;
-    --ct-line: rgba(255, 255, 255, .12);
+    --ct-line: rgba(255, 255, 255, 0.12);
 
     --ct-bg: #1c1c1e;
     --ct-tx: #f5f5f7;
-    --ct-side: rgba(44, 44, 46, .92);
-    --ct-head: rgba(38, 38, 40, .92);
-    --ct-panel: rgba(44, 44, 46, .97);
+    --ct-side: rgba(44, 44, 46, 0.92);
+    --ct-head: rgba(38, 38, 40, 0.92);
+    --ct-panel: rgba(44, 44, 46, 0.97);
     --ct-card: #2c2c2e;
     --ct-chip: #3a3a3c;
     --ct-chip-tx: #f5f5f7;
-    --ct-hover: rgba(255, 255, 255, .06);
+    --ct-hover: rgba(255, 255, 255, 0.06);
 
-    --ct-reply-tx: #fff;              /* nền xanh đậm => chữ trắng (không cần !important) */
+    --ct-reply-tx: #fff; /* nền xanh đậm => chữ trắng (không cần !important) */
     --ct-tab-tx: #fff;
 
     /* khung cửa sổ (thanh tiêu đề) */
-    --win-bg: rgba(28, 28, 30, .96);
-    --win-bar: rgba(44, 44, 46, .9);
+    --win-bg: rgba(28, 28, 30, 0.96);
+    --win-bar: rgba(44, 44, 46, 0.9);
     --win-tx: #f5f5f7;
-    --win-line: rgba(255, 255, 255, .12);
-    --win-edge: rgba(255, 255, 255, .14);
-    --win-hover: rgba(255, 255, 255, .08);
+    --win-line: rgba(255, 255, 255, 0.12);
+    --win-edge: rgba(255, 255, 255, 0.14);
+    --win-hover: rgba(255, 255, 255, 0.08);
 
     --ios-list-bg: linear-gradient(#1c1c1e 0, #0a0a0b 160px, #000 320px);
     --ios-tx: #fff;
     --ios-gray: #98989d;
-    --ios-sep: rgba(255, 255, 255, .18);
+    --ios-sep: rgba(255, 255, 255, 0.18);
     --ios-dot: #0a84ff;
 
-    --g-fill: linear-gradient(160deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .06));
-    --g-edge: rgba(255, 255, 255, .22);
-    --g-shine: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 -2px 4px -2px rgba(255, 255, 255, .12);
-    --g-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    --g-fill: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.06)
+    );
+    --g-edge: rgba(255, 255, 255, 0.22);
+    --g-shine:
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -2px 4px -2px rgba(255, 255, 255, 0.12);
+    --g-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 
     /* nút kính phẳng: tối, viền mảnh, bóng nhẹ như nút ở Notes */
-    --ct-btn-bg: rgba(44, 44, 46, .7);
-    --ct-btn-edge: rgba(255, 255, 255, .1);
-    --ct-btn-hi: inset 0 1px 0 rgba(255, 255, 255, .07);
-    --ct-btn-drop: 0 2px 6px rgba(0, 0, 0, .3);
+    --ct-btn-bg: rgba(44, 44, 46, 0.7);
+    --ct-btn-edge: rgba(255, 255, 255, 0.1);
+    --ct-btn-hi: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --ct-btn-drop: 0 2px 6px rgba(0, 0, 0, 0.3);
 
     --ct-tag-bg: #3a3a3c;
     --ct-tag-tx: #d1d1d6;
@@ -118,7 +131,9 @@
 ========================================================= */
 .win.is-messages,
 .is-messages .win-body,
-.is-messages .ct-main { background: var(--ct-bg); }
+.is-messages .ct-main {
+  background: var(--ct-bg);
+}
 
 .ct-app {
   position: relative;
@@ -129,12 +144,22 @@
   background: var(--ct-bg);
   color: var(--ct-tx);
 }
-.ct-app [hidden] { display: none !important; }
+.ct-app [hidden] {
+  display: none !important;
+}
 
 /* phần chỉ hiện ở một chế độ: mặc định ẩn, media query bật lại */
-.ct-ios-top, .ct-ios-title, .ct-ios-bar, .ct-dot, .ct-chev,
-.ct-mhead, .ct-comp,
-.ct-seg, .ct-ph { display: none; }
+.ct-ios-top,
+.ct-ios-title,
+.ct-ios-bar,
+.ct-dot,
+.ct-chev,
+.ct-mhead,
+.ct-comp,
+.ct-seg,
+.ct-ph {
+  display: none;
+}
 
 /* =========================================================
    3. SIDEBAR
@@ -150,8 +175,15 @@
   -webkit-backdrop-filter: blur(30px) saturate(180%);
   backdrop-filter: blur(30px) saturate(180%);
 }
-.ct-side-top { flex: none; height: 52px; }   /* chừa chỗ cho 3 nút đèn */
-.ct-list { flex: 1; overflow: hidden; padding: 0 8px; }
+.ct-side-top {
+  flex: none;
+  height: 52px;
+} /* chừa chỗ cho 3 nút đèn */
+.ct-list {
+  flex: 1;
+  overflow: hidden;
+  padding: 0 8px;
+}
 
 /* dòng hội thoại */
 .ct-row {
@@ -167,18 +199,44 @@
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: background .15s;
+  transition: background 0.15s;
 }
-.ct-row:hover { background: var(--ct-hover); }
-.ct-row:focus-visible { outline: 3px solid rgba(10, 122, 255, .45); outline-offset: -3px; }
+.ct-row:hover {
+  background: var(--ct-hover);
+}
+.ct-row:focus-visible {
+  outline: 3px solid rgba(10, 122, 255, 0.45);
+  outline-offset: -3px;
+}
 .ct-row.on,
-.ct-row.on:hover { background: var(--ct-tab); color: var(--ct-tab-tx); }
+.ct-row.on:hover {
+  background: var(--ct-tab);
+  color: var(--ct-tab-tx);
+}
 
-.ct-row-t { flex: 1; min-width: 0; }
-.ct-row-h { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
-.ct-row-h strong { font-weight: 600; }
-.ct-row-h time { font-size: 11px; color: var(--ct-gray); }
-.ct-row-r { display: flex; align-items: center; gap: 2px; flex: none; }
+.ct-row-t {
+  flex: 1;
+  min-width: 0;
+}
+.ct-row-h {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+.ct-row-h strong {
+  font-weight: 600;
+}
+.ct-row-h time {
+  font-size: 11px;
+  color: var(--ct-gray);
+}
+.ct-row-r {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: none;
+}
 .ct-row-t p {
   margin: 1px 0 0;
   font-size: 12px;
@@ -188,7 +246,10 @@
   text-overflow: ellipsis;
 }
 .ct-row.on .ct-row-h time,
-.ct-row.on .ct-row-t p { color: var(--ct-tab-tx); opacity: .85; }
+.ct-row.on .ct-row-t p {
+  color: var(--ct-tab-tx);
+  opacity: 0.85;
+}
 
 .ct-avatar {
   flex: none;
@@ -203,10 +264,24 @@
   font-size: 15px;
   font-weight: 600;
 }
-.ct-avatar.ct-t2 { background: linear-gradient(#ffb36b, #ff8a3d); }
-.ct-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-.ct-row.on .ct-avatar { box-shadow: 0 0 0 2px rgba(255, 255, 255, .55); }
-.ct-big { width: 72px; height: 72px; font-size: 26px; }
+.ct-avatar.ct-t2 {
+  background: linear-gradient(#ffb36b, #ff8a3d);
+}
+.ct-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.ct-row.on .ct-avatar {
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55);
+}
+.ct-big {
+  width: 72px;
+  height: 72px;
+  font-size: 26px;
+}
 
 /* =========================================================
    4. KHUNG CHAT
@@ -253,8 +328,12 @@
   font: 12px var(--ct-font);
   cursor: pointer;
 }
-.ct-details:hover { text-decoration: underline; }
-.ct-sbtoggle { display: none; }                     /* chỉ bật ở desktop */
+.ct-details:hover {
+  text-decoration: underline;
+}
+.ct-sbtoggle {
+  display: none;
+} /* chỉ bật ở desktop */
 .ct-msgs {
   flex: 1;
   min-height: 0;
@@ -263,9 +342,11 @@
   overscroll-behavior: contain;
   padding: 12px 22px 22px;
   outline: none;
-  scrollbar-width: none;                 /* Firefox: ẩn thanh cuộn */
+  scrollbar-width: none; /* Firefox: ẩn thanh cuộn */
 }
-.ct-msgs::-webkit-scrollbar { display: none; }   /* Chrome / Safari: vẫn cuộn bằng chuột và vuốt */
+.ct-msgs::-webkit-scrollbar {
+  display: none;
+} /* Chrome / Safari: vẫn cuộn bằng chuột và vuốt */
 
 .ct-meta {
   display: flex;
@@ -276,10 +357,17 @@
   line-height: 1.45;
   color: var(--ct-gray);
 }
-.ct-meta b { font-weight: 600; }
+.ct-meta b {
+  font-weight: 600;
+}
 
-.ct-item { position: relative; margin-top: 8px; }
-.ct-meta + .ct-item { margin-top: 0; }
+.ct-item {
+  position: relative;
+  margin-top: 8px;
+}
+.ct-meta + .ct-item {
+  margin-top: 0;
+}
 
 /* ----- Câu hỏi (bong bóng nhận, bên trái) ----- */
 .ct-q {
@@ -295,7 +383,9 @@
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.ct-q:focus-visible { outline: none; }
+.ct-q:focus-visible {
+  outline: none;
+}
 
 .ct-pill {
   --bg: var(--ct-pill);
@@ -304,29 +394,42 @@
   padding: 11px 18px;
   border-radius: 20px;
   background: var(--bg);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   color: var(--ct-pill-tx);
   font-size: 15px;
   font-weight: 600;
   line-height: 1.25;
-  transition: background .2s, color .2s, transform .2s;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
 }
 .ct-q:hover .ct-pill,
-.ct-q:focus-visible .ct-pill { color: var(--ct-blue); }        /* rê chuột: chỉ chữ đổi màu, nền giữ đen */
-.ct-q:active .ct-pill { transform: scale(.98); }
-.ct-q:focus-visible .ct-pill { box-shadow: 0 0 0 3px rgba(10, 122, 255, .45); }
+.ct-q:focus-visible .ct-pill {
+  color: var(--ct-blue);
+} /* rê chuột: chỉ chữ đổi màu, nền giữ đen */
+.ct-q:active .ct-pill {
+  transform: scale(0.98);
+}
+.ct-q:focus-visible .ct-pill {
+  box-shadow: 0 0 0 3px rgba(10, 122, 255, 0.45);
+}
 
 /* Đuôi bong bóng chuẩn iOS: ::before là gốc đuôi cùng màu, ::after (màu nền chat) khoét cong phần đuôi.
    Chỉ bong bóng cuối chuỗi mới có class .tail */
 .ct-pill.tail::before,
-.ct-pill.tail::after { content: ''; position: absolute; bottom: 0; }
+.ct-pill.tail::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+}
 .ct-pill.tail::before {
   left: -8px;
   width: 20px;
   height: 20px;
   background: var(--bg);
   border-bottom-right-radius: 15px;
-  transition: background .2s;
+  transition: background 0.2s;
 }
 .ct-pill.tail::after {
   left: -10px;
@@ -345,11 +448,13 @@
   border-radius: 50%;
   background: transparent;
   box-shadow: inset 0 0 0 1.5px var(--ct-gray);
-  transition: background .2s, box-shadow .2s;
+  transition:
+    background 0.2s,
+    box-shadow 0.2s;
 }
 .ct-tog::before,
 .ct-tog::after {
-  content: '';
+  content: "";
   position: absolute;
   left: 50%;
   top: 50%;
@@ -358,36 +463,54 @@
   margin: -1px 0 0 -5px;
   border-radius: 1px;
   background: var(--ct-gray);
-  transition: transform .25s, background .2s;
+  transition:
+    transform 0.25s,
+    background 0.2s;
 }
-.ct-tog::after { transform: rotate(90deg); }
+.ct-tog::after {
+  transform: rotate(90deg);
+}
 .ct-item.open .ct-tog {
   background: linear-gradient(160deg, #5ac8fa, var(--ct-blue));
   box-shadow: var(--g-shine);
 }
 .ct-item.open .ct-tog::before,
-.ct-item.open .ct-tog::after { background: var(--ct-reply-tx); }
-.ct-item.open .ct-tog::after { transform: rotate(0); }
+.ct-item.open .ct-tog::after {
+  background: var(--ct-reply-tx);
+}
+.ct-item.open .ct-tog::after {
+  transform: rotate(0);
+}
 
 /* sticker */
 .ct-sticker {
   position: absolute;
   font-size: 22px;
   line-height: 1;
-  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .2));
+  filter: drop-shadow(0 2px 2px rgba(0, 0, 0, 0.2));
   pointer-events: none;
   z-index: 2;
 }
-.ct-tr { top: -13px; right: -9px; transform: rotate(12deg); }
-.ct-tl { top: -9px; left: -15px; transform: rotate(-14deg); }
+.ct-tr {
+  top: -13px;
+  right: -9px;
+  transform: rotate(12deg);
+}
+.ct-tl {
+  top: -9px;
+  left: -15px;
+  transform: rotate(-14deg);
+}
 
 /* ----- Câu trả lời (bong bóng gửi, bên phải) ----- */
 .ct-a {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows .35s cubic-bezier(.2, .8, .2, 1);
+  transition: grid-template-rows 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.ct-item.open .ct-a { grid-template-rows: 1fr; }
+.ct-item.open .ct-a {
+  grid-template-rows: 1fr;
+}
 
 .ct-a-in {
   min-height: 0;
@@ -395,7 +518,7 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  padding-right: 12px;                    /* chừa chỗ cho đuôi bong bóng */
+  padding-right: 12px; /* chừa chỗ cho đuôi bong bóng */
 }
 
 .ct-bubble {
@@ -410,17 +533,26 @@
   color: var(--ct-reply-tx);
   font: 600 15px/1.35 var(--ct-font);
   text-align: left;
-  white-space: pre-line;                  /* \n trong nội dung thành xuống dòng */
+  white-space: pre-line; /* \n trong nội dung thành xuống dòng */
   opacity: 0;
-  transform: translateY(-8px) scale(.96);
+  transform: translateY(-8px) scale(0.96);
   transform-origin: 100% 0;
-  transition: opacity .25s .05s, transform .3s .05s;
+  transition:
+    opacity 0.25s 0.05s,
+    transform 0.3s 0.05s;
 }
-.ct-item.open .ct-bubble { opacity: 1; transform: none; }
+.ct-item.open .ct-bubble {
+  opacity: 1;
+  transform: none;
+}
 
 /* đuôi bên phải (đối xứng với bên trái) */
 .ct-bubble::before,
-.ct-bubble::after { content: ''; position: absolute; bottom: 0; }
+.ct-bubble::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+}
 .ct-bubble::before {
   right: -8px;
   width: 20px;
@@ -436,18 +568,25 @@
   border-bottom-left-radius: 10px;
 }
 
-.ct-deliv { margin: 2px 0 0; font-size: 11px; font-weight: 500; color: var(--ct-gray); }
+.ct-deliv {
+  margin: 2px 0 0;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ct-gray);
+}
 
 /* bong bóng "open me" */
 .ct-hint {
   position: absolute;
   top: -8px;
-  left: 300px;                           /* nằm bên phải nút +, không đè lên nó */
+  left: 300px; /* nằm bên phải nút +, không đè lên nó */
   padding: 7px 18px;
   border-radius: 18px;
   background: var(--g-fill);
   border: 1px solid var(--g-edge);
-  box-shadow: var(--g-shine), 0 6px 16px rgba(0, 0, 0, .15);
+  box-shadow:
+    var(--g-shine),
+    0 6px 16px rgba(0, 0, 0, 0.15);
   -webkit-backdrop-filter: var(--g-blur);
   backdrop-filter: var(--g-blur);
   color: var(--ct-tx);
@@ -455,21 +594,52 @@
   pointer-events: none;
   z-index: 3;
   opacity: 0;
-  transform: scale(.85);
-  transition: opacity .25s, transform .25s;
+  transform: scale(0.85);
+  transition:
+    opacity 0.25s,
+    transform 0.25s;
 }
-.ct-q:hover ~ .ct-hint:not(.gone) { opacity: 1; transform: none; }
-.ct-hint.gone { opacity: 0; transform: scale(.8); }
+.ct-q:hover ~ .ct-hint:not(.gone) {
+  opacity: 1;
+  transform: none;
+}
+.ct-hint.gone {
+  opacity: 0;
+  transform: scale(0.8);
+}
 @media (hover: none) {
-  .ct-hint:not(.gone) { opacity: 1; transform: none; animation: ct-float 2.4s ease-in-out infinite; }
+  .ct-hint:not(.gone) {
+    opacity: 1;
+    transform: none;
+    animation: ct-float 2.4s ease-in-out infinite;
+  }
 }
-@keyframes ct-float { 50% { transform: translateY(-4px); } }
+@keyframes ct-float {
+  50% {
+    transform: translateY(-4px);
+  }
+}
 
 /* lời mời liên hệ ở cuối */
-.ct-end { display: flex; justify-content: flex-end; padding-right: 12px; margin-top: 18px; }
-.ct-end .ct-bubble { opacity: 1; transform: none; margin: 0; cursor: pointer; }
-.ct-end .ct-bubble:hover { filter: brightness(1.08); }
-.ct-end .ct-bubble:focus-visible { outline: 3px solid rgba(10, 122, 255, .4); outline-offset: 2px; }
+.ct-end {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 12px;
+  margin-top: 18px;
+}
+.ct-end .ct-bubble {
+  opacity: 1;
+  transform: none;
+  margin: 0;
+  cursor: pointer;
+}
+.ct-end .ct-bubble:hover {
+  filter: brightness(1.08);
+}
+.ct-end .ct-bubble:focus-visible {
+  outline: 3px solid rgba(10, 122, 255, 0.4);
+  outline-offset: 2px;
+}
 
 /* =========================================================
    5. BẢNG DETAILS
@@ -484,21 +654,45 @@
   padding: 22px 16px;
   background: var(--g-fill), var(--ct-panel);
   border-left: 1px solid var(--g-edge);
-  box-shadow: var(--g-shine), -10px 0 30px rgba(0, 0, 0, .1);
+  box-shadow:
+    var(--g-shine),
+    -10px 0 30px rgba(0, 0, 0, 0.1);
   -webkit-backdrop-filter: blur(26px) saturate(170%);
   backdrop-filter: blur(26px) saturate(170%);
   transform: translateX(105%);
   visibility: hidden;
-  transition: transform .3s cubic-bezier(.2, .8, .2, 1), visibility .3s;
+  transition:
+    transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+    visibility 0.3s;
 }
-.ct-app.details .ct-panel { transform: none; visibility: visible; }
+.ct-app.details .ct-panel {
+  transform: none;
+  visibility: visible;
+}
 
-.ct-who { display: flex; flex-direction: column; align-items: center; gap: 4px; margin-bottom: 20px; text-align: center; }
-.ct-who .ct-avatar { margin-bottom: 6px; }
-.ct-who strong { font-size: 16px; }
-.ct-who small { font-size: 12px; color: var(--ct-gray); }
+.ct-who {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+.ct-who .ct-avatar {
+  margin-bottom: 6px;
+}
+.ct-who strong {
+  font-size: 16px;
+}
+.ct-who small {
+  font-size: 12px;
+  color: var(--ct-gray);
+}
 
-.ct-links { display: grid; gap: 8px; }
+.ct-links {
+  display: grid;
+  gap: 8px;
+}
 .ct-link {
   display: flex;
   flex-direction: column;
@@ -507,16 +701,35 @@
   border-radius: 12px;
   background: var(--g-fill);
   border: 1px solid var(--g-edge);
-  box-shadow: var(--g-shine), 0 4px 12px rgba(0, 0, 0, .08);
+  box-shadow:
+    var(--g-shine),
+    0 4px 12px rgba(0, 0, 0, 0.08);
   -webkit-backdrop-filter: blur(12px) saturate(150%);
   backdrop-filter: blur(12px) saturate(150%);
   text-decoration: none;
-  transition: transform .2s, box-shadow .2s;
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s;
 }
-.ct-link strong { color: var(--ct-blue1); font-size: 14px; }
-.ct-link small { color: var(--ct-gray); font-size: 12px; word-break: break-all; }
-.ct-link:hover { transform: translateX(3px); box-shadow: var(--g-shine), 0 6px 16px rgba(0, 0, 0, .12), 0 0 0 1px var(--ct-blue1); }
-.ct-link:focus-visible { outline: 3px solid rgba(10, 122, 255, .4); }
+.ct-link strong {
+  color: var(--ct-blue1);
+  font-size: 14px;
+}
+.ct-link small {
+  color: var(--ct-gray);
+  font-size: 12px;
+  word-break: break-all;
+}
+.ct-link:hover {
+  transform: translateX(3px);
+  box-shadow:
+    var(--g-shine),
+    0 6px 16px rgba(0, 0, 0, 0.12),
+    0 0 0 1px var(--ct-blue1);
+}
+.ct-link:focus-visible {
+  outline: 3px solid rgba(10, 122, 255, 0.4);
+}
 
 /* =========================================================
    6. RIÊNG DESKTOP (> 1100px)
@@ -526,27 +739,37 @@
 @media (min-width: 1101px) {
   .win.is-messages .win-bar {
     position: absolute;
-    top: 0; left: 0; right: 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 6;
     background: none;
     border: 0;
     box-shadow: none;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
-    pointer-events: none;                 /* để bấm xuyên xuống "Details" */
+    pointer-events: none; /* để bấm xuyên xuống "Details" */
   }
-  .win.is-messages .win-bar .lights { pointer-events: auto; }
+  .win.is-messages .win-bar .lights {
+    pointer-events: auto;
+  }
   .win.is-messages .win-title,
-  .win.is-messages .win-add { display: none; }
+  .win.is-messages .win-add {
+    display: none;
+  }
 
-  .win.is-messages .ct-side { box-shadow: inset -1px 0 0 var(--g-edge); }
-  .win.is-messages .ct-row.on { box-shadow: var(--g-shine); }
+  .win.is-messages .ct-side {
+    box-shadow: inset -1px 0 0 var(--g-edge);
+  }
+  .win.is-messages .ct-row.on {
+    box-shadow: var(--g-shine);
+  }
 
-    /* nút ẩn / hiện sidebar: viên kính tròn, cùng hàng 3 nút đèn, góc phải sidebar */
+  /* nút ẩn / hiện sidebar: viên kính tròn, cùng hàng 3 nút đèn, góc phải sidebar */
   .win.is-messages .ct-sbtoggle {
     position: absolute;
-    top: 3px;                            /* tâm nút trùng tâm hàng 3 nút đèn */
-    left: 190px;                         /* 236 (sidebar) − 34 (nút) − 12 (lề) */
+    top: 3px; /* tâm nút trùng tâm hàng 3 nút đèn */
+    left: 190px; /* 236 (sidebar) − 34 (nút) − 12 (lề) */
     z-index: 7;
     display: grid;
     place-items: center;
@@ -562,10 +785,18 @@
     color: var(--ct-chip-tx);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-    transition: left .3s cubic-bezier(.2, .8, .2, 1), transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s;
+    transition:
+      left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.18s;
   }
-  .win.is-messages .ct-sbtoggle:active { transform: scale(.94); }
-  .win.is-messages .ct-sbtoggle:focus-visible { outline: 3px solid rgba(10, 122, 255, .45); outline-offset: 2px; }
+  .win.is-messages .ct-sbtoggle:active {
+    transform: scale(0.94);
+  }
+  .win.is-messages .ct-sbtoggle:focus-visible {
+    outline: 3px solid rgba(10, 122, 255, 0.45);
+    outline-offset: 2px;
+  }
   .win.is-messages .ct-sbtoggle svg {
     display: block;
     width: 18px;
@@ -578,16 +809,27 @@
   }
 
   /* ẩn sidebar: nút trượt sang đứng sau 3 nút đèn, header chừa chỗ cho cả hai */
-  .win.is-messages .ct-side { transition: margin-left .3s cubic-bezier(.2, .8, .2, 1), opacity .25s, visibility .3s; }
+  .win.is-messages .ct-side {
+    transition:
+      margin-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.25s,
+      visibility 0.3s;
+  }
   .win.is-messages .ct-app.side-hidden .ct-side {
     margin-left: -236px;
     opacity: 0;
     visibility: hidden;
     pointer-events: none;
   }
-  .win.is-messages .ct-app.side-hidden .ct-sbtoggle { left: 84px; }
-  .win.is-messages .ct-head { transition: padding-left .3s cubic-bezier(.2, .8, .2, 1); }
-  .win.is-messages .ct-app.side-hidden .ct-head { padding-left: 128px; }   /* 84 + 34 nút + 10 hở */
+  .win.is-messages .ct-app.side-hidden .ct-sbtoggle {
+    left: 84px;
+  }
+  .win.is-messages .ct-head {
+    transition: padding-left 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .win.is-messages .ct-app.side-hidden .ct-head {
+    padding-left: 128px;
+  } /* 84 + 34 nút + 10 hở */
 }
 
 /* =========================================================
@@ -596,39 +838,76 @@
    Màn 2: khung chat, header nổi (Back / avatar / Details) + thanh nhập tin
 ========================================================= */
 @media (max-width: 1100px) {
-  .win.is-messages > .win-bar { display: none; }   /* bỏ thanh tiêu đề cũ */
-  .win.is-messages .ct-app { display: flex !important; flex-direction: column !important; }
+  .win.is-messages > .win-bar {
+    display: none;
+  } /* bỏ thanh tiêu đề cũ */
+  .win.is-messages .ct-app {
+    display: flex !important;
+    flex-direction: column !important;
+  }
 
   /* bỏ thanh "To:" và phần đệm đèn giao thông của desktop */
   .win.is-messages .ct-head,
-  .win.is-messages .ct-side-top { display: none !important; }
+  .win.is-messages .ct-side-top {
+    display: none !important;
+  }
 
   /* ---------- Nút / thanh kính (dùng chung) ---------- */
   .win.is-messages {
-    --gb-bg: rgba(255, 255, 255, .62);
-    --gb-edge: rgba(255, 255, 255, .7);
-    --gb-hi: inset 0 1px 0 rgba(255, 255, 255, .8), inset 0 -1px 0 rgba(255, 255, 255, .15);
-    --gb-drop: 0 6px 20px rgba(0, 0, 0, .1);
+    --gb-bg: rgba(255, 255, 255, 0.62);
+    --gb-edge: rgba(255, 255, 255, 0.7);
+    --gb-hi:
+      inset 0 1px 0 rgba(255, 255, 255, 0.8),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.15);
+    --gb-drop: 0 6px 20px rgba(0, 0, 0, 0.1);
   }
 
-  .win.is-messages :is(.ct-ios-edit, .ct-ios-filter, .ct-ios-search, .ct-ios-compose, .ct-comp-plus, .ct-comp-field) {
+  .win.is-messages
+    :is(
+      .ct-ios-edit,
+      .ct-ios-filter,
+      .ct-ios-search,
+      .ct-ios-compose,
+      .ct-comp-plus,
+      .ct-comp-field
+    ) {
     background: var(--gb-bg);
     border: 1px solid var(--gb-edge);
     box-shadow: var(--gb-hi), var(--gb-drop);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
     backdrop-filter: blur(22px) saturate(180%);
   }
- 
+
   /* nhấn xuống: nhún nhẹ như kính thật */
-  .win.is-messages :is(.ct-ios-edit, .ct-ios-filter, .ct-ios-compose, .ct-mback, .ct-mcircle, .ct-comp-field) {
-    transition: transform .18s cubic-bezier(.2, .8, .2, 1), box-shadow .18s;
+  .win.is-messages
+    :is(
+      .ct-ios-edit,
+      .ct-ios-filter,
+      .ct-ios-compose,
+      .ct-mback,
+      .ct-mcircle,
+      .ct-comp-field
+    ) {
+    transition:
+      transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1),
+      box-shadow 0.18s;
   }
-  .win.is-messages :is(.ct-ios-edit, .ct-ios-filter, .ct-ios-compose, .ct-mback, .ct-mcircle, .ct-comp-field):active {
-    transform: scale(.94);
+  .win.is-messages
+    :is(
+      .ct-ios-edit,
+      .ct-ios-filter,
+      .ct-ios-compose,
+      .ct-mback,
+      .ct-mcircle,
+      .ct-comp-field
+    ):active {
+    transform: scale(0.94);
   }
 
   /* ---------- Màn 1: danh sách ---------- */
-  .win.is-messages .ct-app:not(.in-chat) .ct-main { display: none !important; }
+  .win.is-messages .ct-app:not(.in-chat) .ct-main {
+    display: none !important;
+  }
 
   .win.is-messages .ct-app:not(.in-chat) .ct-side {
     display: flex !important;
@@ -660,11 +939,21 @@
     border-radius: 999px;
     color: var(--ios-tx);
   }
-  .win.is-messages .ct-ios-edit { padding: 0 18px; font: 600 17px/1 var(--ct-font); }
-  .win.is-messages .ct-ios-filter { width: 40px; }
+  .win.is-messages .ct-ios-edit {
+    padding: 0 18px;
+    font: 600 17px/1 var(--ct-font);
+  }
+  .win.is-messages .ct-ios-filter {
+    width: 40px;
+  }
   .win.is-messages .ct-ios-filter svg {
-    display: block; width: 22px; height: 22px;
-    fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round;
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
   }
 
   /* tiêu đề lớn */
@@ -674,20 +963,28 @@
     margin: 14px 0 8px;
     padding: 0 16px;
     color: var(--ios-tx);
-    font: 800 34px/1.1 -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', system-ui, sans-serif;
-    letter-spacing: -.02em;
+    font:
+      800 34px/1.1 -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Display",
+      "Inter",
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.02em;
   }
 
   .win.is-messages .ct-list {
     flex: 1;
     min-height: 0;
-    padding: 0 0 120px;                 /* chừa chỗ cho ô tìm kiếm nổi */
+    padding: 0 0 120px; /* chừa chỗ cho ô tìm kiếm nổi */
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
     scrollbar-width: none;
   }
-  .win.is-messages .ct-list::-webkit-scrollbar { display: none; }
+  .win.is-messages .ct-list::-webkit-scrollbar {
+    display: none;
+  }
 
   /* dòng hội thoại: chấm xanh | avatar | tên + giờ + mũi tên / xem trước 2 dòng */
   .win.is-messages .ct-row,
@@ -702,10 +999,15 @@
     color: var(--ios-tx);
     box-shadow: none;
   }
-  .win.is-messages .ct-row:hover { background: transparent; }
-  .win.is-messages .ct-row:active { background: var(--ct-hover); }
-  .win.is-messages .ct-row::after {     /* đường kẻ bắt đầu từ chữ, như iOS */
-    content: '';
+  .win.is-messages .ct-row:hover {
+    background: transparent;
+  }
+  .win.is-messages .ct-row:active {
+    background: var(--ct-hover);
+  }
+  .win.is-messages .ct-row::after {
+    /* đường kẻ bắt đầu từ chữ, như iOS */
+    content: "";
     position: absolute;
     left: 88px;
     right: 16px;
@@ -713,7 +1015,9 @@
     height: 1px;
     background: var(--ios-sep);
   }
-  .ct-row-r { gap: 6px; }
+  .ct-row-r {
+    gap: 6px;
+  }
 
   .win.is-messages .ct-dot {
     display: block;
@@ -724,20 +1028,50 @@
     background: var(--ios-dot);
     visibility: hidden;
   }
-  .win.is-messages .ct-row.unread .ct-dot { visibility: visible; }
+  .win.is-messages .ct-row.unread .ct-dot {
+    visibility: visible;
+  }
 
-  .win.is-messages .ct-avatar { width: 42px; height: 42px; font-size: 18px; }
-  .win.is-messages .ct-row.on .ct-avatar { box-shadow: none; }
+  .win.is-messages .ct-avatar {
+    width: 42px;
+    height: 42px;
+    font-size: 18px;
+  }
+  .win.is-messages .ct-row.on .ct-avatar {
+    box-shadow: none;
+  }
 
-  .win.is-messages .ct-row-h { align-items: center; font-size: 17px; }
-  .win.is-messages .ct-row-h strong { font-weight: 700; color: var(--ios-tx); }
+  .win.is-messages .ct-row-h {
+    align-items: center;
+    font-size: 17px;
+  }
+  .win.is-messages .ct-row-h strong {
+    font-weight: 700;
+    color: var(--ios-tx);
+  }
   .win.is-messages .ct-row-h time,
-  .win.is-messages .ct-row.on .ct-row-h time { font-size: 15px; color: var(--ios-gray); opacity: 1; }
+  .win.is-messages .ct-row.on .ct-row-h time {
+    font-size: 15px;
+    color: var(--ios-gray);
+    opacity: 1;
+  }
 
-  .win.is-messages .ct-chev { display: block; width: 14px; height: 14px; color: var(--ios-gray); opacity: .75; }
+  .win.is-messages .ct-chev {
+    display: block;
+    width: 14px;
+    height: 14px;
+    color: var(--ios-gray);
+    opacity: 0.75;
+  }
   .win.is-messages .ct-chev svg {
-    display: block; width: 100%; height: 100%;
-    fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
 
   .win.is-messages .ct-row-t p,
@@ -779,8 +1113,15 @@
   }
   .win.is-messages .ct-ios-search svg,
   .win.is-messages .ct-ios-compose svg {
-    flex: none; display: block; width: 22px; height: 22px;
-    fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;
+    flex: none;
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .win.is-messages .ct-ios-search input {
     flex: 1;
@@ -791,15 +1132,24 @@
     color: var(--ios-tx);
     font: 500 18px/1 var(--ct-font);
   }
-  .win.is-messages .ct-ios-search input::placeholder { color: var(--ios-tx); opacity: .85; }
-  .win.is-messages .ct-ios-search input::-webkit-search-cancel-button { display: none; }
-  .win.is-messages .ct-ios-search:focus-within {
-    border-color: rgba(10, 132, 255, .8);
-    box-shadow: 0 0 0 3px rgba(10, 132, 255, .35), var(--gb-hi);
+  .win.is-messages .ct-ios-search input::placeholder {
+    color: var(--ios-tx);
+    opacity: 0.85;
+  }
+  .win.is-messages .ct-ios-search input::-webkit-search-cancel-button {
+    display: none;
   }
   .win.is-messages .ct-ios-search:focus-within {
-    border-color: rgba(10, 132, 255, .8);
-    box-shadow: 0 0 0 3px rgba(10, 132, 255, .35), var(--g-shine);
+    border-color: rgba(10, 132, 255, 0.8);
+    box-shadow:
+      0 0 0 3px rgba(10, 132, 255, 0.35),
+      var(--gb-hi);
+  }
+  .win.is-messages .ct-ios-search:focus-within {
+    border-color: rgba(10, 132, 255, 0.8);
+    box-shadow:
+      0 0 0 3px rgba(10, 132, 255, 0.35),
+      var(--g-shine);
   }
   .win.is-messages .ct-ios-compose {
     flex: none;
@@ -815,8 +1165,14 @@
   }
 
   /* ---------- Màn 2: khung chat ---------- */
-  .win.is-messages .ct-app.in-chat .ct-side { display: none !important; }
-  .win.is-messages .ct-app.in-chat .ct-main { flex: 1; min-height: 0; width: 100% !important; }
+  .win.is-messages .ct-app.in-chat .ct-side {
+    display: none !important;
+  }
+  .win.is-messages .ct-app.in-chat .ct-main {
+    flex: 1;
+    min-height: 0;
+    width: 100% !important;
+  }
 
   /* header nổi trên tin nhắn, không nền không viền */
   .win.is-messages .ct-app.in-chat .ct-mhead {
@@ -825,12 +1181,16 @@
     justify-content: space-between;
     gap: 8px;
     position: absolute;
-    top: 0; left: 0; right: 0;
+    top: 0;
+    left: 0;
+    right: 0;
     z-index: 5;
     padding: 12px 14px 0;
-    pointer-events: none;                 /* bấm xuyên xuống tin nhắn */
+    pointer-events: none; /* bấm xuyên xuống tin nhắn */
   }
-  .win.is-messages .ct-mhead > * { pointer-events: auto; }
+  .win.is-messages .ct-mhead > * {
+    pointer-events: auto;
+  }
 
   /* lớp mờ dần phía sau header (giống iOS) */
   .win.is-messages .ct-app.in-chat .ct-mhead::before {
@@ -851,9 +1211,16 @@
   .win.is-messages .ct-mcircle {
     flex: none;
     border-radius: 999px;
-    background: linear-gradient(160deg, rgba(255, 255, 255, .75), rgba(255, 255, 255, .5));
-    border: 1px solid rgba(255, 255, 255, .8);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -2px 4px -2px rgba(255, 255, 255, .6), 0 6px 18px rgba(0, 0, 0, .14);
+    background: linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.75),
+      rgba(255, 255, 255, 0.5)
+    );
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.95),
+      inset 0 -2px 4px -2px rgba(255, 255, 255, 0.6),
+      0 6px 18px rgba(0, 0, 0, 0.14);
     -webkit-backdrop-filter: blur(22px) saturate(190%);
     backdrop-filter: blur(22px) saturate(190%);
     color: #111;
@@ -868,9 +1235,14 @@
     padding: 0 12px 0 8px;
   }
   .win.is-messages .ct-mback svg {
-    display: block; width: 24px; height: 24px;
-    fill: none; stroke: currentColor; stroke-width: 2.6;
-    stroke-linecap: round; stroke-linejoin: round;
+    display: block;
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .win.is-messages .ct-mcircle {
     display: grid;
@@ -882,13 +1254,22 @@
     border-radius: 50%;
   }
   .win.is-messages .ct-mcircle svg {
-    display: block; width: 100%; height: 100%;
-    fill: none; stroke: currentColor; stroke-width: 2.2;
-    stroke-linecap: round; stroke-linejoin: round;
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
   }
   .win.is-messages .ct-mcircle.on {
-    background: linear-gradient(160deg, rgba(10, 132, 255, .9), rgba(10, 132, 255, .7));
-    border-color: rgba(255, 255, 255, .45);
+    background: linear-gradient(
+      160deg,
+      rgba(10, 132, 255, 0.9),
+      rgba(10, 132, 255, 0.7)
+    );
+    border-color: rgba(255, 255, 255, 0.45);
     color: #fff;
   }
 
@@ -901,7 +1282,7 @@
     border-radius: 999px;
     background: #111;
     color: #fff;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, .25);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     font: 700 15px/26px var(--ct-font);
     text-align: center;
   }
@@ -914,8 +1295,16 @@
     flex-direction: column;
     align-items: center;
   }
-  .ct-mav { display: block; width: 56px; height: 56px; }
-  .win.is-messages .ct-mav .ct-avatar { width: 56px; height: 56px; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); }
+  .ct-mav {
+    display: block;
+    width: 56px;
+    height: 56px;
+  }
+  .win.is-messages .ct-mav .ct-avatar {
+    width: 56px;
+    height: 56px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  }
 
   .win.is-messages .ct-mtitle {
     position: relative;
@@ -926,15 +1315,18 @@
     padding: 2px 10px 2px 12px;
     border: 0;
     border-radius: 999px;
-    background: rgba(255, 255, 255, .55);
-    box-shadow: 0 0 0 .5px rgba(255, 255, 255, .7), inset 0 1px 0 rgba(255, 255, 255, .9), 0 3px 10px rgba(0, 0, 0, .12);
+    background: rgba(255, 255, 255, 0.55);
+    box-shadow:
+      0 0 0 0.5px rgba(255, 255, 255, 0.7),
+      inset 0 1px 0 rgba(255, 255, 255, 0.9),
+      0 3px 10px rgba(0, 0, 0, 0.12);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
     backdrop-filter: blur(16px) saturate(180%);
     color: #000;
     font-size: 14px;
     font-weight: 700;
     line-height: 1.35;
-    letter-spacing: -.01em;
+    letter-spacing: -0.01em;
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -952,8 +1344,12 @@
   }
 
   /* tin nhắn: chừa chỗ cho header nổi ở trên */
-  .win.is-messages .ct-msgs { padding-bottom: 14px; }
-  .win.is-messages .ct-app.in-chat .ct-msgs { padding-top: 96px; }
+  .win.is-messages .ct-msgs {
+    padding-bottom: 14px;
+  }
+  .win.is-messages .ct-app.in-chat .ct-msgs {
+    padding-top: 96px;
+  }
 
   /* thanh nhập tin ở đáy: nền mờ dần, 2 viên kính nổi lên */
   .ct-comp {
@@ -974,8 +1370,13 @@
     color: var(--ct-tx);
   }
   .ct-comp-plus svg {
-    display: block; width: 22px; height: 22px;
-    fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round;
+    display: block;
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.4;
+    stroke-linecap: round;
   }
   .ct-comp-field {
     flex: 1;
@@ -993,16 +1394,21 @@
   }
 
   /* Details: bảng bắt đầu dưới header */
-  .win.is-messages .ct-panel { top: 0; padding-top: 110px; }
+  .win.is-messages .ct-panel {
+    top: 0;
+    padding-top: 110px;
+  }
 }
 
 /* iOS + chế độ tối: kính tối, chữ trắng */
 @media (prefers-color-scheme: dark) and (max-width: 1100px) {
-   .win.is-messages {
-    --gb-bg: rgba(44, 44, 46, .62);
-    --gb-edge: rgba(255, 255, 255, .13);
-    --gb-hi: inset 0 1px 0 rgba(255, 255, 255, .16), inset 0 -1px 0 rgba(255, 255, 255, .04);
-    --gb-drop: 0 6px 20px rgba(0, 0, 0, .5);
+  .win.is-messages {
+    --gb-bg: rgba(44, 44, 46, 0.62);
+    --gb-edge: rgba(255, 255, 255, 0.13);
+    --gb-hi:
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+    --gb-drop: 0 6px 20px rgba(0, 0, 0, 0.5);
 
     /* các thẻ trong Details dùng chung kính với Search / Edit */
     --g-fill: linear-gradient(var(--gb-bg), var(--gb-bg));
@@ -1019,33 +1425,64 @@
     backdrop-filter: blur(22px) saturate(180%);
     color: #fff;
   }
-  .win.is-messages .ct-mbadge { background: #fff; color: #000; }
+  .win.is-messages .ct-mbadge {
+    background: #fff;
+    color: #000;
+  }
   .win.is-messages .ct-mtitle {
     background: var(--gb-bg);
-    box-shadow: 0 0 0 .5px var(--gb-edge), var(--gb-hi), 0 3px 10px rgba(0, 0, 0, .4);
+    box-shadow:
+      0 0 0 0.5px var(--gb-edge),
+      var(--gb-hi),
+      0 3px 10px rgba(0, 0, 0, 0.4);
     -webkit-backdrop-filter: blur(22px) saturate(180%);
     backdrop-filter: blur(22px) saturate(180%);
     color: #fff;
   }
-  .win.is-messages .ct-mtitle::after { color: #aeaeb2; }
-  .win.is-messages .ct-mav .ct-avatar { box-shadow: 0 4px 14px rgba(0, 0, 0, .5); }
+  .win.is-messages .ct-mtitle::after {
+    color: #aeaeb2;
+  }
+  .win.is-messages .ct-mav .ct-avatar {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+  }
 }
 
 /* điện thoại nhỏ (<= 760px): bong bóng + khung chữ rộng hơn */
 @media (max-width: 760px) {
-  .ct-msgs { padding-left: 14px; padding-right: 14px; }
-  .ct-q { max-width: 94%; }
-  .ct-bubble { max-width: 82%; }
-  .ct-hint { left: auto; right: 14px; }
-  .ct-panel { width: min(280px, 86%); }
+  .ct-msgs {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .ct-q {
+    max-width: 94%;
+  }
+  .ct-bubble {
+    max-width: 82%;
+  }
+  .ct-hint {
+    left: auto;
+    right: 14px;
+  }
+  .ct-panel {
+    width: min(280px, 86%);
+  }
 }
 
 /* =========================================================
    8. GIẢM CHUYỂN ĐỘNG / GIẢM TRONG SUỐT
 ========================================================= */
 @media (prefers-reduced-motion: reduce) {
-  .ct-a, .ct-bubble, .ct-tog::after, .ct-hint, .ct-panel,
-  .ct-side, .ct-head, .ct-sbtoggle { transition: none; animation: none; }
+  .ct-a,
+  .ct-bubble,
+  .ct-tog::after,
+  .ct-hint,
+  .ct-panel,
+  .ct-side,
+  .ct-head,
+  .ct-sbtoggle {
+    transition: none;
+    animation: none;
+  }
 }
 
 @media (prefers-reduced-transparency: reduce) {
@@ -1053,8 +1490,20 @@
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .win.is-messages :is(.ct-ios-edit, .ct-ios-filter, .ct-ios-search, .ct-ios-compose,
-    .ct-mback, .ct-mcircle, .ct-mtitle, .ct-comp-plus, .ct-comp-field, .ct-panel, .ct-link) {
+  .win.is-messages
+    :is(
+      .ct-ios-edit,
+      .ct-ios-filter,
+      .ct-ios-search,
+      .ct-ios-compose,
+      .ct-mback,
+      .ct-mcircle,
+      .ct-mtitle,
+      .ct-comp-plus,
+      .ct-comp-field,
+      .ct-panel,
+      .ct-link
+    ) {
     background: var(--ct-card);
   }
 }

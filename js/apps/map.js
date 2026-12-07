@@ -1,4 +1,3 @@
-
 (() => {
   /* ---------- BẢN ĐỒ: khung toạ độ + tỉ lệ ---------- */
   const PX_KM = 12.5; // 1 km = 12,5 px
@@ -96,7 +95,8 @@
       lat: 10.8553,
       lng: 106.7852,
       h: 66,
-      address: "Khu Công nghệ cao, Xa lộ Hà Nội, phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
+      address:
+        "Khu Công nghệ cao, Xa lộ Hà Nội, phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
       tasksTitle: "Học tập & Nghiên cứu",
       projectsTitle: "GitHub",
       highlightsTitle: "Định hướng chuyên môn",
@@ -135,7 +135,9 @@
       projects: [
         { name: "Miniai – Zalo Mini App Template Library", search: "Miniai" },
         { name: "Tmark – Zalo Mini App", search: "Tmark" },
-        { name: "Các ứng dụng template thực tế cho thương hiệu: KFC, YADEA, Pernod Ricard, Nerman và Nha Khoa Việt Mỹ" },
+        {
+          name: "Các ứng dụng template thực tế cho thương hiệu: KFC, YADEA, Pernod Ricard, Nerman và Nha Khoa Việt Mỹ",
+        },
       ],
       highlights: [
         "Góp phần xây dựng thư viện giao diện được Miniai tiếp tục sử dụng và thương mại hóa cho các khách hàng mới sau khi tôi kết thúc thời gian làm việc.",
@@ -162,9 +164,15 @@
         "Nghiên cứu, phân tích và tối ưu hóa luồng người dùng (User Flow), nâng cao tính tiện ích và hiệu quả sử dụng cho các ứng dụng doanh nghiệp",
       ],
       projects: [
-        { name: "Tham gia thiết kế và triển khai hơn 35 ứng dụng Zalo Mini App, cùng hệ thống template đa dạng phục vụ nhiều lĩnh vực kinh doanh" },
-        { name: "Tham gia phát triển các giải pháp số hóa quy trình vận hành, bán hàng và chăm sóc khách hàng trên nền tảng di động" },
-        { name: "Có cơ hội tham gia các dự án thuộc hệ sinh thái khách hàng và đối tác với nhiều thương hiệu nổi bật như Vinamilk, Viettel Money, Castrol, Nutifood, PNJ, FPT Shop, ZaloPay, MoMo và VNPAY" },
+        {
+          name: "Tham gia thiết kế và triển khai hơn 35 ứng dụng Zalo Mini App, cùng hệ thống template đa dạng phục vụ nhiều lĩnh vực kinh doanh",
+        },
+        {
+          name: "Tham gia phát triển các giải pháp số hóa quy trình vận hành, bán hàng và chăm sóc khách hàng trên nền tảng di động",
+        },
+        {
+          name: "Có cơ hội tham gia các dự án thuộc hệ sinh thái khách hàng và đối tác với nhiều thương hiệu nổi bật như Vinamilk, Viettel Money, Castrol, Nutifood, PNJ, FPT Shop, ZaloPay, MoMo và VNPAY",
+        },
       ],
       highlights: [
         "Lần đầu làm việc trong môi trường chuyên nghiệp, có cơ hội tiếp cận quy trình thiết kế sản phẩm thực tế và các dự án gắn với nhiều thương hiệu lớn.",
@@ -185,7 +193,8 @@
       lat: 10.8535,
       lng: 106.6265,
       h: 70,
-      address: "Lầu 3, Tòa nhà Saigon ICT, Lô 46 Công viên phần mềm Quang Trung, phường Trung Mỹ Tây, TP. Hồ Chí Minh",
+      address:
+        "Lầu 3, Tòa nhà Saigon ICT, Lô 46 Công viên phần mềm Quang Trung, phường Trung Mỹ Tây, TP. Hồ Chí Minh",
       site: "https://maisonoffice.vn/cho-thue-van-phong-tphcm/quan-12/saigon-ict-tower-1/",
       tasks: [
         "Phụ trách thiết kế giao diện các sản phẩm kỹ thuật số, tập trung vào tính độc bản và trải nghiệm trực quan cho website",
@@ -193,8 +202,12 @@
         "Định hình phong cách thiết kế và tối ưu hóa các thành phần giao diện nhằm đáp ứng đa dạng nhu cầu của các dự án kỹ thuật số",
       ],
       projects: [
-        { name: "Tham gia thiết kế và triển khai “hơn 500 dự án” website cho các đối tác và khách hàng" },
-        { name: "Các sản phẩm kỹ thuật số tập trung vào thiết kế website chuyên nghiệp và độc bản" },
+        {
+          name: "Tham gia thiết kế và triển khai “hơn 500 dự án” website cho các đối tác và khách hàng",
+        },
+        {
+          name: "Các sản phẩm kỹ thuật số tập trung vào thiết kế website chuyên nghiệp và độc bản",
+        },
       ],
       highlights: [
         "Trực tiếp tham gia vào quy mô sản xuất lớn với hơn 500 dự án website thành công, góp phần tối ưu hóa quy trình phối hợp giữa các phòng ban.",
@@ -230,11 +243,15 @@
     projects: "Featured projects",
     highlights: "Key contributions",
     dist: "Distance to other stops",
-    distNote: "Straight-line distance (the map is scaled down). Actual travel distance is longer.",
+    distNote:
+      "Straight-line distance (the map is scaled down). Actual travel distance is longer.",
     maps: "Open in Google Maps",
   };
   const TXT_L = { vi: TXT_VI, en: TXT_EN };
-  const TXT = new Proxy({}, { get: (_, k) => (TXT_L[Lang.get()] || TXT_VI)[k] });
+  const TXT = new Proxy(
+    {},
+    { get: (_, k) => (TXT_L[Lang.get()] || TXT_VI)[k] },
+  );
 
   // Bản tiếng Anh nội dung 4 mốc (tiếng Việt nằm sẵn trong COMPANIES)
   const CO_EN = {
@@ -248,8 +265,12 @@
         "Gained basic Web/Mobile programming knowledge with HTML, CSS, JavaScript, C#, .NET, PHP, Node.js and Docker, which supports communication and collaboration with developers",
         "Completed course projects on designing and building multi-platform digital products, including mobile apps, websites and desktop management systems",
       ],
-      projects: [{ name: "github.com/Sangundev", url: "https://github.com/Sangundev" }],
-      highlights: ["Applied technical knowledge and systems thinking to researching, designing and developing digital products."],
+      projects: [
+        { name: "github.com/Sangundev", url: "https://github.com/Sangundev" },
+      ],
+      highlights: [
+        "Applied technical knowledge and systems thinking to researching, designing and developing digital products.",
+      ],
     },
     miniai: {
       role: "Product Designer",
@@ -264,7 +285,9 @@
       projects: [
         { name: "Miniai – Zalo Mini App Template Library", search: "Miniai" },
         { name: "Tmark – Zalo Mini App", search: "Tmark" },
-        { name: "Real template apps for brands: KFC, YADEA, Pernod Ricard, Nerman and Viet My Dental Clinic" },
+        {
+          name: "Real template apps for brands: KFC, YADEA, Pernod Ricard, Nerman and Viet My Dental Clinic",
+        },
       ],
       highlights: [
         "Helped build an interface library that Miniai kept using and commercializing for new clients after I left.",
@@ -280,9 +303,15 @@
         "Researched, analyzed and optimized user flows to improve usability and efficiency for business applications",
       ],
       projects: [
-        { name: "Took part in designing and delivering 35+ Zalo Mini Apps and a diverse template system serving many business fields" },
-        { name: "Took part in developing solutions that digitize operations, sales and customer care on mobile" },
-        { name: "Had the chance to join projects in the client and partner ecosystem with well-known brands such as Vinamilk, Viettel Money, Castrol, Nutifood, PNJ, FPT Shop, ZaloPay, MoMo and VNPAY" },
+        {
+          name: "Took part in designing and delivering 35+ Zalo Mini Apps and a diverse template system serving many business fields",
+        },
+        {
+          name: "Took part in developing solutions that digitize operations, sales and customer care on mobile",
+        },
+        {
+          name: "Had the chance to join projects in the client and partner ecosystem with well-known brands such as Vinamilk, Viettel Money, Castrol, Nutifood, PNJ, FPT Shop, ZaloPay, MoMo and VNPAY",
+        },
       ],
       highlights: [
         "My first time in a professional environment, with exposure to real product design processes and projects for major brands.",
@@ -299,8 +328,12 @@
         "Shaped the design style and optimized interface components to meet the varied needs of digital projects",
       ],
       projects: [
-        { name: "Took part in designing and delivering “500+ projects” of websites for partners and clients" },
-        { name: "Digital products focused on professional, one-of-a-kind website design" },
+        {
+          name: "Took part in designing and delivering “500+ projects” of websites for partners and clients",
+        },
+        {
+          name: "Digital products focused on professional, one-of-a-kind website design",
+        },
       ],
       highlights: [
         "Took part directly in large-scale production of 500+ successful website projects, helping streamline coordination between departments.",
@@ -308,7 +341,8 @@
       ],
     },
   };
-  const locC = c => (Lang.get() === "en" && CO_EN[c.id] ? { ...c, ...CO_EN[c.id] } : c);
+  const locC = (c) =>
+    Lang.get() === "en" && CO_EN[c.id] ? { ...c, ...CO_EN[c.id] } : c;
 
   const DEF = { rz: -28, rx: 58 }; // góc nhìn mặc định (rz = 0 là Bắc hướng lên)
   const MQ = window.matchMedia("(max-width:1100px)");
@@ -462,9 +496,21 @@
     "Tây",
     "Tây Bắc",
   ];
-  const DIRS_EN = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"];
-  const dirName = (b) => (Lang.get() === "en" ? DIRS_EN : DIRS)[Math.round(b / 45) % 8];
-  const fmtKm = (k) => (Lang.get() === "en" ? k.toFixed(1) : k.toFixed(1).replace(".", ",")) + " km";
+  const DIRS_EN = [
+    "North",
+    "Northeast",
+    "East",
+    "Southeast",
+    "South",
+    "Southwest",
+    "West",
+    "Northwest",
+  ];
+  const dirName = (b) =>
+    (Lang.get() === "en" ? DIRS_EN : DIRS)[Math.round(b / 45) % 8];
+  const fmtKm = (k) =>
+    (Lang.get() === "en" ? k.toFixed(1) : k.toFixed(1).replace(".", ",")) +
+    " km";
 
   /* Tải ảnh thật nếu có, không có thì giữ hình dự phòng của CSS */
   const bgTry = (node, src) => {
@@ -558,10 +604,17 @@
         hr = [p.w * 0.2, p.h * 0.26];
       const pond = [
         [hc[0], hc[1], hr[0], hr[1]],
-        [hc[0] + hr[0] * 0.75 * flip, hc[1] + hr[1] * 0.2, hr[0] * 0.7, hr[1] * 0.8],
+        [
+          hc[0] + hr[0] * 0.75 * flip,
+          hc[1] + hr[1] * 0.2,
+          hr[0] * 0.7,
+          hr[1] * 0.8,
+        ],
       ];
       const inPond = (x, y, m = 1.15) =>
-        pond.some(([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < m);
+        pond.some(
+          ([cx, cy, rx, ry]) => ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < m,
+        );
       const pondPath = () => {
         g.beginPath();
         pond.forEach(([cx, cy, rx, ry]) => {
@@ -574,7 +627,12 @@
       g.lineWidth = 1.6;
       g.strokeStyle = "#e3eff0";
       g.stroke();
-      const wg = g.createLinearGradient(hc[0] - hr[0], hc[1] - hr[1], hc[0] + hr[0], hc[1] + hr[1]);
+      const wg = g.createLinearGradient(
+        hc[0] - hr[0],
+        hc[1] - hr[1],
+        hc[0] + hr[0],
+        hc[1] + hr[1],
+      );
       wg.addColorStop(0, "#4cb6e0");
       wg.addColorStop(1, "#2a7fc4");
       pondPath();
@@ -582,7 +640,15 @@
       g.fill();
       g.fillStyle = "rgba(220,240,255,.38)"; // vệt sáng mặt nước
       g.beginPath();
-      g.ellipse(hc[0] - hr[0] * 0.2, hc[1] - hr[1] * 0.3, hr[0] * 0.45, hr[1] * 0.14, 0, 0, TAU);
+      g.ellipse(
+        hc[0] - hr[0] * 0.2,
+        hc[1] - hr[1] * 0.3,
+        hr[0] * 0.45,
+        hr[1] * 0.14,
+        0,
+        0,
+        TAU,
+      );
       g.fill();
 
       // tre ven hồ (cọng mảnh màu vàng xanh)
@@ -602,7 +668,14 @@
         xe = flip > 0 ? p.x + p.w + 2 : p.x - 2;
       const lane = new Path2D();
       lane.moveTo(xs, py(0.8));
-      lane.bezierCurveTo(px(0.25), py(0.55), px(0.5), py(1.05), px(0.75), py(0.62));
+      lane.bezierCurveTo(
+        px(0.25),
+        py(0.55),
+        px(0.5),
+        py(1.05),
+        px(0.75),
+        py(0.62),
+      );
       lane.lineTo(xe, py(0.7));
       g.lineCap = "butt";
       g.strokeStyle = "#cfcdc4";
@@ -679,16 +752,24 @@
 
       // cây: gom hết rồi sắp theo y để tán cây phía sau nằm dưới
       const T = [];
-      isl.forEach(([x, y], i) => T.push({ x, y, rad: 2, t: i === 1 ? "g" : "p" }));
+      isl.forEach(([x, y], i) =>
+        T.push({ x, y, rad: 2, t: i === 1 ? "g" : "p" }),
+      );
       const cnt = Math.round((p.w * p.h) / 60);
       for (let k = 0; k < cnt; k++) {
         const x = p.x + 2.5 + r() * (p.w - 5),
           y = p.y + 2.5 + r() * (p.h - 5);
         if (inPond(x, y)) continue;
-        if (isl.some(([ix, iy, ir]) => Math.hypot(x - ix, y - iy) < ir + 2.2)) continue;
+        if (isl.some(([ix, iy, ir]) => Math.hypot(x - ix, y - iy) < ir + 2.2))
+          continue;
         if (Math.hypot(x - tx, y - ty) < 3) continue;
         const u = r();
-        T.push({ x, y, rad: 1.7 + r() * 1.5, t: u < 0.18 ? "p" : u < 0.3 ? "w" : "g" });
+        T.push({
+          x,
+          y,
+          rad: 1.7 + r() * 1.5,
+          t: u < 0.18 ? "p" : u < 0.3 ? "w" : "g",
+        });
       }
       T.sort((a, b) => a.y - b.y);
       const COL = {
@@ -921,7 +1002,9 @@
     gb.setTransform(0, 1, 1, 0, 0, 0); // (x, y) -> (y, x)
     gb.drawImage(a, 0, 0);
 
-    texCss.push(`.mp-bx[data-w="${id}"]{--tw:url("${a.toDataURL()}");--tw2:url("${b.toDataURL()}")}`);
+    texCss.push(
+      `.mp-bx[data-w="${id}"]{--tw:url("${a.toDataURL()}");--tw2:url("${b.toDataURL()}")}`,
+    );
     if (!texFlush)
       texFlush = requestAnimationFrame(() => {
         texFlush = 0;
@@ -975,7 +1058,9 @@
   /* kiểu cửa sổ (0..2): băm theo TOÀ (gid; với điểm mốc là màu công ty) => đế, thân và tầng trên cùng một toà có cùng kiểu cửa.
      Cố định mỗi lần mở app. */
   const variantOf = (s) => {
-    const k = String(s.gid ?? s.c ?? Math.round(s.x * 10) + "," + Math.round(s.y * 10));
+    const k = String(
+      s.gid ?? s.c ?? Math.round(s.x * 10) + "," + Math.round(s.y * 10),
+    );
     let h = 2166136261;
     for (let i = 0; i < k.length; i++)
       h = Math.imul(h ^ k.charCodeAt(i), 16777619);
@@ -1131,11 +1216,27 @@
       const V = "--wx:3px;--wy:5px;";
       const bx = (dx, dy, w, d, h, z, lv, cls, tex) =>
         frag.append(
-          cuboid(t.x + dx - w / 2, t.y + dy - d / 2, w, d, h, z, cls, V, tex, lv),
+          cuboid(
+            t.x + dx - w / 2,
+            t.y + dy - d / 2,
+            w,
+            d,
+            h,
+            z,
+            cls,
+            V,
+            tex,
+            lv,
+          ),
         );
       bx(0, 0, 26, 26, 6, 0, 0, "dz st lit", stoneT); // đế
       // [cạnh, cao, z]: thân thu nhỏ dần theo bậc
-      [[18, 30, 6], [14, 30, 36], [11, 26, 66], [8, 22, 92]].forEach(([s, h, z], i) => {
+      [
+        [18, 30, 6],
+        [14, 30, 36],
+        [11, 26, 66],
+        [8, 22, 92],
+      ].forEach(([s, h, z], i) => {
         bx(0, 0, s, s, h, z, i + 1, "dz gl4 lit", glassT); // khối kính, đủ 4 mặt
       });
       bx(0, 0, 9, 9, 2, 114, 5, "dz gy", null); // mái đỉnh (xám, hết màu cam)
@@ -1215,7 +1316,7 @@
     return { markers, bills, lod, lbls };
   }
 
-    /* ---------- NHÂN VẬT ĐI BỘ + ĐƯỜNG VÀNG GIỮA CÁC MỐC ---------- */
+  /* ---------- NHÂN VẬT ĐI BỘ + ĐƯỜNG VÀNG GIỮA CÁC MỐC ---------- */
   const GRID = 32; // khớp block của map-city.js
 
   /* Tuyến tới từng mốc, tính theo ô block [i, j] (x = i*32, y = j*32).
@@ -1279,7 +1380,14 @@
         if (mx > r[0] && mx < r[2] && my > r[1] && my < r[3]) return -1;
       let pen = 0; // cắt ngang sông: phạt nặng để ưu tiên đường khác
       for (let k = 0; k <= 4; k++) {
-        if (nearPoly(x0 + ((x1 - x0) * k) / 4, y0 + ((y1 - y0) * k) / 4, RIVER, 10.6)) {
+        if (
+          nearPoly(
+            x0 + ((x1 - x0) * k) / 4,
+            y0 + ((y1 - y0) * k) / 4,
+            RIVER,
+            10.6,
+          )
+        ) {
           pen = 40;
           break;
         }
@@ -1303,7 +1411,12 @@
         done[u] = true;
         const i = u % W1,
           j = (u / W1) | 0;
-        for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        for (const [di, dj] of [
+          [1, 0],
+          [-1, 0],
+          [0, 1],
+          [0, -1],
+        ]) {
           const a = i + di,
             b = j + dj;
           if (a < 0 || b < 0 || a > NX || b > NY) continue;
@@ -1325,7 +1438,12 @@
         j0 = Math.round((p[1] - 2.5) / GRID),
         i1 = Math.round((p[2] + 2.5) / GRID),
         j1 = Math.round((p[3] + 2.5) / GRID);
-      return [[i0, j0], [i1, j0], [i0, j1], [i1, j1]]
+      return [
+        [i0, j0],
+        [i1, j0],
+        [i0, j1],
+        [i1, j1],
+      ]
         .filter(([i, j]) => i <= NX && j <= NY)
         .map(([i, j]) => id(i, j));
     };
@@ -1441,18 +1559,25 @@
       }
       /* đi ngang ra đường đối diện bệ hiện tại (phía mốc đích), rồi chạy thẳng tới đúng hàng của ghim,
          rẽ vào ghim. Nếu đường đó không sát bệ đích thì dùng tuyến theo phố như cũ. */
-      const roadX =
-        c.x < curC.x ? curC.pad[0] - 2.5 : curC.pad[2] + 2.5;
+      const roadX = c.x < curC.x ? curC.pad[0] - 2.5 : curC.pad[2] + 2.5;
       const direct =
         Math.abs(roadX - (c.pad[2] + 2.5)) < 1 ||
         Math.abs(roadX - (c.pad[0] - 2.5)) < 1;
       let pts;
       if (direct) {
-        pts = [[wb.x, wb.y], [roadX, wb.y], [roadX, c.y], [c.x, c.y]];
+        pts = [
+          [wb.x, wb.y],
+          [roadX, wb.y],
+          [roadX, c.y],
+          [c.x, c.y],
+        ];
       } else {
         const hp = xy(here),
           lp = xy(nodes[nodes.length - 1]);
-        pts = [[wb.x, wb.y], [hp[0], wb.y]].concat(nodes.map(xy), [
+        pts = [
+          [wb.x, wb.y],
+          [hp[0], wb.y],
+        ].concat(nodes.map(xy), [
           [lp[0], c.y],
           [c.x, c.y],
         ]);
@@ -1475,11 +1600,14 @@
         }
       }
       /* dọn tuyến: bỏ điểm trùng và điểm thẳng hàng (kể cả đi quá rồi quay lại) */
-      for (let again = true; again; ) {
+      for (let again = true; again;) {
         again = false;
         for (let k = 1; k < pts.length - 1; k++) {
-          const A = pts[k - 1], B = pts[k], D = pts[k + 1];
-          const cr = (B[0] - A[0]) * (D[1] - B[1]) - (B[1] - A[1]) * (D[0] - B[0]);
+          const A = pts[k - 1],
+            B = pts[k],
+            D = pts[k + 1];
+          const cr =
+            (B[0] - A[0]) * (D[1] - B[1]) - (B[1] - A[1]) * (D[0] - B[0]);
           const same = Math.abs(B[0] - A[0]) + Math.abs(B[1] - A[1]) < 0.01;
           if (same || Math.abs(cr) < 0.01) {
             pts.splice(k, 1);
@@ -1491,7 +1619,10 @@
       const seg = [];
       let total = 0;
       for (let i = 1; i < pts.length; i++) {
-        const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+        const l = Math.hypot(
+          pts[i][0] - pts[i - 1][0],
+          pts[i][1] - pts[i - 1][1],
+        );
         seg.push(l);
         total += l;
       }
@@ -1541,7 +1672,8 @@
         wb.y = ay + (by - ay) * t;
         const a = cam.rz * RAD,
           sx = (bx - ax) * Math.cos(a) - (by - ay) * Math.sin(a);
-        if (Math.abs(sx) > 0.01) mansvg.style.transform = `scaleX(${sx < 0 ? -1 : 1})`;
+        if (Math.abs(sx) > 0.01)
+          mansvg.style.transform = `scaleX(${sx < 0 ? -1 : 1})`;
         setCol(col0.map((v, n) => v + (colTo[n] - v) * e));
         paths.forEach((p) => (p.style.strokeDashoffset = total * (1 - e)));
         redraw();
@@ -1638,7 +1770,7 @@
       const b = el(
         "button",
         "mp-lg",
-`<span class="no"><img src="${esc(c.logo)}" alt=""></span><span><small>${esc(c.years)}</small><b>${esc(c.name)}</b></span>`,
+        `<span class="no"><img src="${esc(c.logo)}" alt=""></span><span><small>${esc(c.years)}</small><b>${esc(c.name)}</b></span>`,
       );
       b.type = "button";
       b.style.setProperty("--c", c.color);
@@ -1655,14 +1787,17 @@
     info.setAttribute("aria-hidden", "true");
     const scroll = info.lastChild;
 
-        /* header kiểu iOS (chỉ hiện ≤1100px, xem CSS) */
+    /* header kiểu iOS (chỉ hiện ≤1100px, xem CSS) */
     const SV = {
       back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>',
       more: '<svg viewBox="0 0 24 24" aria-hidden="true" class="dots"><circle cx="5.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="18.5" cy="12" r="1.7"/></svg>',
       find: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg>',
       mic: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3" fill="currentColor"/><path d="M5.5 11.5a6.5 6.5 0 0013 0M12 18v3"/></svg>',
     };
-    const hdr = el("header", "mp-hdr", `
+    const hdr = el(
+      "header",
+      "mp-hdr",
+      `
       <div class="mp-nav">
         <button class="mp-nb back" type="button" aria-label="Quay lại">${SV.back}</button>
         <h1>${esc(TXT.title)}</h1>
@@ -1670,9 +1805,25 @@
       </div>
       <label class="mp-search">${SV.find}<input type="search" placeholder="Tìm kiếm" enterkeyhint="search" autocomplete="off" aria-label="Tìm kiếm">${SV.mic}</label>
       <ul class="mp-res" hidden></ul>
-      <div class="mp-menu" hidden><button type="button" data-a="ov">Xem toàn cảnh</button><button type="button" data-a="n">Về hướng Bắc</button></div>`);
-    const loading = el("div", "mp-loading", Lang.t("Loading map…", "Đang tải bản đồ…"));
-    root.append(view, title, sign, scaleEl, compass, ctl, legend, info, hdr, loading);
+      <div class="mp-menu" hidden><button type="button" data-a="ov">Xem toàn cảnh</button><button type="button" data-a="n">Về hướng Bắc</button></div>`,
+    );
+    const loading = el(
+      "div",
+      "mp-loading",
+      Lang.t("Loading map…", "Đang tải bản đồ…"),
+    );
+    root.append(
+      view,
+      title,
+      sign,
+      scaleEl,
+      compass,
+      ctl,
+      legend,
+      info,
+      hdr,
+      loading,
+    );
     body.append(root);
 
     let markers = new Map(),
@@ -1846,8 +1997,7 @@
             : `translate(${px}px,${py}px)`;
           b.el.style.zIndex = py;
         }
-        if (b.ar && rzc)
-          b.ar.style.transform = `rotate(${b.deg + cam.rz}deg)`;
+        if (b.ar && rzc) b.ar.style.transform = `rotate(${b.deg + cam.rz}deg)`;
       }
 
       if (rzc) {
@@ -2002,9 +2152,7 @@
           ${gal.length ? `<div class="mp-proj" style="margin-top:14px">${gal.map(() => `<figure class="mp-pj"><i></i></figure>`).join("")}</div>` : ""}
         </div>`;
       bgTry(scroll.querySelector(".mp-cover"), c.cover);
-      scroll
-        .querySelectorAll(".mp-pj i")
-        .forEach((n, i) => bgTry(n, gal[i]));
+      scroll.querySelectorAll(".mp-pj i").forEach((n, i) => bgTry(n, gal[i]));
       scroll.scrollTop = 0;
     }
 
@@ -2038,29 +2186,59 @@
     }
 
     info.querySelector(".mp-dot.r").addEventListener("click", closeInfo);
-        /* --- header: quay lại / menu / tìm kiếm --- */
-    const hq = hdr.querySelector("input"), hres = hdr.querySelector(".mp-res"),
-      hmenu = hdr.querySelector(".mp-menu"), hmore = hdr.querySelector(".more");
-    const fold = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").toLowerCase();
+    /* --- header: quay lại / menu / tìm kiếm --- */
+    const hq = hdr.querySelector("input"),
+      hres = hdr.querySelector(".mp-res"),
+      hmenu = hdr.querySelector(".mp-menu"),
+      hmore = hdr.querySelector(".more");
+    const fold = (s) =>
+      s
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/đ/g, "d")
+        .toLowerCase();
     const found = () => {
       const k = fold(hq.value.trim());
-      return k ? COMPANIES.filter((c) => fold(`${c.name} ${c.aka || ""} ${c.role} ${c.years}`).includes(k)) : [];
+      return k
+        ? COMPANIES.filter((c) =>
+            fold(`${c.name} ${c.aka || ""} ${c.role} ${c.years}`).includes(k),
+          )
+        : [];
     };
     const showRes = () => {
       const l = found();
       hres.hidden = !hq.value.trim();
       hres.innerHTML = l.length
-        ? l.map((c0) => { const c = locC(c0); return `<li><button type="button" data-id="${c.id}" style="--c:${c.color}"><span class="no"><img src="${esc(c.logo)}" alt=""></span><span><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.years)}</small></span></button></li>`; }).join("")
+        ? l
+            .map((c0) => {
+              const c = locC(c0);
+              return `<li><button type="button" data-id="${c.id}" style="--c:${c.color}"><span class="no"><img src="${esc(c.logo)}" alt=""></span><span><b>${esc(c.name)}</b><small>${esc(c.role)} · ${esc(c.years)}</small></span></button></li>`;
+            })
+            .join("")
         : `<li class="none">${Lang.t("Not found", "Không tìm thấy")}</li>`;
     };
-    const pick = (id) => { hq.value = ""; showRes(); hq.blur(); select(id); };
-    const setMenu = (on) => { hmenu.hidden = !on; hmore.setAttribute("aria-expanded", String(on)); };
+    const pick = (id) => {
+      hq.value = "";
+      showRes();
+      hq.blur();
+      select(id);
+    };
+    const setMenu = (on) => {
+      hmenu.hidden = !on;
+      hmore.setAttribute("aria-expanded", String(on));
+    };
 
     hq.addEventListener("input", showRes);
     hq.addEventListener("keydown", (e) => {
-      e.stopPropagation();                       // không để phím Q / E / 1-4 điều khiển camera khi đang gõ
-      if (e.key === "Enter") { const l = found(); if (l[0]) pick(l[0].id); }
-      else if (e.key === "Escape") { hq.value = ""; showRes(); hq.blur(); }
+      e.stopPropagation(); // không để phím Q / E / 1-4 điều khiển camera khi đang gõ
+      if (e.key === "Enter") {
+        const l = found();
+        if (l[0]) pick(l[0].id);
+      } else if (e.key === "Escape") {
+        hq.value = "";
+        showRes();
+        hq.blur();
+      }
     });
     hres.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-id]");
@@ -2069,17 +2247,33 @@
     hdr.querySelector(".back").addEventListener("click", () => {
       setMenu(false);
       if (sel) closeInfo();
-      else { userMoved = false; fly(overview(), 800); }
+      else {
+        userMoved = false;
+        fly(overview(), 800);
+      }
     });
-    hmore.addEventListener("click", (e) => { e.stopPropagation(); setMenu(hmenu.hidden); });
+    hmore.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMenu(hmenu.hidden);
+    });
     hmenu.addEventListener("click", (e) => {
       const a = e.target.closest("button")?.dataset.a;
       if (!a) return;
       setMenu(false);
-      if (a === "ov") { if (sel) closeInfo(); else { userMoved = false; fly(overview(), 800); } }
-      else nudge({ rz: 0, rx: DEF.rx });
+      if (a === "ov") {
+        if (sel) closeInfo();
+        else {
+          userMoved = false;
+          fly(overview(), 800);
+        }
+      } else nudge({ rz: 0, rx: DEF.rx });
     });
-    root.addEventListener("pointerdown", (e) => { if (!e.target.closest(".mp-hdr")) { setMenu(false); hres.hidden = true; } });
+    root.addEventListener("pointerdown", (e) => {
+      if (!e.target.closest(".mp-hdr")) {
+        setMenu(false);
+        hres.hidden = true;
+      }
+    });
     /* --- nút điều khiển --- */
     const nudge = (d) => {
       userMoved = true;
@@ -2345,7 +2539,7 @@
       else if (k >= "1" && k <= String(COMPANIES.length))
         select(COMPANIES[+k - 1].id);
     });
-        function freeze(on) {
+    function freeze(on) {
       if (on === frozen || !root.isConnected) return;
       frozen = on;
       root.classList.toggle("frz", on);
@@ -2417,9 +2611,17 @@
       sign.innerHTML = `<em>${esc(TXT.sign1)}</em><span>${esc(TXT.sign2)}</span>`;
       hq.placeholder = Lang.t("Search", "Tìm kiếm");
       hq.setAttribute("aria-label", Lang.t("Search", "Tìm kiếm"));
-      hdr.querySelector(".back").setAttribute("aria-label", Lang.t("Back", "Quay lại"));
-      hmenu.querySelector('[data-a="ov"]').textContent = Lang.t("Overview", "Xem toàn cảnh");
-      hmenu.querySelector('[data-a="n"]').textContent = Lang.t("Face north", "Về hướng Bắc");
+      hdr
+        .querySelector(".back")
+        .setAttribute("aria-label", Lang.t("Back", "Quay lại"));
+      hmenu.querySelector('[data-a="ov"]').textContent = Lang.t(
+        "Overview",
+        "Xem toàn cảnh",
+      );
+      hmenu.querySelector('[data-a="n"]').textContent = Lang.t(
+        "Face north",
+        "Về hướng Bắc",
+      );
       compass.setAttribute("aria-label", Lang.t("Face north", "Về hướng Bắc"));
       if (!hres.hidden) showRes();
       if (sel) fill(BY[sel]);
@@ -2481,7 +2683,10 @@
         const t0 = performance.now();
         const poll = () => {
           if (!root.isConnected) return;
-          if (!win.classList.contains("gn-hide") || performance.now() - t0 > 2000)
+          if (
+            !win.classList.contains("gn-hide") ||
+            performance.now() - t0 > 2000
+          )
             requestAnimationFrame(boot);
           else requestAnimationFrame(poll);
         };

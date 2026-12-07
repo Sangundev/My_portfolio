@@ -11,7 +11,9 @@
 
 /* ---------- 1. TOKENS ---------- */
 :root {
-  --ui-font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --ui-font:
+    -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial,
+    sans-serif;
   --menubar-h: 34px;
   --dock-space: 120px;
 
@@ -28,24 +30,45 @@
   --welcome-sub: clamp(18px, 2.2vw, 48px);
   --welcome-title: clamp(56px, 7.6vw, 200px);
 
-  --ease: cubic-bezier(.22, 1, .36, 1);
-  --spring: cubic-bezier(.34, 1.3, .64, 1);      /* fallback */
-  --pop: cubic-bezier(.34, 1.56, .64, 1);        /* nảy rõ hơn: dấu trừ, nhóm mới */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.3, 0.64, 1); /* fallback */
+  --pop: cubic-bezier(0.34, 1.56, 0.64, 1); /* nảy rõ hơn: dấu trừ, nhóm mới */
 }
 
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
-    --spring: linear(0, .006, .025 2.8%, .101 6.1%, .539 18.9%, .721 25.3%, .849 31.5%,
-      .937 38.1%, .968 41.8%, .991 45.7%, 1.006 50.1%, 1.015 55%, 1.017 63.9%, 1.001);
+    --spring: linear(
+      0,
+      0.006,
+      0.025 2.8%,
+      0.101 6.1%,
+      0.539 18.9%,
+      0.721 25.3%,
+      0.849 31.5%,
+      0.937 38.1%,
+      0.968 41.8%,
+      0.991 45.7%,
+      1.006 50.1%,
+      1.015 55%,
+      1.017 63.9%,
+      1.001
+    );
   }
 }
 
 @media (min-width: 1600px) {
-  :root { --note-w: 360px; --note-text: 15px; }
+  :root {
+    --note-w: 360px;
+    --note-text: 15px;
+  }
 }
 
 @media (min-width: 2200px) {
-  :root { --note-w: 420px; --note-title: 17px; --note-text: 17px; }
+  :root {
+    --note-w: 420px;
+    --note-title: 17px;
+    --note-text: 17px;
+  }
 }
 
 #desktop.is-tablet {
@@ -57,7 +80,10 @@
 }
 
 @media (orientation: landscape) {
-  #desktop.is-tablet { --welcome-y: 74%; --welcome-title: clamp(56px, 9vw, 100px); }
+  #desktop.is-tablet {
+    --welcome-y: 74%;
+    --welcome-title: clamp(56px, 9vw, 100px);
+  }
 }
 
 #desktop.is-phone {
@@ -73,7 +99,6 @@
   --note-text: 13px;
   --welcome-title: clamp(52px, 18vw, 90px);
 }
-
 
 /* ---------- 2. DESKTOP ---------- */
 #desktop {
@@ -97,7 +122,6 @@
   overscroll-behavior: contain;
   -webkit-overflow-scrolling: touch;
 }
-
 
 /* ---------- 3. ICON ---------- */
 .desktop-icons {
@@ -124,10 +148,10 @@
   -webkit-tap-highlight-color: transparent;
 
   transition:
-    transform .5s var(--spring),
-    translate .5s var(--spring),
-    scale .5s var(--spring),
-    opacity .25s ease;
+    transform 0.5s var(--spring),
+    translate 0.5s var(--spring),
+    scale 0.5s var(--spring),
+    opacity 0.25s ease;
 }
 
 .desk-icon img {
@@ -137,7 +161,9 @@
   object-fit: contain;
   pointer-events: none;
   -webkit-user-drag: none;
-  transition: transform .45s var(--spring), filter .3s ease;
+  transition:
+    transform 0.45s var(--spring),
+    filter 0.3s ease;
 }
 
 .desk-icon .label {
@@ -158,18 +184,22 @@
   body:not(.desktop-edit-mode) .desk-icon:not(.dragging):not(.pressed):hover {
     transform: translateY(-4px);
   }
-  body:not(.desktop-edit-mode) .desk-icon:not(.dragging):not(.pressed):hover > img {
+  body:not(.desktop-edit-mode)
+    .desk-icon:not(.dragging):not(.pressed):hover
+    > img {
     transform: scale(1.08);
   }
-  body:not(.desktop-edit-mode) .desk-group:not(.dragging):not(.pressed):hover > .group-tile {
+  body:not(.desktop-edit-mode)
+    .desk-group:not(.dragging):not(.pressed):hover
+    > .group-tile {
     transform: scale(1.08);
   }
 }
 
 /* Nhấn xuống: co nhanh, nhả ra thì bật lại bằng lò xo */
 .desk-icon.pressed {
-  scale: .94;
-  transition: scale .12s var(--ease);
+  scale: 0.94;
+  transition: scale 0.12s var(--ease);
 }
 
 /* Đang kéo: nhấc lên. Không transition `translate` nên bám ngón tay tức thì */
@@ -178,38 +208,62 @@
   cursor: grabbing;
   scale: 1.08;
   will-change: translate;
-  transition: scale .3s var(--pop), opacity .2s ease;
+  transition:
+    scale 0.3s var(--pop),
+    opacity 0.2s ease;
 }
 
 .desk-icon.dragging > .group-tile {
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .2));
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.2));
 }
 /* Bị xóa bằng dấu trừ */
 .desk-icon.is-removing {
   opacity: 0;
-  scale: .6;
+  scale: 0.6;
   pointer-events: none;
 }
 
-
 /* ---------- 4. EDIT MODE (lắc + dấu trừ kiểu iOS) ---------- */
-@keyframes jig-a { from { rotate: -1.4deg; } to { rotate: 1.4deg; } }
-@keyframes jig-b { from { rotate: 1.4deg; } to { rotate: -1.4deg; } }
-@keyframes minus-in { from { opacity: 0; scale: .4; } to { opacity: 1; scale: 1; } }
+@keyframes jig-a {
+  from {
+    rotate: -1.4deg;
+  }
+  to {
+    rotate: 1.4deg;
+  }
+}
+@keyframes jig-b {
+  from {
+    rotate: 1.4deg;
+  }
+  to {
+    rotate: -1.4deg;
+  }
+}
+@keyframes minus-in {
+  from {
+    opacity: 0;
+    scale: 0.4;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
 
 .desktop-edit-mode :is(.desk-icon, .group-item):not(.dragging) {
-  animation: jig-a .18s ease-in-out infinite alternate;
+  animation: jig-a 0.18s ease-in-out infinite alternate;
 }
 
 .desktop-edit-mode :is(.desk-icon, .group-item):nth-child(2n):not(.dragging) {
   animation-name: jig-b;
-  animation-duration: .2s;
-  animation-delay: -.07s;
+  animation-duration: 0.2s;
+  animation-delay: -0.07s;
 }
 
 .desktop-edit-mode :is(.desk-icon, .group-item):nth-child(3n):not(.dragging) {
-  animation-duration: .16s;
-  animation-delay: -.11s;
+  animation-duration: 0.16s;
+  animation-delay: -0.11s;
 }
 
 .desktop-edit-mode :is(.desk-icon, .group-item)::before {
@@ -225,21 +279,23 @@
   justify-content: center;
   border-radius: 50%;
   background: #8e8e93;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, .25);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
   font: 600 15px/19px var(--ui-font);
   color: #fff;
   pointer-events: none;
-  animation: minus-in .4s var(--pop) both;
+  animation: minus-in 0.4s var(--pop) both;
 }
 
 /* Icon đích và icon đang kéo ẩn dấu trừ; thả ra thì bật lại */
-.desktop-edit-mode :is(.desk-icon, .group-item):is(.merge-target, .dragging)::before {
+.desktop-edit-mode
+  :is(.desk-icon, .group-item):is(.merge-target, .dragging)::before {
   animation: none;
   opacity: 0;
-  scale: .4;
-  transition: opacity .15s ease, scale .2s ease;
+  scale: 0.4;
+  transition:
+    opacity 0.15s ease,
+    scale 0.2s ease;
 }
-
 
 /* ---------- 5. GỘP NHÓM ---------- */
 .desk-icon.merge-target > img,
@@ -257,13 +313,29 @@
   height: calc(var(--icon-img) + 16px);
   translate: -50% 0;
   border-radius: 20px;
-  background: rgba(0, 122, 255, .16);
-  outline: 2px solid rgba(0, 122, 255, .5);
-  animation: glow .35s var(--pop) both;
+  background: rgba(0, 122, 255, 0.16);
+  outline: 2px solid rgba(0, 122, 255, 0.5);
+  animation: glow 0.35s var(--pop) both;
 }
 
-@keyframes glow { from { opacity: 0; scale: .6; } to { opacity: 1; scale: 1; } }
-@keyframes group-pop { from { scale: .6; } to { scale: 1; } }
+@keyframes glow {
+  from {
+    opacity: 0;
+    scale: 0.6;
+  }
+  to {
+    opacity: 1;
+    scale: 1;
+  }
+}
+@keyframes group-pop {
+  from {
+    scale: 0.6;
+  }
+  to {
+    scale: 1;
+  }
+}
 
 .desk-group .group-tile {
   width: var(--icon-img);
@@ -274,9 +346,9 @@
   grid: 1fr 1fr / 1fr 1fr;
   gap: 6%;
   border-radius: 22%;
-  background: rgba(120, 120, 128, .22);
+  background: rgba(120, 120, 128, 0.22);
   pointer-events: none;
-  transition: transform .45s var(--spring);
+  transition: transform 0.45s var(--spring);
 }
 
 .desk-icon .group-tile img {
@@ -285,8 +357,9 @@
   object-fit: contain;
 }
 
-.desk-group.group-pop .group-tile { animation: group-pop .5s var(--pop); }
-
+.desk-group.group-pop .group-tile {
+  animation: group-pop 0.5s var(--pop);
+}
 
 /* ---------- 6. PANEL NỘI DUNG NHÓM ---------- */
 .group-overlay {
@@ -296,37 +369,59 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(0, 0, 0, .18);
+  background: rgba(0, 0, 0, 0.18);
   -webkit-backdrop-filter: blur(14px);
   backdrop-filter: blur(14px);
   touch-action: none;
-  animation: fade-in .22s ease both;
-  transition: opacity .22s ease;
+  animation: fade-in 0.22s ease both;
+  transition: opacity 0.22s ease;
 }
 
-.group-overlay.is-closing { opacity: 0; pointer-events: none; animation: none; }
+.group-overlay.is-closing {
+  opacity: 0;
+  pointer-events: none;
+  animation: none;
+}
 
 .group-panel {
   width: min(420px, calc(100vw - 32px));
   box-sizing: border-box;
   padding: 20px 20px 26px;
   border-radius: 28px;
-  background: rgba(255, 255, 255, .7);
-  box-shadow: 0 20px 60px rgba(0, 0, 0, .25);
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
   touch-action: none;
   transform-origin: var(--ox, 50%) var(--oy, 50%);
-  animation: panel-in .5s var(--spring) both;
+  animation: panel-in 0.5s var(--spring) both;
 }
 
 .group-overlay.is-closing .group-panel {
   animation: none;
   opacity: 0;
-  transform: scale(.3);
-  transition: transform .24s var(--ease), opacity .2s ease;
+  transform: scale(0.3);
+  transition:
+    transform 0.24s var(--ease),
+    opacity 0.2s ease;
 }
 
-@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes panel-in { from { opacity: 0; transform: scale(.25); } to { opacity: 1; transform: none; } }
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes panel-in {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 input.group-title {
   display: block;
@@ -334,7 +429,7 @@ input.group-title {
   box-sizing: border-box;
   margin: 0 0 18px;
   padding: 6px 10px;
-  font: 600 17px/1.3 var(--ui-font);      /* >= 16px để iOS không tự zoom */
+  font: 600 17px/1.3 var(--ui-font); /* >= 16px để iOS không tự zoom */
   color: #111;
   text-align: center;
   background: transparent;
@@ -343,11 +438,15 @@ input.group-title {
   outline: none;
   caret-color: #007aff;
   touch-action: manipulation;
-  transition: background .2s ease;
+  transition: background 0.2s ease;
 }
 
-input.group-title:hover { background: rgba(0, 0, 0, .05); }
-input.group-title:focus { background: rgba(120, 120, 128, .16); }
+input.group-title:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+input.group-title:focus {
+  background: rgba(120, 120, 128, 0.16);
+}
 
 .group-grid {
   display: grid;
@@ -367,7 +466,9 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   -webkit-user-select: none;
   -webkit-touch-callout: none;
   touch-action: none;
-  transition: translate .45s var(--spring), scale .3s var(--pop);
+  transition:
+    translate 0.45s var(--spring),
+    scale 0.3s var(--pop);
 }
 
 .group-item img {
@@ -393,10 +494,9 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   z-index: 30;
   scale: 1.12;
   cursor: grabbing;
-  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, .25));
-  transition: scale .3s var(--pop);
+  filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.25));
+  transition: scale 0.3s var(--pop);
 }
-
 
 /* ---------- 7. STICKY NOTE ---------- */
 .sticky-note {
@@ -409,31 +509,51 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   padding: var(--note-pad);
   background: var(--note-bg);
   border-radius: 14px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, .14);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.14);
   color: #1a1a1a;
   user-select: none;
   -webkit-user-select: none;
 
   transition:
-    translate .8s var(--spring),
-    scale .5s var(--spring),
-    rotate .5s var(--spring),
-    transform .4s var(--spring),
-    box-shadow .4s ease;
+    translate 0.8s var(--spring),
+    scale 0.5s var(--spring),
+    rotate 0.5s var(--spring),
+    transform 0.4s var(--spring),
+    box-shadow 0.4s ease;
 }
 
-.sticky-note h3 { margin: 0 0 14px; font-size: var(--note-title); font-weight: 600; line-height: 1.3; letter-spacing: .2px; }
-.sticky-note ul { margin: 0; padding: 0; list-style: none; }
-.sticky-note li { margin: 0; font-size: var(--note-text); line-height: 1.9; }
-.sticky-note li.done { text-decoration: line-through; opacity: .6; }
+.sticky-note h3 {
+  margin: 0 0 14px;
+  font-size: var(--note-title);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0.2px;
+}
+.sticky-note ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sticky-note li {
+  margin: 0;
+  font-size: var(--note-text);
+  line-height: 1.9;
+}
+.sticky-note li.done {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
 
-#desktop.is-desktop .sticky-note { cursor: grab; touch-action: none; }
+#desktop.is-desktop .sticky-note {
+  cursor: grab;
+  touch-action: none;
+}
 
 @media (hover: hover) {
   #desktop.is-desktop .sticky-note:not(.is-dragging):hover {
     transform: translateY(-3px);
-    rotate: -.4deg;
-    box-shadow: 0 14px 30px rgba(0, 0, 0, .18);
+    rotate: -0.4deg;
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
   }
 }
 
@@ -443,12 +563,17 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   cursor: grabbing;
   scale: 1.03;
   rotate: -1.2deg;
-  box-shadow: 0 24px 50px rgba(0, 0, 0, .22);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.22);
   will-change: translate;
-  transition: scale .3s var(--spring), rotate .3s var(--spring), box-shadow .3s ease;
+  transition:
+    scale 0.3s var(--spring),
+    rotate 0.3s var(--spring),
+    box-shadow 0.3s ease;
 }
 
-#desktop.is-tablet .sticky-note { top: 55px; }
+#desktop.is-tablet .sticky-note {
+  top: 55px;
+}
 
 #desktop.is-phone .sticky-note {
   position: relative;
@@ -461,9 +586,12 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   margin: 24px auto 0;
 }
 
-#desktop.is-phone.is-tiny .sticky-note { width: calc(100% - 16px); }
-#desktop.is-phone.is-tiny .sticky-note li { line-height: 1.8; }
-
+#desktop.is-phone.is-tiny .sticky-note {
+  width: calc(100% - 16px);
+}
+#desktop.is-phone.is-tiny .sticky-note li {
+  line-height: 1.8;
+}
 
 /* ---------- 8. WELCOME ----------
    Căn giữa bằng `translate`, chuyển động vào bằng `transform`
@@ -489,8 +617,14 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
 }
 
 @keyframes welcome-in {
-  from { opacity: 0; transform: translateY(90px); }
-  to   { opacity: 1; transform: none; }
+  from {
+    opacity: 0;
+    transform: translateY(90px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 .welcome-sub,
@@ -502,8 +636,12 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   white-space: nowrap;
 }
 
-.welcome-sub   { font-size: var(--welcome-sub); }
-.welcome-title { font-size: var(--welcome-title); }
+.welcome-sub {
+  font-size: var(--welcome-sub);
+}
+.welcome-title {
+  font-size: var(--welcome-title);
+}
 
 .welcome {
   color: var(--welcome-color, inherit);
@@ -517,7 +655,11 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   font-weight: 400;
 }
 
-.welcome-space { display: inline-block; width: .3em; flex-shrink: 0; }
+.welcome-space {
+  display: inline-block;
+  width: 0.3em;
+  flex-shrink: 0;
+}
 
 #desktop.is-phone .welcome {
   position: relative;
@@ -531,7 +673,6 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   margin: 12px 0 28px;
   padding: 0 20px;
 }
-
 
 /* ---------- 9. LƯỚI RESPONSIVE (.is-responsive do JS gắn) ----------
    Kích thước icon nằm trong biến nên chỉ cần đổi biến. */
@@ -581,7 +722,9 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   touch-action: auto;
 }
 
-.desktop-edit-mode .desktop-icons.is-responsive .desk-icon { touch-action: none; }
+.desktop-edit-mode .desktop-icons.is-responsive .desk-icon {
+  touch-action: none;
+}
 
 /* Tên tối đa 2 dòng, không bị cắt/mất */
 .desktop-icons.is-responsive .desk-icon .label {
@@ -621,12 +764,18 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
   padding: 0 12px;
 }
 
-
 /* ---------- 10. GIẢM CHUYỂN ĐỘNG ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .desk-icon, .desk-icon::before, .desk-icon::after, .desk-icon > *,
-  .group-item, .group-item::before, .group-overlay, .group-panel,
-  .sticky-note, .welcome {
+  .desk-icon,
+  .desk-icon::before,
+  .desk-icon::after,
+  .desk-icon > *,
+  .group-item,
+  .group-item::before,
+  .group-overlay,
+  .group-panel,
+  .sticky-note,
+  .welcome {
     animation: none !important;
     transition: none !important;
   }
@@ -634,20 +783,27 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
 
 /* Giữ đủ lâu: icon phình lên rồi nhỏ lại (kiểu iOS) lúc vào edit mode */
 @keyframes lift-pop {
-  0%   { scale: .94; }
-  45%  { scale: 1.2; }
-  100% { scale: 1; }
+  0% {
+    scale: 0.94;
+  }
+  45% {
+    scale: 1.2;
+  }
+  100% {
+    scale: 1;
+  }
 }
 
 .desk-icon.pop > img,
 .desk-icon.pop > .group-tile,
 .group-item.pop > img {
-  animation: lift-pop .5s var(--ease) both;
+  animation: lift-pop 0.5s var(--ease) both;
 }
 /* Nền tối: wallpaper.js thêm class wp-dark vào <body> */
 body.wp-dark {
   --label-color: #fff;
-  --label-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  --label-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
   --welcome-color: #fff;
-  --welcome-shadow: 0 2px 18px rgba(0, 0, 40, .55), 0 1px 3px rgba(0, 0, 0, .35);
+  --welcome-shadow:
+    0 2px 18px rgba(0, 0, 40, 0.55), 0 1px 3px rgba(0, 0, 0, 0.35);
 }
