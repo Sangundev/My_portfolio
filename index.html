@@ -73,6 +73,7 @@
     <!-- responsive.css (đã gộp ios.css): nạp CUỐI CÙNG để ghi đè mọi file khác -->
     <link rel="stylesheet" href="css/spotlight.css" />
     <link rel="stylesheet" href="css/dynamic-island.css" />
+    <link rel="stylesheet" href="css/siri.css" />
     <link rel="stylesheet" href="css/responsive.css" />
 
     <!-- JS: defer = tải song song, chạy đúng thứ tự sau khi parse xong DOM.
@@ -99,6 +100,7 @@
     <script src="js/spotlight.js" defer></script>
     <script src="js/dynamic-island.js" defer></script>
     <script src="js/spotify-player.js" defer></script>
+    <script src="js/siri.js" defer></script>
     <!-- <script src="js/apps/tool/build-map-data.mjs" defer></script> -->
   </head>
 
@@ -113,14 +115,30 @@
           width="32"
           height="32"
         />
-        <span class="menu-item active">NgocSang Portfolio</span>
+        <span class="menu-item active">NgocSang</span>
+        <a
+          class="menu-item"
+          href="https://sangundev.github.io/Showcase/home"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color: inherit; text-decoration: none"
+          >Showcase</a
+        >
+        <a
+          class="menu-item"
+          href="portfolio.html"
+          target="_blank"
+          rel="noopener noreferrer"
+          style="color: inherit; text-decoration: none"
+          >Profile</a
+        >
         <a
           class="menu-item"
           href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
           target="_blank"
           rel="noopener noreferrer"
           style="color: inherit; text-decoration: none"
-          >NgocSang_CV.pdf</a
+          >CV</a
         >
         <span
           class="menu-item"
@@ -129,14 +147,6 @@
           tabindex="0"
           data-i18n="contact"
           >Contact</span
-        >
-        <a
-          class="menu-item"
-          href="portfolio.html"
-          target="_blank"
-          rel="noopener noreferrer"
-          style="color: inherit; text-decoration: none"
-          >Portfolio</a
         >
         <!-- <span class="menu-item" data-lang-switch role="button" tabindex="0">EN / VI</span> -->
       </nav>

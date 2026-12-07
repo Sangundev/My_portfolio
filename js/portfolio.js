@@ -597,10 +597,17 @@
     const cards = stack ? $$(".card", stack) : [];
     if (!cards.length) return;
 
-    cards.forEach((c) => {
+    // thứ tự theo thẻ: Website, Mobile, Branding
+    const LINKS = [
+      "https://sangundev.github.io/Showcase/home/website",
+      "https://sangundev.github.io/Showcase/home/mini-app",
+      "https://sangundev.github.io/Showcase/index.html",
+    ];
+
+    cards.forEach((c, i) => {
       c.style.cursor = "pointer";
       c.addEventListener("click", () => {
-        location.href = "https://sangundev.github.io/Showcase/";
+        window.open(LINKS[i], "_blank", "noopener"); // mở tab mới
       });
     });
 

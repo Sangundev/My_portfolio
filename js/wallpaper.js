@@ -20,7 +20,7 @@ document.addEventListener("DOMContentLoaded", () => {
       pos: "center 40%",
       dark: true,
     },
-    { name: "Wall 4", img: "assets/wallpapers/wall_4.webp" },
+    { name: "Wall 4", img: "assets/wallpapers/wall_4.webp", dark: true },
     {
       name: "Lavender",
       bg: "linear-gradient(135deg,#c9c3ff,#a8d0ff 45%,#f3c6ff)",
@@ -48,8 +48,8 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   ];
 
-  const KEY = "portfolio-wallpaper";
-  const DEFAULT_WALLPAPER = 2; // 0 = Wall 1, 1 = Wall 2, 2 = Wall 3, ...
+  const KEY = "portfolio-wallpaper-v2";
+  const DEFAULT_WALLPAPER = 3; // 0 = Wall 1, 1 = Wall 2, 2 = Wall 3, 3 = Wall 4
   const TRIGGERS = '#menubar .logo, .dock-icon[data-label="Settings"]';
   const desktop = document.querySelector("#desktop");
   if (!desktop) return;
