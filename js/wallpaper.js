@@ -14,7 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const WALLPAPERS = [
     { name: "Wall 1",   img: "assets/wallpapers/wall_1.jpg.webp", dark: true },
     { name: "Wall 2",   img: "assets/wallpapers/wall_2.jpg.webp", dark: true },
-    { name: "Wall 3",   img: "assets/wallpapers/wall_3.webp", pos: "center 40%" },
+    { name: "Wall 3",   img: "assets/wallpapers/wall_3.webp", pos: "center 40%", dark: true },
     { name: "Wall 4",   img: "assets/wallpapers/wall_4.webp" },
     { name: "Lavender", bg: "linear-gradient(135deg,#c9c3ff,#a8d0ff 45%,#f3c6ff)", dark: false },
     { name: "Sunset",   bg: "linear-gradient(135deg,#ffd1a8,#ff9fb8 50%,#9d8cff)", dark: false },
@@ -24,6 +24,7 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
 
   const KEY = "portfolio-wallpaper";
+    const DEFAULT_WALLPAPER = 2;   // 0 = Wall 1, 1 = Wall 2, 2 = Wall 3, ...
   const TRIGGERS = '#menubar .logo, .dock-icon[data-label="Settings"]';
   const desktop = document.querySelector("#desktop");
   if (!desktop) return;
@@ -193,7 +194,7 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   desktop.addEventListener("contextmenu", (e) => {
-    if (e.target.closest(".desk-icon, .sticky-note, .group-overlay")) return;
+    if (e.target.closest(".desk-icon, .sticky-note, .group-overlay, .widgets, .spotlight")) return;
     e.preventDefault();
     closeMenu();
 
@@ -226,9 +227,12 @@ document.addEventListener("DOMContentLoaded", () => {
     closePicker();
   });
 
-  /* ---------- Khôi phục lựa chọn đã lưu (chưa lưu thì giữ nền cũ) ---------- */
+  /* ---------- Khôi phục lựa chọn đã lưu (chưa lưu thì dùng nền mặc định) ---------- */
+  let start = DEFAULT_WALLPAPER;
   try {
     const saved = localStorage.getItem(KEY);
-    if (saved !== null) apply(Number(saved));
+    const n = Number(saved);
+    if (saved !== null && Number.isInteger(n) && WALLPAPERS[n]) start = n;
   } catch {}
+  apply(start);
 });

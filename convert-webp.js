@@ -1,87 +1,72 @@
 const fs = require('fs');
 const path = require('path');
-const sharp = require('sharp');
 
-const ROOT = __dirname;
-const ASSETS = path.join(ROOT, 'assets');
 const IMG_RE = /\.(png|jpe?g)$/i;
 const CODE_RE = /\.(html|css|js|json)$/i;
 const SKIP_DIRS = ['node_modules', '.git'];
-const QUALITY = 80;
-const MAX_SIDE = 16383; // giới hạn của WebP, có thể giảm xuống 4096 nếu muốn
-const DRY = process.argv.includes('--dry');
+const SKIP_FILES = ['package-lock.json'];
+const YES = process.argv.includes('--yes');
+
+function findRoot() {
+  let dir = __dirname;
+  for (let i = 0; i < 4; i++) {
+    if (fs.existsSync(path.join(dir, 'assets'))) return dir;
+    dir = path.dirname(dir);
+  }
+  return __dirname;
+}
+const ROOT = findRoot();
+const ASSETS = path.join(ROOT, 'assets');
+const rel = (p) => path.relative(ROOT, p).split(path.sep).join('/');
 
 function walk(dir, test, out = []) {
   for (const f of fs.readdirSync(dir, { withFileTypes: true })) {
     if (SKIP_DIRS.includes(f.name)) continue;
     const p = path.join(dir, f.name);
     if (f.isDirectory()) walk(p, test, out);
-    else if (test.test(f.name)) out.push(p);
+    else if (test.test(f.name) && !SKIP_FILES.includes(f.name)) out.push(p);
   }
   return out;
 }
 
-(async () => {
-  const images = walk(ASSETS, IMG_RE);
-  const map = [];
-  const converted = [];
-  const outputs = new Set();
-  let saved = 0;
+if (!fs.existsSync(ASSETS)) { console.log('Không thấy thư mục assets tại', ROOT); process.exit(1); }
 
-  // 1. Chuyển sang WebP
-  for (const img of images) {
-    const out = img.replace(IMG_RE, '.webp');
-    const rel = 'assets/' + path.relative(ASSETS, img).split(path.sep).join('/');
+const codeText = walk(ROOT, CODE_RE)
+  .filter((f) => f !== __filename)
+  .map((f) => fs.readFileSync(f, 'utf8'))
+  .join('\n')
+  .toLowerCase();
 
-    if (outputs.has(out)) { console.log('⚠ trùng tên, bỏ qua:', rel); continue; }
-    try {
-      const buf = await sharp(img)
-        .resize({ width: MAX_SIDE, height: MAX_SIDE, fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: QUALITY })
-        .toBuffer();
-      const oldSize = fs.statSync(img).size;
-      if (buf.length === 0) throw new Error('file rỗng');
-      if (buf.length >= oldSize) { console.log('= WebP không nhẹ hơn, giữ nguyên:', rel); continue; }
+const candidates = [], stillUsed = [], noTwin = [];
+for (const img of walk(ASSETS, IMG_RE)) {
+  const twin = img.replace(IMG_RE, '.webp');
+  const r = rel(img);
+  const hasTwin = fs.existsSync(twin) && fs.statSync(twin).size > 0;
+  if (!hasTwin) { noTwin.push(r); continue; }
+  const key = r.toLowerCase();
+  if (codeText.includes(key) || codeText.includes(encodeURI(r).toLowerCase())) stillUsed.push(r);
+  else candidates.push(img);
+}
 
-      if (!DRY) fs.writeFileSync(out, buf);
-      outputs.add(out);
-      map.push([rel, rel.replace(IMG_RE, '.webp')]);
-      converted.push(img);
-      saved += oldSize - buf.length;
-      console.log('✔', rel, `(${(oldSize / 1024).toFixed(0)}KB → ${(buf.length / 1024).toFixed(0)}KB)`);
-    } catch (e) {
-      console.log('✘ lỗi, giữ nguyên:', rel, e.message);
-    }
+console.log(`\nẢnh gốc có bản .webp và không còn được code nhắc tới: ${candidates.length}`);
+candidates.forEach((f) => console.log('  ·', rel(f)));
+
+if (stillUsed.length) {
+  console.log(`\n⚠ Còn được code nhắc tới, KHÔNG xóa (${stillUsed.length}). Sửa link sang .webp trước:`);
+  stillUsed.forEach((r) => console.log('  ·', r));
+}
+if (noTwin.length) {
+  console.log(`\nChưa có bản .webp, giữ nguyên (${noTwin.length}):`);
+  noTwin.forEach((r) => console.log('  ·', r));
+}
+
+if (!YES) {
+  console.log('\n[XEM TRƯỚC] chưa xóa gì. Thêm --yes để xóa thật.');
+} else {
+  let n = 0;
+  for (const f of candidates) {
+    try { fs.unlinkSync(f); n++; console.log('🗑 đã xóa:', rel(f)); }
+    catch (e) { console.log('✘ không xóa được:', rel(f), e.code, '(đóng file đang mở trong VS Code / trình xem ảnh rồi chạy lại)'); }
   }
-
-  // 2. Sửa đường dẫn trong code
-  const codeFiles = walk(ROOT, CODE_RE).filter(f => f !== __filename);
-  for (const file of codeFiles) {
-    let text = fs.readFileSync(file, 'utf8');
-    const before = text;
-    for (const [oldP, newP] of map) {
-      text = text.split(oldP).join(newP);
-      text = text.split(encodeURI(oldP)).join(encodeURI(newP));
-    }
-    if (text !== before) {
-      if (!DRY) fs.writeFileSync(file, text);
-      console.log('✎ sửa:', path.relative(ROOT, file));
-    }
-  }
-
-  // 3. Xóa ảnh gốc đã chuyển thành công (có báo lỗi từng file)
-  let deleted = 0;
-  if (!DRY) {
-    for (const f of converted) {
-      try {
-        fs.unlinkSync(f);
-        deleted++;
-        console.log('🗑 đã xóa:', path.relative(ROOT, f));
-      } catch (e) {
-        console.log('✘ không xóa được:', path.relative(ROOT, f), e.code);
-      }
-    }
-  }
-
-  console.log(`\n${DRY ? '[DRY RUN] ' : ''}Chuyển ${converted.length}/${images.length} ảnh, xóa ${deleted}, tiết kiệm ~${(saved / 1024 / 1024).toFixed(2)}MB`);
-})();
+  console.log(`\nĐã xóa ${n}/${candidates.length} ảnh gốc.`);
+}

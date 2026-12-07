@@ -66,8 +66,22 @@
       v.src = src;
     });
 
+  let MANIFEST = null;
+  const manifestP = fetch(`${BASE}/manifest.json`)
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+    .then((m) => { MANIFEST = m; });
+
   async function load(key, g) {
     g.photos = [];
+    const list = MANIFEST && MANIFEST[g.folder];
+    if (list) {                                      // có danh sách: không phải dò từng ảnh
+      list.forEach((f) => {
+        const m = /^(\d+)\.(\w+)$/.exec(f);
+        if (m && (m[2] === "mp4") === !!g.video) g.photos.push(makePhoto(key, g, +m[1], m[2]));
+      });
+      return;
+    }
     if (g.video) {                                   // thư mục video: 1.mp4, 2.mp4, ...
       for (let n = 1; n <= MAX; n++) {
         if (!(await existsVideo(`${BASE}/${g.folder}/${n}.mp4`))) break;
@@ -1442,7 +1456,7 @@
       body.append(ld);
       ready =
         ready ||
-        Promise.all(GROUPS.map(([k, g]) => load(k, g))).then(() => {
+        manifestP.then(() => Promise.all(GROUPS.map(([k, g]) => load(k, g)))).then(() => {
           ALL.length = 0;
           ALBUMS.forEach((a) => ALL.push(...a.photos));
         });

@@ -1083,6 +1083,10 @@ document.addEventListener("DOMContentLoaded", () => {
       document.addEventListener(
         "pointermove",
         (e) => {
+          if (e.target.closest?.(".win, #dock, .group-overlay")) {
+            if (px > -9000) away();            // chuột đang ở trên cửa sổ: trả chữ về mức thường rồi nghỉ
+            return;
+          }
           px = e.clientX;
           py = e.clientY;
           kick();

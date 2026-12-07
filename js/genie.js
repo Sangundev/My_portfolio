@@ -8,7 +8,8 @@
   const MIN_STRIPS = 8;                        // ít nhất bao nhiêu dải
   const MAX_STRIPS = 12;                       // nhiều nhất khi cửa sổ nhẹ (tăng lên ~20-24 nếu muốn đường cong mịn hơn)
   const MAX_STRIPS_BUSY = 8;                   // khi nhiều Genie chạy cùng lúc
-  const NODE_BUDGET = 2500;                    // tổng số node DOM được phép nhân bản (N dải x số node cửa sổ)
+  const NODE_BUDGET = 2500;
+  const HEAVY_NODES = 1800;                    // cửa sổ nhiều node hơn mức này: bỏ Genie, mở / đóng tức thì                    // tổng số node DOM được phép nhân bản (N dải x số node cửa sổ)
   const UNDER_DOCK = false;                    // true = cửa sổ chui xuống dưới dock (đẹp hơn nhưng dock phải làm mờ lại mỗi khung => giật)
   const MIN_STRIP_PX = 18;                     // mỗi dải cao tối thiểu (px)
   const KEEP_BLUR = false;                     // true = giữ backdrop-filter trong bản sao (đẹp hơn nhưng nặng hơn)
@@ -84,6 +85,7 @@
     const r = el.getBoundingClientRect();
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (!r.width || !r.height || document.hidden || reduce) { later(done); return; }
+    if (el.getElementsByTagName('*').length > HEAVY_NODES) { later(done); return; }
 
     // pt thiếu / sai => hút về giữa mép dưới màn hình thay vì báo lỗi
     if (!pt || !Number.isFinite(pt.x) || !Number.isFinite(pt.y)) {

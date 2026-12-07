@@ -19,8 +19,18 @@
   <!-- Nạp sớm ảnh nằm trên màn hình đầu tiên -->
   <link rel="preload" as="image" href="assets/menubar/Logo_dark.svg" />
   <link rel="preload" as="image" href="assets/folders/folder.webp" />
+  <link rel="preload" as="image" href="assets/wallpapers/wall_3.webp" fetchpriority="high" />
+
+  <!-- Tải ngầm lúc rảnh các app nặng (bấm mở là có ngay, không làm chậm lúc vào trang) -->
+  <link rel="prefetch" as="script" href="js/apps/map-city.js" />
+  <link rel="prefetch" as="script" href="js/apps/map.js" />
+  <link rel="prefetch" as="script" href="js/apps/photos.js" />
+  <link rel="prefetch" as="script" href="js/apps/freeform.js" />
 
   <!-- CSS: style.css chứa reset, biến, style chung nên phải nạp đầu tiên -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Patrick+Hand&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/menubar.css" />
   <link rel="stylesheet" href="css/dock.css" />
@@ -45,6 +55,8 @@
   <!-- <link rel="stylesheet" href="css/apps/trash.css" /> -->
 
   <!-- responsive.css (đã gộp ios.css): nạp CUỐI CÙNG để ghi đè mọi file khác -->
+    <link rel="stylesheet" href="css/spotlight.css" />
+  <link rel="stylesheet" href="css/dynamic-island.css" />
   <link rel="stylesheet" href="css/responsive.css" />
 
   <!-- JS: defer = tải song song, chạy đúng thứ tự sau khi parse xong DOM.
@@ -60,11 +72,7 @@
   <script src="js/apps/about.js" defer></script>
   <script src="js/apps/messages.js" defer></script>
   <script src="js/apps/contact.js" defer></script>
-  <script src="js/apps/photos.js" defer></script>
-  <script src="js/apps/map-city.js" defer></script>
-  <script src="js/apps/map.js" defer></script>
   <script src="js/apps/doc.js" defer></script>
-  <script src="js/apps/freeform.js" defer></script>
   <script src="js/apps/spotify.js" defer></script>
   <script src="js/apps/translate.js" defer></script>
   <script src="js/apps/dock-color.js" defer></script>
@@ -73,6 +81,9 @@
   <script src="js/window-manager.js" defer></script>
   <script src="js/desktop.js" defer></script>
   <script src="js/wallpaper.js" defer></script>
+  <script src="js/spotlight.js" defer></script>
+  <script src="js/dynamic-island.js" defer></script>
+  <script src="js/spotify-player.js" defer></script>
   <!-- <script src="js/apps/tool/build-map-data.mjs" defer></script> -->
 
 
@@ -88,6 +99,8 @@
       <a class="menu-item" href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
         target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">NgocSang_CV.pdf</a>
       <span class="menu-item" data-open="contact" role="button" tabindex="0" data-i18n="contact">Contact</span>
+      <a class="menu-item" href="portfolio.html" target="_blank" rel="noopener noreferrer"
+        style="color:inherit;text-decoration:none;">Portfolio</a>
       <!-- <span class="menu-item" data-lang-switch role="button" tabindex="0">EN / VI</span> -->
     </nav>
 
@@ -175,8 +188,22 @@
 
     <!-- Welcome -->
     <section class="welcome">
-      <p class="welcome-sub" data-i18n="welcome_sub">Welcome to my</p>
-      <h1 class="welcome-title" data-i18n="welcome_title">Portfolio</h1>
+      <p class="welcome-sub" data-i18n="welcome_sub">Welcome to</p>
+      <h1 class="welcome-title" data-i18n="welcome_title">My Space</h1>
+
+      <!-- Spotlight: gõ tên dự án / app để mở nhanh -->
+      <div class="spotlight" role="search">
+        <label class="spotlight-bar">
+          <svg viewBox="0 0 18 18" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" aria-hidden="true">
+            <circle cx="7.6" cy="7.6" r="5.3" />
+            <path d="M11.6 11.6l4.6 4.6" />
+          </svg>
+          <input id="spotlight-input" type="text" placeholder="Spotlight Search" autocomplete="off"
+            spellcheck="false" aria-label="Spotlight Search" />
+        </label>
+        <ul id="spotlight-results" class="spotlight-results" role="listbox" hidden></ul>
+      </div>
     </section>
 
     <!-- Sticky note -->
@@ -195,27 +222,39 @@
         <li class="done" data-i18n="todo10">Become the designer I want to be</li>
       </ul>
     </aside>
-
+        <!-- Widgets kính -->
+    <div class="widgets" aria-label="Widgets">
+      <div class="widget widget-clock">
+        <div class="wg-label">Ho Chi Minh City</div>
+        <div class="wg-time" id="wg-time">--:--</div>
+        <div class="wg-date" id="wg-date"></div>
+      </div>
+      <div class="widget widget-cal" id="wg-cal"></div>
+      <button class="widget widget-avail" type="button" data-open="contact">
+        <span class="wg-dot"></span>
+        <span><b>Available for work</b><small>Say hello →</small></span>
+      </button>
+    </div>
     <!-- Desktop icons -->
     <div class="desktop-icons">
 
-      <div class="desk-icon" data-open="website_project" role="button" tabindex="0" style="top:130px; right:230px;">
+      <div class="desk-icon" data-open="website_project" role="button" tabindex="0" style="top:24px; right:244px;">
         <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
         <span class="label">Website_project</span>
       </div>
 
-      <div class="desk-icon" data-open="mobile_project" role="button" tabindex="0" style="top:340px; right:100px;">
+      <div class="desk-icon" data-open="mobile_project" role="button" tabindex="0" style="top:15%; right:29%;">
         <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
         <span class="label">Mobile_project</span>
       </div>
 
-      <div class="desk-icon" data-open="branding_project" role="button" tabindex="0" style="top:480px; right:280px;">
+      <div class="desk-icon" data-open="branding_project" role="button" tabindex="0" style="top:50%; right:18%;">
         <img src="assets/folders/folder.webp" alt="" width="80" height="80" />
         <span class="label">Branding_project</span>
       </div>
 
       <a class="desk-icon" href="https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing"
-        target="_blank" rel="noopener noreferrer" style="top:480px; left:340px; color:inherit; text-decoration:none;">
+        target="_blank" rel="noopener noreferrer" style="top:58%; left:25%; color:inherit; text-decoration:none;">
         <img src="assets/folders/pdf.webp" alt="" width="60" height="80" loading="lazy" />
         <span class="label">NgocSang.pdf</span>
       </a>
@@ -251,7 +290,7 @@
         alt="" decoding="async" /></div>
     <div class="dock-icon" role="button" tabindex="0" data-open="freeform" title="Freeform"><img
         src="assets/dock/Freeform.webp" alt="" decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Safari" title="Illustrator" data-href="https://sangundev.github.io/Showcase/index.html"><img
+    <div class="dock-icon" role="button" tabindex="0" title="Safari" title="Illustrator" data-href="portfolio.html"><img
         src="assets/dock/Safari.webp" alt="" decoding="async" /></div>
 
     <div class="dock-sep" role="separator"></div>
@@ -266,7 +305,7 @@
         src="assets/dock/Figma.webp" alt="" decoding="async" /></div>
     <div class="dock-icon" role="button" tabindex="0" title="Illustrator"><img src="assets/dock/aiAi.webp" alt=""
         decoding="async" /></div>
-    <div class="dock-icon" role="button" tabindex="0" title="Photoshop" data-href="https://sangundev.github.io/Showcase/index.html"><img src="assets/dock/Ps.webp" alt=""
+    <div class="dock-icon" role="button" tabindex="0" title="Photoshop" data-href="https://sangundev.github.io/Showcase/home/other"><img src="assets/dock/Ps.webp" alt=""
         decoding="async" /></div>
 
     <div class="dock-sep" role="separator"></div>

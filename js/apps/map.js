@@ -96,7 +96,7 @@
       lat: 10.8553,
       lng: 106.7852,
       h: 66,
-      address: "Khu Công nghệ cao XLHN, Tăng Nhơn Phú, TP. Hồ Chí Minh",
+      address: "Khu Công nghệ cao, Xa lộ Hà Nội, phường Tăng Nhơn Phú, TP. Hồ Chí Minh",
       tasksTitle: "Học tập & Nghiên cứu",
       projectsTitle: "GitHub",
       highlightsTitle: "Định hướng chuyên môn",
@@ -111,7 +111,7 @@
       highlights: [
         "Vận dụng kiến thức công nghệ và tư duy hệ thống vào quá trình nghiên cứu, thiết kế và phát triển sản phẩm số.",
       ],
-      cover: "assets/journey/hutech/cover.jpg",
+      cover: "assets/system/hutech/1.webp",
       logo: "assets/system/hutech/H.webp",
     },
     {
@@ -123,7 +123,7 @@
       lat: 10.8425,
       lng: 106.711,
       h: 62,
-      address: "152 Đường 16, Khu đô thị Vạn Phúc, TP. Hồ Chí Minh",
+      address: "152 Đường 16, KDC Vạn Phúc, phường Hiệp Bình, TP. Hồ Chí Minh",
       tasks: [
         "Là một trong những thành viên đầu tiên tham gia xây dựng đội ngũ phát triển Zalo Mini App tại Miniai",
         "Nghiên cứu thị trường và hành vi người dùng Việt Nam, đề xuất ý tưởng và phát triển các giao diện template ban đầu",
@@ -137,15 +137,11 @@
         { name: "Tmark – Zalo Mini App", search: "Tmark" },
         { name: "Các ứng dụng template thực tế cho thương hiệu: KFC, YADEA, Pernod Ricard, Nerman và Nha Khoa Việt Mỹ" },
       ],
-      gallery: [
-        "assets/journey/miniai/1.jpg",
-        "assets/journey/miniai/2.jpg",
-      ],
       highlights: [
         "Góp phần xây dựng thư viện giao diện được Miniai tiếp tục sử dụng và thương mại hóa cho các khách hàng mới sau khi tôi kết thúc thời gian làm việc.",
         "Phát triển hệ thống giao diện có khả năng tái sử dụng, mở rộng và tối ưu thời gian triển khai sản phẩm.",
       ],
-      cover: "assets/journey/miniai/cover.jpg",
+      cover: "assets/system/miniai/4.webp",
       logo: "assets/system/miniai/M.webp",
     },
     {
@@ -157,7 +153,8 @@
       lat: 10.7905,
       lng: 106.757,
       h: 78,
-      address: "62 Lương Định Của, Phường Bình Trưng Tây, Thủ Đức, TP.HCM",
+      address: "62 Lương Định Của, phường Bình Trưng, TP. Hồ Chí Minh",
+      site: "https://cyberreal.vn/toa-nha/luong-dinh-cua-building.html",
       highlightsTitle: "Kinh nghiệm & Bài học tích lũy",
       tasks: [
         "Phụ trách thiết kế giao diện, hệ thống template và các tính năng theo đặc thù của từng ngành nghề trên nền tảng Zalo Mini App",
@@ -175,7 +172,7 @@
         "Học cách xây dựng hệ thống giao diện mẫu (Template System) có tính tái sử dụng và linh hoạt cao, góp phần tối ưu thời gian thiết kế và triển khai sản phẩm.",
         "Cải thiện kỹ năng phối hợp liên phòng ban, tư duy giải quyết vấn đề và chuyển đổi yêu cầu kinh doanh thành trải nghiệm người dùng trực quan.",
       ],
-      cover: "assets/journey/digibird/cover.jpg",
+      cover: "assets/system/digibird/2.webp",
       logo: "assets/system/digibird/D.webp",
     },
     {
@@ -188,7 +185,8 @@
       lat: 10.8535,
       lng: 106.6265,
       h: 70,
-      address: "TP. Hồ Chí Minh",
+      address: "Lầu 3, Tòa nhà Saigon ICT, Lô 46 Công viên phần mềm Quang Trung, phường Trung Mỹ Tây, TP. Hồ Chí Minh",
+      site: "https://maisonoffice.vn/cho-thue-van-phong-tphcm/quan-12/saigon-ict-tower-1/",
       tasks: [
         "Phụ trách thiết kế giao diện các sản phẩm kỹ thuật số, tập trung vào tính độc bản và trải nghiệm trực quan cho website",
         "Phối hợp chặt chẽ với bộ phận kinh doanh (Sales) và đội ngũ lập trình (Developer) để nắm bắt yêu cầu và triển khai thực tế",
@@ -202,7 +200,7 @@
         "Trực tiếp tham gia vào quy mô sản xuất lớn với hơn 500 dự án website thành công, góp phần tối ưu hóa quy trình phối hợp giữa các phòng ban.",
         "Đảm bảo chất lượng thẩm mỹ và tính độc bản cho dải sản phẩm kỹ thuật số đa dạng của công ty.",
       ],
-      cover: "assets/journey/nasani/cover.jpg",
+      cover: "assets/system/nasani/3.webp",
       logo: "assets/system/nasani/N.webp",
     },
   ];
@@ -485,8 +483,9 @@
        -> cầu + vạch giữa + tên đường + vạch qua đường -> tuyến hành trình -> quầng màu -> bệ điểm mốc */
   function drawGround(C) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const weak = (navigator.hardwareConcurrency || 8) <= 4;
     const SC = Math.min(
-      small() ? 5 : clamp(dpr * 6, 7, 10),
+      small() || weak ? 5 : clamp(dpr * 6, 7, 10),
       Math.sqrt(8e6 / (BW * BH)),
       8192 / Math.max(BW, BH),
     );
@@ -1714,7 +1713,7 @@
 
     /* ---------- LOD: chỉ dựng / hiện thứ gần tâm màn hình, tự giảm chất lượng khi máy yếu ---------- */
     let base = 1.35; // mức zoom của toàn cảnh (cập nhật trong overview())
-    let Q = small() ? 1 : 2,
+    let Q = small() || (navigator.hardwareConcurrency || 8) <= 4 ? 1 : 2,
       wq = -1,
       nearOn = false;
 
@@ -1990,6 +1989,7 @@
           <div class="mp-meta">
             <span>${ic("pin")}<span>${esc(c.address)}</span></span>
             <a href="${esc(maps)}" target="_blank" rel="noopener noreferrer">${ic("link")}<span>${esc(TXT.maps)}</span></a>
+            ${c.site ? `<a href="${esc(c.site)}" target="_blank" rel="noopener noreferrer">${ic("building")}<span>${Lang.t("Building info", "Thông tin tòa nhà")}</span></a>` : ""}
           </div>
           <h3>${esc(TXT.dist)}</h3>
           <ul class="mp-dist">${others}</ul>
@@ -2488,7 +2488,11 @@
         requestAnimationFrame(poll);
       } else requestAnimationFrame(boot);
     };
-    setTimeout(waitGenie, 0);
+    const later = (fn) =>
+      "requestIdleCallback" in window
+        ? requestIdleCallback(fn, { timeout: 400 })
+        : setTimeout(fn, 120);
+    setTimeout(() => later(waitGenie), 0);
   }
 
   /* ---------- ĐĂNG KÝ APP ---------- */

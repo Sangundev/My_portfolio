@@ -23,7 +23,7 @@
   box-shadow: var(--note-shadow);
 
   /* Marker Felt có sẵn trên Mac / iPad / iPhone; máy khác dùng font tương tự */
-  font-family: "Marker Felt", "Noteworthy", "Bradley Hand", "Segoe Print", "Chalkboard SE", ui-rounded, cursive;
+  font-family: "Marker Felt", "Patrick Hand", "Noteworthy", "Bradley Hand", "Chalkboard SE", ui-rounded, cursive;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -65,7 +65,7 @@
   position: relative;
   padding-left: 1.7em;
   font-size: var(--note-text);
-  line-height: 1.7;
+  line-height: 1.5;
 }
 
 .sticky-note li::before {

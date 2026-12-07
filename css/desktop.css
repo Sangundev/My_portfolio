@@ -15,14 +15,14 @@
   --menubar-h: 34px;
   --dock-space: 120px;
 
-  --note-bg: #f4a396;
+  --note-bg: #fbe08a;
   --note-w: 330px;
   --note-pad: 22px 24px;
   --note-title: 15px;
   --note-text: 14px;
 
-  --icon-w: 90px;
-  --icon-img: 66px;
+  --icon-w: 88px;
+  --icon-img: 64px;
   --icon-label: 12px;
 
   --welcome-sub: clamp(18px, 2.2vw, 48px);
@@ -41,11 +41,11 @@
 }
 
 @media (min-width: 1600px) {
-  :root { --note-w: 360px; --note-text: 15px; --icon-w: 100px; --icon-img: 72px; --icon-label: 13px; }
+  :root { --note-w: 360px; --note-text: 15px; }
 }
 
 @media (min-width: 2200px) {
-  :root { --note-w: 420px; --note-title: 17px; --note-text: 17px; --icon-w: 110px; --icon-img: 84px; --icon-label: 14px; }
+  :root { --note-w: 420px; --note-title: 17px; --note-text: 17px; }
 }
 
 #desktop.is-tablet {
@@ -144,7 +144,8 @@
   margin-top: 5px;
   max-width: calc(var(--icon-w) + 20px);
   font: 400 var(--icon-label)/1.25 var(--ui-font);
-  color: #111;
+  color: var(--label-color, #111);
+  text-shadow: var(--label-shadow, none);
   text-align: center;
   white-space: nowrap;
   overflow: hidden;
@@ -504,6 +505,11 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
 .welcome-sub   { font-size: var(--welcome-sub); }
 .welcome-title { font-size: var(--welcome-title); }
 
+.welcome {
+  color: var(--welcome-color, inherit);
+  text-shadow: var(--welcome-shadow, none);
+}
+
 .welcome-char {
   display: inline-grid;
   place-items: center;
@@ -637,4 +643,11 @@ input.group-title:focus { background: rgba(120, 120, 128, .16); }
 .desk-icon.pop > .group-tile,
 .group-item.pop > img {
   animation: lift-pop .5s var(--ease) both;
+}
+/* Nền tối: wallpaper.js thêm class wp-dark vào <body> */
+body.wp-dark {
+  --label-color: #fff;
+  --label-shadow: 0 1px 3px rgba(0, 0, 0, .6);
+  --welcome-color: #fff;
+  --welcome-shadow: 0 2px 18px rgba(0, 0, 40, .55), 0 1px 3px rgba(0, 0, 0, .35);
 }

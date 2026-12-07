@@ -35,6 +35,29 @@
   // App rất nhỏ có thể viết thẳng ở đây; còn lại để ở js/apps/*.js
   const APPS = {};
 
+  // App nặng: chỉ nạp script khi mở lần đầu (thứ tự trong mảng = thứ tự nạp)
+  const LAZY = {
+    map: ["js/apps/map-city.js", "js/apps/map.js"],
+    photos: ["js/apps/photos.js"],
+    freeform: ["js/apps/freeform.js"],
+  };
+  const lazyP = {};
+  const loadApp = (key) =>
+    (lazyP[key] ||= LAZY[key].reduce(
+      (p, src) =>
+        p.then(
+          () =>
+            new Promise((ok, no) => {
+              const s = document.createElement("script");
+              s.src = src;
+              s.onload = ok;
+              s.onerror = no;
+              document.head.append(s);
+            }),
+        ),
+      Promise.resolve(),
+    ));
+
     // Các thư mục này không có cửa sổ riêng: mở Finder và đi thẳng vào thư mục
    const FINDER_DIRS = ["website_project", "mobile_project", "branding_project", "trash"];
 
@@ -124,12 +147,21 @@
     return null;
   };
 
-  const refresh = () =>
+  const HEAVY_AT = 5; // từ ngần này cửa sổ trở lên: bật chế độ nhẹ (chỉnh số này nếu muốn)
+  const refresh = () => {
     document
       .querySelectorAll("#dock .dock-icon[data-open]")
       .forEach((ic) =>
         ic.classList.toggle("running", !!findWin(ic.dataset.open)),
       );
+    document.body.classList.toggle("heavy", wins.size >= HEAVY_AT);
+    // báo cho Dynamic Island biết app nào đang mở
+    document.dispatchEvent(
+      new CustomEvent("wm:change", {
+        detail: { open: [...wins.values()].flatMap((w) => w.tabs.map((t) => t.key)) },
+      }),
+    );
+  };
 
   function focus(w) {
     z += 1;
@@ -444,6 +476,14 @@
     // Mục khai báo trong LINKS: mở link ngoài ở tab mới, không tạo cửa sổ
     if (LINKS[key]) {
       window.open(LINKS[key], "_blank", "noopener");
+      return null;
+    }
+
+    // App nặng chưa nạp: nạp xong rồi mở lại (lỗi mạng thì bỏ lazy để không lặp vô hạn)
+    if (LAZY[key] && !appDef(key).build) {
+      loadApp(key)
+        .catch(() => delete LAZY[key])
+        .then(() => open(key, src, into, arg));
       return null;
     }
 
@@ -1161,11 +1201,15 @@
   });
 
   /* Ẩn dock + hiện thanh home khi đang ở trong app */
-  const syncApp = () =>
-    document.body.classList.toggle(
-      "app-open",
-      isMobile() && [...wins.values()].some((w) => !w.min),
-    );
+  const syncApp = () => {
+    if (!isMobile()) {
+      document.body.classList.remove("app-open");
+      return;
+    }
+    let open = false;
+    for (const w of wins.values()) if (!w.min) { open = true; break; }
+    document.body.classList.toggle("app-open", open);
+  };
   new MutationObserver(syncApp).observe(layer, {
     subtree: true,
     childList: true,

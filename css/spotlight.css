@@ -1,0 +1,149 @@
+/* ===== Spotlight + Widgets kiểu glass ===== */
+.spotlight {
+  position: relative;
+  width: min(420px, calc(100vw - 48px));
+  margin-top: clamp(18px, 2.4vw, 34px);
+  pointer-events: auto;
+  font-style: normal;
+  text-shadow: none;
+}
+
+.spotlight-bar,
+.widget {
+  background: rgba(255, 255, 255, .16);
+  border: 1px solid rgba(255, 255, 255, .38);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 10px 30px rgba(0, 0, 20, .22);
+  -webkit-backdrop-filter: blur(22px) saturate(170%);
+  backdrop-filter: blur(22px) saturate(170%);
+  color: #fff;
+}
+
+.spotlight-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+  padding: 0 18px;
+  border-radius: 999px;
+  cursor: text;
+  transition: background .25s ease, box-shadow .25s ease;
+}
+.spotlight-bar:focus-within {
+  background: rgba(255, 255, 255, .26);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45), 0 14px 40px rgba(0, 0, 20, .32);
+}
+.spotlight-bar svg { flex: none; opacity: .85; }
+
+#spotlight-input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #fff;
+  font: 400 16px/1 var(--ui-font);       /* >= 16px để iOS không tự zoom */
+}
+#spotlight-input::placeholder { color: rgba(255, 255, 255, .7); }
+
+.spotlight-results {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 20px;
+  background: rgba(30, 30, 60, .45);
+  border: 1px solid rgba(255, 255, 255, .25);
+  box-shadow: 0 18px 44px rgba(0, 0, 20, .35);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  backdrop-filter: blur(26px) saturate(170%);
+  font: 400 14px/1.3 var(--ui-font);
+  color: #fff;
+}
+.spotlight-results[hidden] { display: none; }
+.spotlight-results li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+.spotlight-results li small { opacity: .6; font-size: 12px; }
+.spotlight-results li.on,
+.spotlight-results li:hover { background: #0a84ff; }
+.spotlight-results .none { opacity: .7; cursor: default; }
+.spotlight-results .none:hover { background: none; }
+
+/* ---------- Widgets (góc trên bên phải) ---------- */
+.widgets {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  z-index: 30;
+  width: 200px;
+  display: grid;
+  gap: 12px;
+  font-family: var(--ui-font);
+}
+.widget {
+  padding: 14px 16px;
+  border-radius: 22px;
+  text-align: left;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wg-label { font-size: 11px; font-weight: 600; opacity: .75; letter-spacing: .02em; }
+.wg-time  { margin-top: 2px; font-size: 38px; font-weight: 300; line-height: 1.1; letter-spacing: -.02em; }
+.wg-date  { font-size: 12px; opacity: .8; }
+
+/* Lịch tháng */
+.widget-cal { padding: 12px 14px; }
+.cal-head { font-size: 11px; font-weight: 700; letter-spacing: .06em; color: #ff6b6b; margin-bottom: 6px; }
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px 0;
+  font-size: 10.5px;
+  text-align: center;
+}
+.cal-grid b { font-weight: 600; opacity: .55; }
+.cal-grid span { padding: 2px 0; }
+.cal-grid .today { background: #ff3b30; border-radius: 50%; font-weight: 700; }
+
+/* Thẻ Available */
+.widget-avail {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform .4s var(--spring), background .25s ease;
+}
+.widget-avail b { display: block; font-size: 13px; font-weight: 600; }
+.widget-avail small { font-size: 11px; opacity: .75; }
+.wg-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #30d158;
+  box-shadow: 0 0 0 4px rgba(48, 209, 88, .28);
+  animation: wg-pulse 2s ease-in-out infinite;
+}
+@keyframes wg-pulse { 50% { box-shadow: 0 0 0 7px rgba(48, 209, 88, 0); } }
+@media (hover: hover) { .widget-avail:hover { transform: translateY(-3px); background: rgba(255, 255, 255, .26); } }
+
+/* Widget chỉ hiện trên máy tính, tablet/phone đã đủ chật */
+#desktop:not(.is-desktop) .widgets { display: none; }
+
+/* Màn thấp: bỏ lịch để khỏi chạm icon Mobile_project */
+@media (max-height: 760px) { .widget-cal { display: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-dot, .widget-avail { animation: none; transition: none; }
+}

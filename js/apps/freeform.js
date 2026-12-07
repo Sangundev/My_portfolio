@@ -774,7 +774,13 @@
       renderSide();
       renderGallery();
     }
-
+        const thumbCache = new Map();
+    const thumbOf = b => {
+      const k = b.id + '|' + b.date + '|' + b.items.length;
+      let s = thumbCache.get(k);
+      if (!s) { s = thumb(b); thumbCache.set(k, s); }
+      return s;
+    };
     /* ===== GALLERY ===== */
     function renderGallery() {
       const def = viewDef(view);
@@ -796,7 +802,7 @@
         card.setAttribute('role', 'button');
         card.tabIndex = 0;
         const th = h('div', 'fr-thumb');
-        th.innerHTML = thumb(b);
+        th.innerHTML = thumbOf(b);
         const info = h('div', 'fr-cinfo');
         const t = h('b', 'fr-ct', titleOf(b));
         if (b.fav) t.append(h('i', 'fr-fav', '♥'));
@@ -898,12 +904,17 @@
 
     const touch = () => { if (cb()) { cb().date = Date.now(); save(); } };
 
+    let vraf = 0;
     function applyView() {
-      world.style.transform = `translate(${vw.x}px,${vw.y}px) scale(${vw.k})`;
-      world.style.setProperty('--k', vw.k);
-      canvas.style.backgroundSize = `${28 * vw.k}px ${28 * vw.k}px`;
-      canvas.style.backgroundPosition = `${vw.x}px ${vw.y}px`;
-      zLbl.textContent = Math.round(vw.k * 100) + '%';
+      if (vraf) return;
+      vraf = requestAnimationFrame(() => {
+        vraf = 0;
+        world.style.transform = `translate(${vw.x}px,${vw.y}px) scale(${vw.k})`;
+        world.style.setProperty('--k', vw.k);
+        canvas.style.backgroundSize = `${28 * vw.k}px ${28 * vw.k}px`;
+        canvas.style.backgroundPosition = `${vw.x}px ${vw.y}px`;
+        zLbl.textContent = Math.round(vw.k * 100) + '%';
+      });
     }
 
     function zoomAt(cx, cy, f) {
@@ -998,6 +1009,7 @@
         el.innerHTML = `<div>[NOIMG]<small>${esc(it.txt || '')}</small><small>${Math.round(it.w)} × ${Math.round(it.h)}</small></div>`;
       } else if (it.t === 'image') {
         const im = new Image();
+        im.decoding = 'async';
         im.src = it.src;
         im.draggable = false;
         im.alt = '';

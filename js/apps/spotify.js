@@ -10,9 +10,33 @@
   };
 
   /* Chỉ cần dán ID bài. Muốn tự đặt tên thì dùng { id, title, artist, cover } */
-  const TRACKS = [
-    '6piRVMiebMCZii8GPoLBwS',
-  ];
+  /* Dán link các bài vào đây, mỗi dòng 1 link (mở playlist -> Ctrl + A -> Ctrl + C rồi dán).
+     Ghi thêm "?si=..." phía sau cũng được, code tự lấy đúng ID. */
+  const TRACKS_TEXT = `
+https://open.spotify.com/track/6piRVMiebMCZii8GPoLBwS | GREY D
+https://open.spotify.com/track/6jcLKVmEKAQIXIVHJZ8vzS | MONSTAR, GREY D, NICKY, VƯƠNG BÌNH
+https://open.spotify.com/track/7aFuk3gD7V85B0Q3FEb4sy | GREY D
+https://open.spotify.com/track/15Henj9DkcAfuuwrCxzLdg | GREY D
+https://open.spotify.com/track/6uA9tUGo5WUhFPUR93F4jO | GREY D
+https://open.spotify.com/track/15ALX8UEtteL4dhioYo7ga | GREY D
+https://open.spotify.com/track/0EGwksIbRx7VflNBzuIBvc | GREY D
+https://open.spotify.com/track/2MaQyCgCkHDodQeO54XT8i | GREY D
+https://open.spotify.com/track/1ZjICQJECU0rO8Vf6AOVbv | GREY D
+https://open.spotify.com/track/3WtsdBj3zUIYGPcMHksbYV | GREY D
+https://open.spotify.com/track/1ordU9Ts6JNRalwVoXgJd6 | GREY D, MIN
+https://open.spotify.com/track/0kv6X6kS4uOPgyh3FmGGUx | GREY D
+https://open.spotify.com/track/0NRsXZJwT70f320Qq2bcpn | GREY D
+https://open.spotify.com/track/1EsZ1pSfROoEZ7gRHNuz0G | GREY D
+https://open.spotify.com/track/06Jxxbxy5xMPI2M74t7xBa | GREY D
+https://open.spotify.com/track/4TwsQmW5QUMflQ1YNDMPa2 | GREY D, Phuc Du
+https://open.spotify.com/track/7bFFUPBiF15n8m8RziqS4o | GREY D
+https://open.spotify.com/track/6q0yaUmvAQrTA7mwtav5Vd | GREY D, tlinh, 2Pillz, WOKEUP, NewL
+`;
+  const TRACKS = TRACKS_TEXT.split('\n').map(line => {
+    const m = line.match(/(?:track\/|spotify:track:)([A-Za-z0-9]{22})/);
+    const artist = (line.split('|')[1] || '').trim();
+    return m ? (artist ? { id: m[1], artist } : { id: m[1] }) : null;
+  }).filter(Boolean);
 
   const ITEMS = TRACKS.length
     ? TRACKS.map(t => {
@@ -21,12 +45,14 @@
           uri: 'spotify:track:' + t.id,
           title: t.title || 'Đang tải…',
           artist: t.artist || PLAYLIST.name,
+          realArtist: t.artist || '',
           cover: t.cover || PLAYLIST.cover,
           auto: !t.title
         };
       })
     : [{ uri: 'spotify:playlist:' + PLAYLIST.id, title: PLAYLIST.name, artist: PLAYLIST.owner, cover: PLAYLIST.cover }];
   const SINGLE = ITEMS.length < 2;
+  window.SpotifyData = { PLAYLIST, ITEMS, SINGLE };   // cho Dynamic Island dùng chung
 
   const MOBILE_Q = '(max-width: 1024px)';
   const HOLD_MS = 350, MOVE_TOL = 10, END_GAP = 400;

@@ -23,12 +23,29 @@ position:absolute;pointer-events:auto;display:flex;flex-direction:column;
 min-width:320px;min-height:200px;overflow:hidden;border-radius:12px;
 background:var(--win-bg);color:var(--win-tx);border:1px solid var(--win-edge);
 box-shadow:var(--win-shadow-off);
--webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);
+-webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
 font:400 14px/1.45 var(--ui-font,-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,sans-serif);
 transition:transform .45s var(--win-ease),opacity .35s ease,visibility 0s;
 }
 .win.is-new{animation:win-in .34s var(--win-ease)}      /* chỉ khi mở không có Genie; JS gỡ class khi chạy xong */
 .win.is-active{box-shadow:var(--win-shadow)}
+
+/* Chỉ cửa sổ đang dùng mới blur nền; các cửa sổ khác nền đặc hơn để GPU nhẹ */
+.win:not(.is-active){
+background:rgba(246,246,248,.94);
+-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+@media (prefers-color-scheme:dark){
+.win:not(.is-active){background:rgba(40,40,44,.94)}
+}
+
+/* App không được dùng: tạm dừng mọi hoạt ảnh bên trong */
+.win:not(.is-active) .mp,
+.win:not(.is-active) .mp *,
+.win:not(.is-active) .mp *::before,
+.win:not(.is-active) .mp *::after{
+animation-play-state:paused!important;
+}
 .win.dragging{transition:none;user-select:none}
 .win.anim{                                              /* phóng to / trả về, có nảy nhẹ */
 transition:transform .45s var(--win-ease),opacity .35s ease,
@@ -313,3 +330,34 @@ opacity:1;visibility:visible;transform:none;animation:none;transition:none;
 
 .win.gn-hide{visibility:hidden!important;transition:none!important}   /* cửa sổ thật ẩn trong lúc Genie chạy */
 .win.is-min.gn-skip{transform:none;transition:none}                   /* thu nhỏ bằng Genie: ẩn tức thì, không bay về dock */
+
+/* Mission Control: cửa sổ đang co lại không cần blur và bóng nặng */
+#windows.mc-on .win{
+-webkit-backdrop-filter:none;backdrop-filter:none;
+box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 6px 16px rgba(0,0,0,.3);
+}
+
+/* Chế độ nhẹ: mở từ 5 cửa sổ trở lên */
+body.heavy .win{
+-webkit-backdrop-filter:none;backdrop-filter:none;
+box-shadow:0 0 0 .5px rgba(0,0,0,.25),0 6px 16px rgba(0,0,0,.2);
+background:rgba(246,246,248,.96);
+}
+body.heavy .win.is-active{box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 10px 24px rgba(0,0,0,.28)}
+body.heavy .widget,
+body.heavy .spotlight-bar,
+body.heavy .spotlight-results,
+body.heavy #menubar{
+-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+body.heavy .widget{background:rgba(40,60,200,.55)}
+
+/* App không được dùng thì ngừng mọi hoạt ảnh vô hạn (Maps, dock đang nảy...) */
+body.heavy .win:not(.is-active) *,
+body.heavy .win:not(.is-active) *::before,
+body.heavy .win:not(.is-active) *::after{
+animation-play-state:paused!important;
+}
+@media (prefers-color-scheme:dark){
+body.heavy .win{background:rgba(40,40,44,.96)}
+}
