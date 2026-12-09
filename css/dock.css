@@ -110,6 +110,13 @@
   box-sizing: border-box;
   padding: 10%;
 } /* icon kín khung: thu nhỏ cho bằng các icon khác */
+.dock-icon[data-siri] img {
+  box-sizing: border-box;
+  padding: 9%;
+} /* Siri tròn kín khung: thu nhỏ cho bằng các icon khác */
+.dock-icon:not([data-open]):not([data-href]):not([data-siri]):not([data-lang-toggle]) {
+  cursor: default;
+} /* icon trang trí: không hiện tay bấm */
 .dock-icon[data-open="trash"] img {
   box-sizing: border-box;
   padding: 6%;

@@ -42,6 +42,10 @@
   tip.setAttribute("aria-hidden", "true");
   document.body.append(tip);
 
+  /* Icon có hành động (mở cửa sổ, link, Siri, dịch, Launchpad) */
+  const isActionable = (n) =>
+    n.matches("[data-open], [data-href], [data-siri], [data-lang-toggle], .dock-more");
+
   /* ---------- Nảy khi bấm (chỉ khi app chưa mở) ---------- */
   dock.addEventListener("click", (e) => {
     const ic = e.target.closest(".dock-icon");
@@ -52,6 +56,18 @@
     ic.addEventListener("animationend", () => ic.classList.remove("bounce"), {
       once: true,
     });
+  });
+
+  /* ---------- Icon Siri: bấm vào nút Siri trên menubar ---------- */
+  const openSiri = () => document.querySelector(".sb-siri")?.click();
+  dock.addEventListener("click", (e) => {
+    if (e.target.closest(".dock-icon[data-siri]")) openSiri();
+  });
+  dock.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    if (!e.target.closest(".dock-icon[data-siri]")) return;
+    e.preventDefault();
+    openSiri();
   });
 
   /* ---------- Icon có data-href: mở link ở tab mới ---------- */
@@ -176,6 +192,7 @@
     });
 
     hov = bd < sz * 0.75 ? best : -1;
+    if (hov >= 0 && !isActionable(items[hov])) hov = -1; // icon trang trí: không hiện tên
     if (hov >= 0) {
       const text = items[hov].dataset.label || "";
       if (tip.textContent !== text) tip.textContent = text;
@@ -247,6 +264,8 @@
       ev.stopPropagation();
       closeMore();
       if (item.dataset.open && window.WM) WM.open(item.dataset.open, item);
+      else if (item.dataset.siri)
+        document.querySelector(".sb-siri")?.click();
       else if (item.dataset.href)
         window.open(item.dataset.href, "_blank", "noopener");
     });

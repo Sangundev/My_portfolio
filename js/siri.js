@@ -50,7 +50,7 @@
     },
   ];
 
-  const APP_KEYS = ["finder", "messages", "contact", "map", "photos", "notes", "freeform", "spotify", "trash", "about", "about_ngoc", "about_sang"];
+  const APP_KEYS = ["finder", "messages", "contact", "map", "photos", "notes", "freeform", "spotify", "trash", "about", "about_ngoc", "about_sang", "website_project", "mobile_project", "branding_project"];
 
   /* ---------- Tiện ích ---------- */
   const $ = (s, r = document) => r.querySelector(s);
@@ -115,8 +115,8 @@
     },
     {
       keys: ["la ai", "gioi thieu", "ban than", "sang la", "ten gi", "who is", "who are", "introduce", "name"],
-      vi: "Ngọc Sang là nhà thiết kế sản phẩm và UI ở TP. Hồ Chí Minh, hơn 3 năm kinh nghiệm, làm website, ứng dụng di động, Mini App và thương hiệu. Phong cách: hiện đại, tối giản, rõ ràng, thực tế.",
-      en: "Ngoc Sang is a product and UI designer in Ho Chi Minh City with 3+ years of experience in websites, mobile apps, Mini Apps and branding. His style: modern, minimal, clear and practical.",
+      vi: "Ngọc Sang là nhà thiết kế sản phẩm và UI ở TP. Hồ Chí Minh, gần 3 năm kinh nghiệm, làm website, ứng dụng di động, Mini App và thương hiệu. Phong cách: hiện đại, tối giản, rõ ràng, thực tế.",
+      en: "Ngoc Sang is a product and UI designer in Ho Chi Minh City with nearly 3 years of experience in websites, mobile apps, Mini Apps and branding. His style: modern, minimal, clear and practical.",
       links: [["Profile", "portfolio.html"]],
     },
     {
@@ -158,7 +158,6 @@
       keys: ["nguyen tac", "principle", "principles", "gia tri thiet ke", "clarity", "accessibility"],
       vi: "Nguyên tắc Sang coi trọng: Rõ ràng, Đơn giản, Nhất quán, Lấy người dùng làm trung tâm, Khả năng tiếp cận và Tính khả thi.",
       en: "His principles: Clarity, Simplicity, Consistency, User-centred design, Accessibility and Feasibility.",
-      open: "freeform",
     },
     {
       keys: ["hoc duoc gi", "moi truong khac nhau", "what did you learn", "lessons", "learned"],
@@ -552,7 +551,8 @@
     }
 
     // 5) Khoảng cách giữa hai mốc
-    const found = CO.filter((c) => c.keys.some((k) => (" " + q + " ").includes(" " + k + " ")));
+    const pos = (c) => Math.min(...c.keys.map((k) => (" " + q + " ").indexOf(" " + k + " ")).filter((i) => i >= 0));
+    const found = CO.filter((c) => c.keys.some((k) => (" " + q + " ").includes(" " + k + " "))).sort((x, y) => pos(x) - pos(y));
     if (found.length >= 2 && has(/\b(bao xa|khoang cach|cach|distance|far|km)\b/)) {
       const [a, b] = found;
       const d = km(a, b).toFixed(1);
@@ -594,7 +594,11 @@
             return;
           }
           const input = $(".nt-search input");
-          input.value = rest.replace(/^(ve|about) /, "");
+          const raw = question
+            .normalize("NFC")
+            .trim()
+            .replace(/^(?:mở|mo|open|xem|tìm|tim|search|find|show)\s+(?:ghi chú|ghi chu|notes?)\s+(?:về |ve |about |for |tìm |tim |search )?/i, "");
+          input.value = raw || rest.replace(/^(ve|about) /, "");
           input.dispatchEvent(new Event("input", { bubbles: true }));
           await sleep(150);
           const n = $$(".nt-note").length;
@@ -846,7 +850,7 @@
       ask(q, false);
     });
     document.addEventListener("pointerdown", (e) => {
-      if (!box.hidden && !box.contains(e.target) && !trigger.contains(e.target)) close();
+      if (!box.hidden && !box.contains(e.target) && !trigger.contains(e.target) && !e.target.closest("[data-siri]")) close();
     });
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !box.hidden) close();
