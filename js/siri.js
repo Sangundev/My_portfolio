@@ -13,7 +13,7 @@
   "use strict";
 
   /* ---------- Thông tin chung (sửa ở đây) ---------- */
-  const CV = "https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing";
+  const CV = "https://drive.google.com/file/d/1nyhRXXZiA-aZ3_29m67C_rXJYvu-MzBI/view?usp=sharing";
   const SHOW = "https://sangundev.github.io/Showcase/home";
   const MAIL = "nguyenngocsang1682@gmail.com";
   const PHONE = "+84 37 405 9466";

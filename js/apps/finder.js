@@ -31,7 +31,7 @@
   const PROJECT_OTHER = PROJECT_URL + "/other";
 
   const CV_URL =
-    "https://drive.google.com/file/d/1FMXgmO621BJzMf6jBqnUB1yMAn4HtWCn/view?usp=sharing";
+    "https://drive.google.com/file/d/1nyhRXXZiA-aZ3_29m67C_rXJYvu-MzBI/view?usp=sharing";
   const FILES = {
     website_project: {
       name: "Website_project",
