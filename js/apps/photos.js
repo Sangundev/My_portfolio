@@ -13,16 +13,16 @@
   /* ---------- DỮ LIỆU (sửa ở đây) ---------- */
   const BASE = "assets/photos"; // khớp đúng tên thư mục thật (Linux/GitHub Pages phân biệt hoa thường)
   const USE_THUMBS = true; // lưới dùng <folder>/thumbs/<n>.webp, lightbox dùng ảnh gốc
-  const EXT = "jpg";
-  const EXTS = ["jpg", "jpeg", "png", "webp"]; // các đuôi sẽ thử lần lượt
+  const EXTS = ["webp", "jpg", "jpeg", "png"]; // các đuôi sẽ thử lần lượt
+  // thêm getter name theo ngôn ngữ cho album / mục ghim
+  const named = (o) =>
+    Object.defineProperty(o, "name", { get: () => Lang.t(o.en, o.vi) });
+
   const ALBUMS = [
     {
       id: "travel",
       en: "Travel",
       vi: "Du lịch",
-      get name() {
-        return Lang.t(this.en, this.vi);
-      },
       folder: "travels",
       hue: 160,
     },
@@ -30,9 +30,6 @@
       id: "saigon",
       en: "Saigon",
       vi: "Sài Gòn",
-      get name() {
-        return Lang.t(this.en, this.vi);
-      },
       folder: "Saigon",
       hue: 20,
     },
@@ -40,45 +37,48 @@
       id: "pets",
       en: "Pets",
       vi: "Thú cưng",
-      get name() {
-        return Lang.t(this.en, this.vi);
-      },
       folder: "pets",
       hue: 30,
     },
-  ];
+    {
+      id: "team",
+      en: "Team",
+      vi: "Đội ngũ",
+      folder: "Team",
+      hue: 210,
+    },
+  ].map(named);
 
   // Các mục ghim ở sidebar, mỗi mục một thư mục riêng
   const SETS = {
     favorites: {
-      get name() {
-        return Lang.t("Favorites", "Yêu thích");
-      },
+      en: "Favorites",
+      vi: "Yêu thích",
       folder: "favorites",
       hue: 340,
     },
     videos: {
-      get name() {
-        return Lang.t("Videos", "Video");
-      },
+      en: "Videos",
+      vi: "Video",
       folder: "video",
       hue: 280,
       video: true,
     },
     feedback: {
-      get name() {
-        return Lang.t("Feedback", "Phản hồi khách hàng");
-      },
+      en: "Feedback",
+      vi: "Phản hồi khách hàng",
       folder: "feedback",
       hue: 120,
     },
   };
 
+  Object.values(SETS).forEach(named);
+
   const ALL = [];
   const BY = {}; // id -> ảnh
   const MAX = 200; // chặn trên cho an toàn
 
-  const makePhoto = (key, g, n, ext = EXT) => {
+  const makePhoto = (key, g, n, ext) => {
     const src = `${BASE}/${g.folder}/${n}.${ext}`;
     const p = {
       id: `${key}-${n}`,
@@ -129,11 +129,13 @@
     const list = MANIFEST && MANIFEST[g.folder];
     if (list) {
       // có danh sách: không phải dò từng ảnh
+      const files = new Map(); // mỗi số chỉ giữ một file, ưu tiên .webp
       list.forEach((f) => {
         const m = /^(\d+)\.(\w+)$/.exec(f);
-        if (m && (m[2] === "mp4") === !!g.video)
-          g.photos.push(makePhoto(key, g, +m[1], m[2]));
+        if (!m || (m[2].toLowerCase() === "mp4") !== !!g.video) return;
+        if (!files.has(+m[1]) || m[2] === "webp") files.set(+m[1], m[2]);
       });
+      files.forEach((ext, n) => g.photos.push(makePhoto(key, g, n, ext)));
       return;
     }
     if (g.video) {
@@ -188,7 +190,6 @@
     favorites: { en: "Favorites", vi: "Yêu thích" },
     videos: { en: "Videos", vi: "Video" },
     feedback: { en: "Customer Feedback", vi: "Feedback khách hàng" },
-    shared: { en: "Shared Albums", vi: "Album chia sẻ" },
   };
   // icon, tiêu đề (EN), tiêu đề (VI), mô tả (EN), mô tả (VI)
   const EMPTY = {
@@ -219,13 +220,6 @@
       "Chưa có feedback",
       "Customer feedback will appear here.",
       "Feedback của khách hàng sẽ hiện ở đây.",
-    ],
-    shared: [
-      "collections",
-      "No Shared Albums",
-      "Chưa có album chia sẻ",
-      "Shared albums will appear here.",
-      "Album chia sẻ sẽ hiện ở đây.",
     ],
   };
   // [id, tên hiển thị, icon]
@@ -271,23 +265,12 @@
     heart: svg(
       '<path d="M12 19.5s-7-4.3-7-9.7A4 4 0 0112 7.3a4 4 0 017 2.5c0 5.4-7 9.7-7 9.7z"/>',
     ),
-    clock: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),
-    map: svg(
-      '<path d="M12 20.5s-6-5.2-6-9.7a6 6 0 0112 0c0 4.5-6 9.7-6 9.7z"/><circle cx="12" cy="10.8" r="2.2"/>',
-    ),
     video: svg(
       '<rect x="3.5" y="6.5" width="12.5" height="11" rx="2.6"/><path d="M16 11.2l4.5-2.7v7l-4.5-2.7z"/>',
-    ),
-    shot: svg(
-      '<path d="M8 4H5.5A1.5 1.5 0 004 5.5V8M16 4h2.5A1.5 1.5 0 0120 5.5V8M8 20H5.5A1.5 1.5 0 014 18.5V16M16 20h2.5a1.5 1.5 0 001.5-1.5V16"/>',
-    ),
-    person: svg(
-      '<circle cx="12" cy="9" r="3.5"/><path d="M5 19.5c1-3.8 4-5.2 7-5.2s6 1.4 7 5.2"/>',
     ),
     chat: svg(
       '<path d="M5.5 5h13A1.5 1.5 0 0120 6.5v8a1.5 1.5 0 01-1.5 1.5H11l-4.5 3.5V16H5.5A1.5 1.5 0 014 14.5v-8A1.5 1.5 0 015.5 5z"/>',
     ),
-    trash: svg('<path d="M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12"/>'),
     left: svg('<path d="M14.5 6l-6 6 6 6"/>'),
     right: svg('<path d="M9.5 6l6 6-6 6"/>'),
     minus: svg('<path d="M6.5 12h11"/>'),
@@ -366,31 +349,24 @@
     el.style.setProperty("--hue", p.hue);
     const first = p.thumb || p.src;
     if (!first) return el; // không có ảnh: giữ gradient
-    const im = new Image();
-    im.alt = "";
-    im.decoding = "async";
-    im.loading = "lazy";
-    im.draggable = false;
-    let fell = first === p.src;
-    im.addEventListener("load", () => el.classList.add("ld"));
-    im.addEventListener("error", () => {
-      im.remove();
-      if (p.video) {
-        paintVideo(el, p);
-        return;
-      } // video: dùng khung hình đầu
-      if (!fell && p.src) {
-        // ảnh: thiếu thumbnail thì dùng ảnh gốc
-        fell = true;
-        const im2 = im.cloneNode();
-        im2.addEventListener("load", () => el.classList.add("ld"));
-        im2.addEventListener("error", () => im2.remove());
-        im2.src = p.src;
-        el.prepend(im2);
-      }
+    const add = (url, onFail) => {
+      const im = new Image();
+      im.alt = "";
+      im.decoding = "async";
+      im.loading = "lazy";
+      im.draggable = false;
+      im.addEventListener("load", () => el.classList.add("ld"));
+      im.addEventListener("error", () => {
+        im.remove();
+        if (onFail) onFail();
+      });
+      im.src = url;
+      el.prepend(im); // prepend để ảnh luôn nằm dưới nhãn / tim
+    };
+    add(first, () => {
+      if (p.video) paintVideo(el, p); // video: dùng khung hình đầu
+      else if (first !== p.src) add(p.src); // thiếu thumbnail thì dùng ảnh gốc
     });
-    im.src = first;
-    el.prepend(im); // prepend để ảnh luôn nằm dưới nhãn / tim
     return el;
   };
 
@@ -499,7 +475,7 @@
     sIco.innerHTML = I.search;
     const input = h("input");
     input.type = "search";
-    input.placeholder = Lang.t("Search", "Tìm kiếm");
+    input.placeholder = VI.search;
     input.setAttribute("aria-label", "Search");
     input.autocomplete = "off";
     input.spellcheck = false;
@@ -941,6 +917,13 @@
       slideTimer = 0;
     };
 
+    const paintFav = (p) => {
+      const on = favs.has(p.id);
+      favB.classList.toggle("on", on);
+      favB.setAttribute("aria-pressed", String(on));
+      return on;
+    };
+
     function showPhoto(dir) {
       const p = L.list[L.i];
       frame.style.setProperty("--hue", p.hue);
@@ -963,9 +946,7 @@
       lbCount.textContent =
         `${L.i + 1} / ${L.list.length}` +
         (slideTimer ? " · " + T("Slideshow", "Trình chiếu") : "");
-      const on = favs.has(p.id);
-      favB.classList.toggle("on", on);
-      favB.setAttribute("aria-pressed", String(on));
+      paintFav(p);
       prevB.hidden = L.i === 0;
       nextB.hidden = L.i === L.list.length - 1;
       if (dir && !reduce && frame.animate) {
@@ -1080,10 +1061,7 @@
       if (favs.has(p.id)) favs.delete(p.id);
       else favs.add(p.id);
       saveFavs();
-      const on = favs.has(p.id);
-      favB.classList.toggle("on", on);
-      favB.setAttribute("aria-pressed", String(on));
-      tileMap.get(p.id)?.classList.toggle("fav", on);
+      tileMap.get(p.id)?.classList.toggle("fav", paintFav(p));
     });
     lbClose.addEventListener("click", closeLB);
     lbBg.addEventListener("click", closeLB);
@@ -1475,13 +1453,15 @@
     ];
     const canPlay = () => kindNow === "photos" && total > 0;
 
+    const slideItem = () => ({
+      label: Lang.t("Slideshow", "Trình chiếu"),
+      off: !canPlay(),
+      run: slideshow,
+    });
+
     moBtn.addEventListener("click", () =>
       menu(moBtn, [
-        {
-          label: Lang.t("Slideshow", "Trình chiếu"),
-          off: !canPlay(),
-          run: slideshow,
-        },
+        slideItem(),
         {
           label: Lang.t("Open", "Mở"),
           off: !sel,
@@ -1505,11 +1485,7 @@
         },
         { label: "3D", on: vmode === "3d", run: () => setView("3d") },
         { sep: true },
-        {
-          label: Lang.t("Slideshow", "Trình chiếu"),
-          off: !canPlay(),
-          run: slideshow,
-        },
+        slideItem(),
         { sep: true },
         ...sortItems(),
       ]),
@@ -1534,7 +1510,7 @@
       sideTxt.forEach(([n, l]) => {
         n.textContent = Lang.pick(l);
       });
-      input.placeholder = Lang.t("Search", "Tìm kiếm");
+      input.placeholder = VI.search;
       mInput.placeholder = VI.search;
       mInput.setAttribute("aria-label", VI.search);
       mBack.setAttribute("aria-label", VI.back);

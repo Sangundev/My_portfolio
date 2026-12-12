@@ -55,11 +55,11 @@
         folder: "about",
         date: at(11, 11, 8, 50),
         html: `<div>What kind of work environment am I looking for?</div>
-          <div>I want to work in a professional, open environment that values collaboration.</div>
+          <div>I am looking to join a professional, open-minded organisation where cross-team collaboration is central to building quality products.</div>
           <div><br></div>
-          <div>I appreciate teams with a clear way of working, who are ready to exchange ideas, challenge each other and share knowledge between members.</div>
+          <div>To me, an effective team has clear goals, values open discussion and candid feedback, and actively shares expertise between members.</div>
           <div><br></div>
-          <div>Above all, I want to be involved more deeply in product development, from understanding the problem and building the solution to evaluating and improving the real experience.</div>
+          <div>Above all, I hope to contribute more deeply across the whole product development process: from analysing the core problem and designing a suitable solution to evaluating data and continuously improving the user experience.</div>
           <div><br></div><div>#about-me #work-environment</div>`,
       },
 
@@ -132,7 +132,7 @@
         id: "n10",
         folder: "journey",
         date: at(11, 5, 10, 20),
-        html: `<div>Challenges and how I grew</div>
+        html: `<div>When requirements are vague: the challenge and how I untangle it</div>
           <div>One of my biggest challenges is handling requirements that are unclear at the start, especially when the client cannot yet picture the final product.</div>
           <div><br></div>
           <div>Instead of waiting for complete requirements, I learned to take the initiative: discuss, analyse the goals, propose rough options and refine step by step through feedback.</div>
@@ -220,11 +220,11 @@
       <div>Kinh nghiệm làm nhiều loại website ở nhiều lĩnh vực cũng giúp mình linh hoạt: thích ứng với từng sản phẩm và tìm giải pháp phù hợp thay vì áp dụng một khuôn mẫu cố định.</div>
       <div><br></div><div>#about-me #what-sets-me-apart</div>`,
     n4: `<div>Mình tìm kiếm môi trường làm việc như thế nào?</div>
-      <div>Mình muốn làm việc trong môi trường chuyên nghiệp, cởi mở và coi trọng sự hợp tác.</div>
+      <div>Mình tìm kiếm cơ hội đồng hành cùng một tổ chức chuyên nghiệp, cởi mở, nơi sự liên kết đa phòng ban luôn được đặt làm trọng tâm để tạo ra sản phẩm chất lượng.</div>
       <div><br></div>
-      <div>Mình đánh giá cao những đội nhóm có cách làm việc rõ ràng, sẵn sàng trao đổi ý tưởng, phản biện và chia sẻ kiến thức giữa các thành viên.</div>
+      <div>Với mình, một tập thể hiệu quả là nơi có mục tiêu rõ ràng, đề cao tinh thần cởi mở trong trao đổi, phản biện thẳng thắn và chủ động chia sẻ chuyên môn giữa các thành viên.</div>
       <div><br></div>
-      <div>Hơn hết, mình muốn tham gia sâu hơn vào quá trình phát triển sản phẩm, từ hiểu vấn đề, xây dựng giải pháp đến đánh giá và cải thiện trải nghiệm thực tế.</div>
+      <div>Trên hết, mình mong muốn đóng góp sâu sắc hơn vào toàn bộ quy trình phát triển sản phẩm: bắt đầu từ việc phân tích vấn đề cốt lõi, thiết kế giải pháp phù hợp cho đến đánh giá dữ liệu và liên tục cải thiện trải nghiệm người dùng.</div>
       <div><br></div><div>#about-me #work-environment</div>`,
     n5: `<div>Những hạn chế mình thường thấy ở sản phẩm hiện nay</div>
       <div>Sau khi thiết kế nhiều sản phẩm ở các lĩnh vực khác nhau, mình nhận thấy một vài vấn đề lặp đi lặp lại:</div>
@@ -263,7 +263,7 @@
       <h3>Từ làm việc với khách hàng và đội phát triển</h3>
       <div>Mình học cách lắng nghe, làm rõ yêu cầu còn mơ hồ, trình bày tư duy thiết kế và phối hợp với developer để ý tưởng được triển khai đúng.</div>
       <div><br></div><div>#journey #experience</div>`,
-    n10: `<div>Thử thách và cách mình trưởng thành</div>
+    n10: `<div>Khi yêu cầu còn mơ hồ: thử thách và cách mình gỡ rối</div>
       <div>Một trong những thử thách lớn nhất của mình là xử lý những yêu cầu chưa rõ ngay từ đầu, nhất là khi khách hàng chưa hình dung được sản phẩm cuối cùng.</div>
       <div><br></div>
       <div>Thay vì chờ yêu cầu đầy đủ, mình học cách chủ động: trao đổi, phân tích mục tiêu, đề xuất các phương án sơ bộ và hoàn thiện dần qua phản hồi.</div>

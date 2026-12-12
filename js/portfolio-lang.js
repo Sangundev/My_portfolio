@@ -13,7 +13,7 @@
     Experience: "Kinh nghiệm",
     Work: "Dự án",
     "More work": "Dự án khác",
-    Practice: "Thực hành",
+    "Artificial Intelligence": "Trí tuệ nhân tạo",
     About: "Giới thiệu",
     Decisions: "Quyết định",
     Contact: "Liên hệ",
@@ -51,8 +51,8 @@
       "Thiết kế giao diện website, ứng dụng mang bản sắc riêng, hoàn thành hơn 500 dự án website.",
 
     // Dự án chọn lọc
-    "Selected work": "Dự án tiêu biểu",
-    "Three areas I work in every day.": "Ba mảng mình làm mỗi ngày.",
+    "Projects delivered": "Dự án thực hiện",
+    "The fields I design in.": "Những lĩnh vực mình thiết kế.",
     "Websites, mobile apps and brands, each shaped by the same habit: start from the person, then cut everything else.":
       "Website, ứng dụng và thương hiệu, cùng một thói quen: bắt đầu từ con người, rồi lược bỏ phần thừa.",
     "Website project": "Dự án website",

@@ -4,6 +4,7 @@
   const subs = new Set();
 
   /* Từ điển cho chữ tĩnh trong index.html (dùng data-i18n="khoa") */
+    /* Từ điển cho chữ tĩnh trong index.html (dùng data-i18n="khoa") */
   const DICT = {
     en: {
       "lang.name": "English",
@@ -12,18 +13,18 @@
       trash: "Trash",
       welcome_sub: "Welcome to",
       welcome_title: "My Space",
-      todo_title: "NGOC SANG — TO DO",
-      todo1: "Become a better designer",
-      todo2: "Get really good at Figma",
-      todo3: "Speak English without overthinking",
-      todo4: "Build something I'm proud of",
-      todo5: "Work with people around the world",
-      todo6: "Make a portfolio people remember",
-      todo7: "Travel more",
-      todo8: "Drink coffee ☕",
+      todo_title: "NGOC SANG — TO DO 2026",
+      todo1: "Broaden my product design skills",
+      todo2: "Become proficient in Figma",
+      todo3: "Achieve IELTS 5.0+ with IELTS Fighter",
+      todo4: "Build a product I'm proud of",
+      todo5: "Partner with and support more businesses",
+      todo6: "Complete a portfolio recapping my 3-year journey",
+      todo7: "Find the right place to commit to and create value",
+      todo8: "Wake up earlier and take care of my health",
       todo9: "Stop saying “I'll do it tomorrow”",
-      todo10: "Become the designer I want to be",
-      todo10: "Become the designer I want to be",
+      todo10: "Find the career direction I want for my future",
+      todo11: "Travel to a new place in Vietnam",
       wg_city: "Ho Chi Minh City",
       wg_avail: "Available for work",
       wg_hello: "Say hello →",
@@ -39,18 +40,18 @@
       trash: "Thùng rác",
       welcome_sub: "Chào mừng đến với",
       welcome_title: "My Space",
-      todo_title: "NGỌC SANG — VIỆC CẦN LÀM",
-      todo1: "Trở thành một designer giỏi hơn",
+      todo_title: "NGỌC SANG — VIỆC CẦN LÀM 2026",
+      todo1: "Mở rộng kỹ năng thiết kế sản phẩm",
       todo2: "Thành thạo Figma",
-      todo3: "Nói tiếng Anh mà không nghĩ quá nhiều",
-      todo4: "Xây dựng điều gì đó mình tự hào",
-      todo5: "Làm việc với mọi người trên khắp thế giới",
-      todo6: "Tạo một portfolio khiến người ta nhớ",
-      todo7: "Đi du lịch nhiều hơn",
-      todo8: "Uống cà phê ☕",
-      todo9: "Thôi nói “để mai làm”",
-      todo10: "Trở thành designer mà mình muốn trở thành",
-      todo10: "Trở thành designer mà mình muốn trở thành",
+      todo3: "Chinh phục IELTS 5.0+ cùng IELTS Fighter",
+      todo4: "Xây dựng một sản phẩm khiến mình tự hào",
+      todo5: "Đồng hành và hỗ trợ nhiều doanh nghiệp hơn",
+      todo6: "Hoàn thiện portfolio tổng kết hành trình 3 năm",
+      todo7: "Tìm nơi phù hợp để gắn bó, cống hiến và tạo giá trị",
+      todo8: "Dậy sớm hơn và rèn luyện sức khỏe",
+      todo9: "Thôi hẹn “để mai làm”",
+      todo10: "Tìm được định hướng nghề nghiệp mình mong muốn trong tương lai",
+      todo11: "Đi du lịch một nơi mới ở Việt Nam",
       wg_city: "TP. Hồ Chí Minh",
       wg_avail: "Sẵn sàng nhận việc",
       wg_hello: "Liên hệ ngay →",
@@ -60,6 +61,7 @@
       sp_app: "Ứng dụng",
     },
   };
+
 
   const read = () => {
     try {

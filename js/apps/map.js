@@ -203,15 +203,15 @@
       ],
       projects: [
         {
-          name: "Tham gia thiết kế và triển khai “hơn 500 dự án” website cho các đối tác và khách hàng",
+          name: "Tham gia thiết kế và triển khai website trong hơn 500 dự án của đối tác và khách hàng",
         },
         {
           name: "Các sản phẩm kỹ thuật số tập trung vào thiết kế website chuyên nghiệp và độc bản",
         },
       ],
       highlights: [
-        "Trực tiếp tham gia vào quy mô sản xuất lớn với hơn 500 dự án website thành công, góp phần tối ưu hóa quy trình phối hợp giữa các phòng ban.",
-        "Đảm bảo chất lượng thẩm mỹ và tính độc bản cho dải sản phẩm kỹ thuật số đa dạng của công ty.",
+        "Tích lũy kinh nghiệm xử lý nhiều dự án website thuộc các lĩnh vực khác nhau, quen dần với nhịp làm việc nhanh và phối hợp giữa các phòng ban.",
+        "Chú trọng tính thẩm mỹ và nét riêng cho từng website, phù hợp với nhu cầu của mỗi khách hàng.",
       ],
       cover: "assets/system/nasani/3.webp",
       logo: "assets/system/nasani/N.webp",
@@ -329,15 +329,15 @@
       ],
       projects: [
         {
-          name: "Took part in designing and delivering “500+ projects” of websites for partners and clients",
+          name: "Took part in designing and delivering websites across 500+ partner and client projects",
         },
         {
           name: "Digital products focused on professional, one-of-a-kind website design",
         },
       ],
       highlights: [
-        "Took part directly in large-scale production of 500+ successful website projects, helping streamline coordination between departments.",
-        "Kept the aesthetic quality and originality across the company's diverse range of digital products.",
+        "Gained experience across many website projects in different industries, getting used to a fast pace and cross-team collaboration.",
+        "Focused on visual quality and giving each website its own character to fit each client's needs.",
       ],
     },
   };
